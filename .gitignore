@@ -1,0 +1,25 @@
+# Scratch and temporary analysis outputs (never commit binaries/dumps)
+*.bin
+*.elf
+*.so
+*.so.*
+*.o
+*.a
+*.dmp
+*.core
+*.pcap
+*.pcapng
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.pcm
+*.itz
+*.db
+*.sqlite*
+tmp/
+scratch/
+.DS_Store
+__pycache__/
+*.pyc
