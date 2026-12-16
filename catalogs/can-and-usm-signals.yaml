@@ -1,0 +1,1153 @@
+# Gen5W_L CAN, Micom UART, USM, EV Telemetry & Hardware Key Signal Catalog (CE_E.EUR.S5W_L.001.001.260128)
+# Read-only architecture & passive observation dictionary synthesized from subsystems/02, 03, 06, 07, 08 and catalogs/dbus-interfaces.yaml.
+# Do NOT transmit unverified raw CAN or Micom write payloads on a live vehicle.
+
+metadata:
+  firmware: "CE_E.EUR.S5W_L.001.001.260128"
+  vehicle_baseline: "EU Hyundai IONIQ 6 (Gen5W_L Linux x86_64)"
+  safety_policy: "Read-only architecture & passive observation dictionary. Do NOT transmit unverified raw CAN or Micom write payloads on a live vehicle."
+  confidence_tags:
+    - "VERIFIED-LIVE-VM"
+    - "VERIFIED-DISASM"
+    - "INFERRED-NEEDS-CAR-TEST"
+  sources:
+    - "subsystems/02-micom-can-usm.md"
+    - "subsystems/03-ev-telemetry-tms.md"
+    - "subsystems/06-hwkeys-voice-shaders.md"
+    - "subsystems/07-audio-dsp-easd.md"
+    - "subsystems/08-themes-standby-camera.md"
+    - "catalogs/dbus-interfaces.yaml"
+
+transports:
+  micom_uart:
+    device: "/dev/ttyS1"
+    device_fd_at_startup: 9
+    open_flags: "O_RDWR|O_NOCTTY"
+    owner_binary: "/app/bin/micommanager_userspace"
+    owner_binary_size_bytes: 542856
+    owner_binary_sha256: "e5f040ffc41cc980d49ab4dd607f1ba763e1b57ee7b6d612289b8907bd6d7949"
+    owner_task_comm_truncated: "micommanager_us"
+    owner_release_banner: "2015.10.19"
+    smack_label: "App::micommanager"
+    systemd_unit: "/lib/systemd/system/dbus-com.lge.car.micom.service"
+    systemd_activation: "Type=dbus, BusName=com.lge.car.micom, Requires=dbus.service dlt.service"
+    hw_version_sysfs: "/sys/module/micom/parameters/hw_version"
+    hw_version_vm_value: 0
+    baud_rate: 115200
+    serial_mode: "8N1"
+    termios_c_cflag: "0x18b2"
+    termios_flags: "CREAD|CLOCAL, IGNPAR, VTIME=4, VMIN=1"
+    frame_format:
+      total_bytes: "N + 5"
+      structure: "[0xAA][op_hi][op_lo][len=N][payload[0..N-1]][xor_checksum]"
+      sof_byte: "0xAA"
+      checksum_rule: "XOR of bytes [0..N+3]; whole-frame XOR == 0"
+      tx_function: "sendToMicom (0xde00..0xdf38)"
+      rx_validation: "checkValidCheckSum (0xd370, 0xd4c0): requires size >= 4, re-syncs to 0xAA, requires size >= len + 5, drops non-zero XOR frames"
+    tx_thread:
+      name: "CUartCommThread"
+      address_range: "0xbe50..0xc050"
+      priority: 7
+      tx_spacing_ms: 5
+      loop_behavior: "mutex pop, write(), msleep(5)"
+    access_control:
+      dbus_policy_file: "/etc/dbus-1/system.d/com.lge.car.micom.conf"
+      dbus_policy_rule: "Permits allow own=\"com.lge.car.micom\" and allow send_destination=\"com.lge.car.micom\" strictly for user=\"root\""
+      caller_allowlist_fn: "0xb1e0 (init 0xa3b0..0xa680)"
+      gated_object_paths:
+        - "/Can (40 calls)"
+        - "/Ihu (198 calls)"
+      allowlist_resolution: "QDBusMessage::service() -> servicePid() -> /proc/<pid>/exe (QFileInfo::fileName())"
+      rejection_log_prefix: "Dose not listed in binary_list :  (0x4f368)"
+      invalid_link_logs:
+        - "File is not a symbolic link (0x4f8ed)"
+        - "Target file does not exist (0x4f8d2)"
+      allowed_binaries_approx_count: 33
+      observed_allowed_binaries:
+        - "AppSetup"
+        - "AppEngineerMode"
+        - "AppHomeScreen"
+        - "AppLauncher"
+        - "AppProjection"
+        - "AppCamera"
+        - "AppOSDManager"
+        - "AppMediaPlayer"
+        - "AppEURadio"
+        - "AppSDS"
+        - "AppStandbyClock"
+        - "AppUpgrade"
+        - "AppVH"
+        - "ApplicationManager"
+        - "CryptoService"
+        - "LocationManager"
+        - "MOFManager"
+        - "NaviUpdateApp"
+        - "NotificationManager"
+        - "UserProfileManager"
+        - "iAP2Service-2.0"
+        - "mediamanager"
+        - "micommanager_userspace"
+        - "playerengine"
+        - "supplicantmanager"
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+
+  socketcan_can0:
+    interface: "can0"
+    connman_status: "Excluded from ConnMan management in VM daemon arguments"
+    kernel_filtered_id_count: 257
+    vm_socket_counts:
+      bcm_or_filtered_sockets: 7
+      raw_sockets: 7
+      proc_source: "/proc/net/can/rcvlist_all & vm_can ids"
+    vm_observed_decoded_signals:
+      signal_count: 13
+      arbitration_ids:
+        - "0x036"
+        - "0x133"
+        - "0x138"
+        - "0x2B7"
+        - "0x2FC"
+        - "0x410"
+        - "0x55B"
+      notes: "Observed via vm_can signals in QEMU VM (vehicle readiness, climate, range/charge state); no named e-ASD, VESS, warning-chime, or PDC signal present."
+    appsetup_controller:
+      class: "CQCANController_CANTxRx"
+      methods:
+        - "Initialize_raw_socket()"
+        - "Initialize_bcm_socket()"
+        - "Can_read_bcm_data_raw()"
+        - "Can_send_data()"
+      listeners:
+        - "QCANControllerListener"
+        - "QCANControllerListener3DHigh"
+      passive_feedback_slots:
+        - "slot_SML_*"
+        - "slot_DATC_*"
+        - "slotC_*SeatHeat*"
+        - "slotClu_Usm_WelcomeSound"
+        - "slotH3rd_*"
+    tms_vcrmapp_controller:
+      binary: "/app/bin/TmsVcrmApp"
+      init_routine: "initSocketCAN (file/VMA offsets ~0x2d79aa..0x2d81e0)"
+      ev_list_routines:
+        - "SetGEN3EvFullList (0x1929ee)"
+        - "SetGEN3EvFullList_Ext (0x191c4e)"
+        - "SetGEN3EvChargingFullList (0x19108e)"
+        - "SetGEN3EvChargingFullList_Ext (0x18b230)"
+        - "SetEvFullList (0x1937ae)"
+    passive_socket_guidance: "Use a narrowly filtered passive raw socket bound to can0 only when the interface is already up and accessible. Do NOT change link state, global filters, or bitrate, and do NOT transmit frames. Confirm physical bus topology first."
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+
+  dbus_can_bridges:
+    micom_system_bus:
+      bus: "system"
+      service: "com.lge.car.micom"
+      active_object_paths:
+        "/Can":
+          interface: "com.lge.car.micom.can"
+          role: "Micom-proxied CAN TX/RX, initial ECU state requests, hardware key notifications, DTCs"
+          tx_can_methods:
+            - "SetCANMicomRecv(ay)"
+            - "SetCANFixedMicomRecv(ay:canid,i:startbit,i:size,i:data)"
+            - "SetExtMMCanTxReq(ay)"
+            - "SetBCANMicomRecv(ay)"
+            - "SetCCANMicomRecv(ay)"
+            - "SetCANTPMicomRecv(ay)"
+            - "SetCANTPSENDMsg(ay)"
+            - "SetExtICanTxReq(ay)"
+            - "AskExtMMCanReq(ay)"
+            - "AskCANMMCANMicomReq(ay)"
+            - "AskCANICANMicomReq(ay)"
+            - "AskCANTPMicomReq(ay)"
+            - "AskExtICanReq(ay)"
+          initial_handshake_methods:
+            - "SetDATCInitialRequest()"
+            - "SetCARSETInitialRequest()"
+            - "SetPGSInitialRequest()"
+            - "SetAVMInitialRequest()"
+            - "SetClusterInitialRequest()"
+            - "SetUSMInitialRequest()"
+            - "SetExternalClockInitialRequest()"
+            - "SetLowFuelWarnningRequest()"
+            - "SetLevelGearInitialRequest()"
+            - "SetDVRSInitialRequest()"
+            - "SetCANAMP_HU_P_01Request()"
+            - "SetGreenCarInitialRequest(ay)"
+          rx_can_signals:
+            - "NotifyBCANEachMsg(ay)"
+            - "NotifyICANEachMsg(ay)"
+            - "NotifyMCANEachMsg(ay)"
+            - "NotifyExtMMCanRxEvent(ay)"
+            - "NotifyICANRxExtMsg(ay)"
+            - "NotifyCANTPRECVMsg(ay)"
+            - "NotifyCANTPMicomSend(ay)"
+            - "NotifyCANTPMicomSendException(ay)"
+        "/Ihu":
+          interface: "com.lge.car.micom.ihu"
+          role: "USM queries, variant coding, energy source, CPU heartbeat, vehicle IF/LCD/power/speed events"
+          usm_and_coding_methods:
+            - "AskUSMSetting(ay) -> (ay)"
+            - "AskUSMMessageTimeout(ay) -> (ay)"
+            - "SetETCUSMMode(ay)"
+            - "SetCustomSetting(ay)"
+            - "AskCustomSetting(ay) -> (ay)"
+            - "AskVariantCoding() -> (ay)"
+            - "AskVehicleTypeAndEnergySource() -> (ay)"
+            - "SetETCCPUAliveMsg(ay)"
+          key_status_signals:
+            - "NotifyETCCarIFStatusEvent(ay)"
+            - "NotifyETCPowerKeyEvent(ay)"
+            - "NotifyETCSleepRequest(ay)"
+            - "NotifyETCCANSleepEvent(ay)"
+            - "NotifyETCILLPWMStatusEvent(ay)"
+            - "NotifyETCDayNightStatusEvent(ay)"
+            - "NotifySpeedValueEvent(ay)"
+            - "NotifySYSVariantOptionSetEvent(ay)"
+            - "NotifyCANNodeStatusEvent(ay)"
+            - "NotifyHUDAbsentStatusEvent(ay)"
+            - "NotifyRearMonitorStatusEvent(ay)"
+        "/Eng":
+          interface: "com.lge.car.micom.eng"
+          role: "Engineering diagnostics, tuner/AMP upgrade, camera brightness"
+        "/Hdr":
+          interface: "com.lge.car.micom.hdr"
+          role: "HD Radio control & status"
+        "/Radio":
+          interface: "com.lge.car.micom.radio"
+          role: "AM/FM/TPEG tuning & presets"
+        "/Tmc":
+          interface: "com.lge.car.micom.tmc"
+          role: "RDS/TMC/DAB traffic & station lists"
+        "/Tmu":
+          interface: "com.lge.car.micom.tmu"
+          role: "Telematics VRM/VCRM, CAN wakeup, remote key & power condition"
+        "/com/lge/car/micom":
+          interface: "com.lge.car.micom.audio"
+          role: "Audio DSP, volume, mute & channel control (note: /Audio returns UnknownObject)"
+      absent_legacy_rodata_interfaces:
+        notes: "Strings found in AppSetup .rodata (0xbc596f..) with no registered D-Bus objects on CE_E.EUR.S5W_L.001.001.260128."
+        names:
+          - ".system"
+          - ".powermanagement"
+          - ".sysinfo"
+          - ".dtc"
+          - ".lcd"
+          - ".asdm"
+          - ".cem"
+          - ".dim"
+          - ".pam"
+          - ".vddm"
+          - ".dab"
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+
+    tms_and_app_session_can_bridges:
+      bus: "session"
+      passive_can_object_path: "/Can"
+      passive_can_signals:
+        - "NotifyICANEachMsg(ay)"
+        - "NotifyBCANEachMsg(ay)"
+        - "NotifyMCANEachMsg(ay)"
+        - "NotifyCANTPRECVMsg(ay)"
+        - "NotifyCANTPMicomSend(ay)"
+        - "NotifyCANTPMicomSendException(ay)"
+      observed_owners_and_trees:
+        - "TMS /Can object (documented in 03-ev-telemetry-tms.md exposing NotifyICANEachMsg, NotifyBCANEachMsg, NotifyCANTPMicomSendException)"
+        - "AppVH session proxies (com.lge.hkmc.avn.AppVR, com.lge.hkmc.avn.appmirrorlink, org.genivi.audiomanager) under /broadcast (com.lge.car.micom.can)"
+      tms_system_vcrm_interface:
+        service: "com.lge.hkmc.tms.vcrmapp"
+        object_path: "/vcrmInterface"
+        interface: "com.lge.hkmc.tms.vcrmapp.vcrmInterface"
+        members:
+          - "RequestSyncVcrmData(i service)"
+          - "NotifyStdLogStatus(i status)"
+          - "setUsageData(i keyid, s data) -> (b setstatus)"
+        safety_note: "Do NOT call setUsageData or other write methods for passive telemetry."
+      guidance: "Subscribe passively to NotifyICANEachMsg / NotifyBCANEachMsg using a separate D-Bus client; do not take over well-known names or invoke Micom send/test methods."
+      confidence: "VERIFIED-LIVE-VM"
+
+micom_uart_opcodes:
+  "0x0180":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetDATCInitialRequest()"
+    payload_notes: "Initial DATC climate state request"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0185":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetUSMInitialRequest()"
+    payload_notes: "Initial USM state snapshot request"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0188":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetLevelGearInitialRequest()"
+    payload_notes: "Initial level/gear state request"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x018e":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetCANAMP_HU_P_01Request()"
+    payload_notes: "Initial AMP CAN handshake request"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x019a":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetETCCPUAliveMsg(ay)"
+    payload_bytes: 1
+    payload_notes: "1-byte 0x00 CPU alive watchdog heartbeat"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x0289":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "AskCANMMCANMicomReq(ay)"
+    payload_notes: "High-frequency HU -> MCU poll (9,097 calls observed in VM)"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x028a":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Periodic HU -> MCU opcode observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x028b":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Periodic HU -> MCU opcode observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x0400":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetCANMicomRecv(ay)"
+    payload_bytes: 11
+    payload_notes: "11-byte frame [canid_hi, canid_lo, 0x08, b0..b7]; 18,790 calls observed in VM"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0403":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetCANFixedMicomRecv(ay:canid,i:startbit,i:size,i:data)"
+    payload_notes: "Delegates bit packing in micommanager_userspace"
+    observed_in_vm: false
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0480":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "SetExtMMCanTxReq(ay)"
+    internal_id: "0x30900 -> 0x0480"
+    payload_bytes: 13
+    payload_notes: "Requires exact 13-byte payload; logs 'Data length is not 13' otherwise"
+    observed_in_vm: false
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0482":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "AskExtMMCanReq(ay)"
+    payload_bytes: 11
+    payload_notes: "Highest-frequency HU -> MCU poll (11-byte request frames; 45,692 calls observed in VM)"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+  "0x0700":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x0800":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x0880":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x0882":
+    direction: "TX (HU -> MCU)"
+    dbus_member: "unresolved"
+    payload_notes: "Observed in vm_mcu stats / vm_logs mcu"
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM"
+  "0x839a":
+    direction: "RX (MCU -> HU)"
+    payload_bytes: 16
+    payload_notes: "Periodic 16-byte MCU telemetry/status packet observed in vm_logs mcu; QEMU stub returns synthetic responses"
+    layout_verified: false
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM (traffic); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8393":
+    direction: "RX (MCU -> HU)"
+    payload_bytes: 3
+    payload_notes: "Periodic 3-byte MCU telemetry/status packet observed in vm_logs mcu; QEMU stub returns synthetic responses"
+    layout_verified: false
+    observed_in_vm: true
+    confidence: "VERIFIED-LIVE-VM (traffic); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8370..0x8378":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher in micommanager_userspace)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8389":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8401":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8404":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8405":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8461":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8481":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8801":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+  "0x8881":
+    direction: "RX (MCU -> HU)"
+    dispatcher_range: "0x31684..0x31810 (/Can RX dispatcher)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (opcode); INFERRED-NEEDS-CAR-TEST (car payload)"
+
+usm_3dhigh_dispatch_map:
+  appsetup_binary:
+    path: "/app/bin/AppSetup"
+    size_bytes: 15043040
+    sha256: "5221ed11a7945eee448c39f8c0a6b52ee2e3130ff8df5fb8b0a9d1c2343200b3"
+    smack_label: "App::setup"
+    session_service: "com.lge.hkmc.avn.appfunc.AppSetup"
+    sql_db_primary: "/app/data/AppSetup/setup_database.db"
+    sql_db_fallback: "/app/share/AppSetup/data/setup_database.db"
+    pcl_library: "libpersistence_client_library.so.7 (pclKeyReadData/pclKeyWriteData)"
+    qml_root: "/app/share/AppSetup/qml_eco3.0/usm/..."
+    soundmoodlamp_qml_root: "/app/share/AppSetup/qml_eco3.0/usm/light/soundmoodlamp/..."
+    dbus_proxy_init: "AppSetting_USMHandle::initUsmHandle (0x532200..0x532520), systemBus(), setTimeout(2000)"
+    exposed_qml_context_properties:
+      qobject_count: 25
+      qvariant_count: 2
+      qobject_names:
+        - "modelUsm"
+        - "modelSML"
+        - "modelGeneral"
+        - "modelCustom"
+        - "AppSettingModel"
+        - "AppSettingEngine"
+        - "SetupThemeHelper"
+        - "AppSettingSoundModel"
+        - "modelProfile"
+        - "modelTheme"
+        - "modelSound"
+        - "QMLController"
+        - "StringModel"
+        - "defineModel"
+        - "ConstantModel"
+        - "listMyEngineSoundModel"
+        - "ListSearchingMenuModel"
+        - "Listwifi"
+        - "AWComponent"
+        - "STComponent"
+        - "QML_Handler"
+        - "screenNext"
+      qvariant_names:
+        - "DEVICE_WIDTH"
+        - "DEVICE_HEIGHT"
+  dispatch_mechanics:
+    stage_1_cached_value_gate:
+      notes: "Setters compare incoming value against cached member before calling 0x5495f0; equal values emit zero D-Bus/CAN traffic."
+      examples:
+        - "setUsmLightAmbientLightCheckbox @ 0x4d5242 checks [r12+0x2a5]"
+        - "setUsmLightIndoorMoodBrightness @ 0x4d3d26 checks [r13+0x274]"
+        - "setUsmLightsCustomColorUpper @ 0x4e807f checks [rbp+0x10d8]"
+    stage_2_buffer_hold_timer:
+      flag_offset: "[this+0xdd0] != 0"
+      buffer_container: "QMap"
+      timer_interval_ms: 1000
+      timer_interval_hex: "0x3e8"
+      arm_address: "0x72a9b0"
+      flush_handlers:
+        - "onSettingTimerTimeout (0x7292d0)"
+        - "onSettingTimer_BufferTimeout (0x7145f0)"
+    stage_3_can_db_dispatch:
+      router: "0x5495f0 -> 0x2b0040"
+      db_modes:
+        "2": "E_CAN_3DHigh -> mmusSetUSMCANMicomRecv3DHigh(type, signal, data, ext) @ 0x542420"
+        "3": "E_CAN_3DHighExt -> mmusSetUSMCANMicomRecv3DHigh(type, signal, data, ext) @ 0x542420"
+        other: "E_CAN_2D / E_CAN_3DLow -> mmusSetUSMCANMicomRecvGeneral @ 0x538f90"
+      payload_pack: "[canid_hi, canid_lo, 0x08, b0..b7] with default 0x00/0xFF masks -> 0x5361f0 -> /Can SetCANMicomRecv"
+      retry_timer_name: "m_settingTimer"
+      retry_timer_ms: 120
+      retry_timer_hex: "0x78"
+      retry_timer_addresses:
+        - "0x5430c2"
+        - "0x565084"
+    stage_4_paired_qtconcurrent_writes:
+      example_setter: "setUsmLightsCustomColorUpper (0x4e7df0..0x4e85bc)"
+      wait_condition_ms: 2000
+      wait_condition_addr: "0x49d7c0"
+      sequence:
+        - "Sends 0x4AD (usm_type=0x6a, sig=4)"
+        - "Queries 0x2b0040"
+        - "If 0: queues 0x48b280 on QThreadPool to send cached bottom color [rax+0x10dc] via 0x05F sig=5"
+        - "If 1: queues 0x48b040 (0x05F sig=3=2, 0x4AC sig=18=1)"
+    variant_conditioning:
+      source_tree: "/app/share/AppEngineerMode/qml/Variant (141 QML files)"
+      powertrain_eco_flags:
+        "0x08": "EV"
+        "0x10": "PHEV"
+        "0x18": "HEV"
+        "0x20": "FCEV"
+      ce_ev_vehicle_flags:
+        pCode: "0x37"
+        nProduct_No: "0x01..0x25 (EUR/AUS/TUR/ISR, EX/IN amp, DAB/NODAB, TMU/NOTMU, RVM_C/SVM_B)"
+        active_countries:
+          "05": "Europe"
+          "0C": "Australia"
+        commented_countries:
+          - "07"
+          - "08"
+          - "20"
+        other_flags:
+          - "variant.RHD"
+          - "variant.nLCD_type"
+          - "variant.NSPORTSType"
+    confidence: "VERIFIED-DISASM"
+  call_site_stats:
+    function: "mmusSetUSMCANMicomRecv3DHigh (0x542420..0x5495f0)"
+    call_sites: 567
+    functions_count: 291
+    mapped_usm_types_count: 42
+  type_to_can_id:
+    "0x008": "0x630"
+    "0x009": "0x631"
+    "0x013": "0x0C2"
+    "0x01e": "0x1EC"
+    "0x01f": "0x1EB"
+    "0x022": "0x41D"
+    "0x02e": "0x02E"
+    "0x033": "0x4D9"
+    "0x034": "0x49F"
+    "0x036": "0x4A0"
+    "0x03d": "0x4A2"
+    "0x058": "0x4A6"
+    "0x05f": "0x05F"
+    "0x065": "0x4A8"
+    "0x066": "0x4A9"
+    "0x067": "0x4AA"
+    "0x068": "0x4AB"
+    "0x069": "0x4AC"
+    "0x06a": "0x4AD"
+    "0x06b": "0x4AE"
+    "0x096": "0x0C8"
+    "0x0c5": "0x0C5"
+    "0x0c7": "0x0C7"
+    "0x0db": "0x4C2"
+    "0x0dc": "0x43C"
+    "0x0e7": "0x4C4"
+    "0x0e9": "0x4C7"
+    "0x10e": "0x4CA"
+    "0x173": "0x4D8"
+    "0x196": "0x63F"
+    "0x197": "0x4F2"
+    "0x1aa": "0x4DD"
+    "0x1c0": "0x4F3"
+    "0x221": "0x4FF"
+    "0x228": "0x2A3"
+    "0x242": "0x242"
+    "0x2a5": "0x2A5"
+    "0x3e3": "0x3E3"
+    "0x487": "0x487"
+    "0x4a5": "0x4A5"
+    "0x4c5": "0x4C5"
+    "0x658": "0x658"
+
+usm_bitfield_descriptors:
+  "0x05F":
+    usm_type: "0x05f"
+    domain: "Mood Color / ISLA"
+    notation: "Byte[0..7]@BitOffset:BitWidth"
+    signals:
+      s0: { byte: 0, bit_offset: 0, bit_width: 10, layout_verified: true }
+      s1: { byte: 1, bit_offset: 2, bit_width: 10, layout_verified: true }
+      s2: { byte: 2, bit_offset: 4, bit_width: 10, layout_verified: true }
+      s3: { byte: 4, bit_offset: 0, bit_width: 2, layout_verified: true, note: "Set to 2 in paired color-upper write when 0x2b0040 returns 1" }
+      s4: { byte: 3, bit_offset: 6, bit_width: 2, layout_verified: true, setter: "setUsmSpeedLimitISLA2" }
+      s5: { handler_addr: "0x547cac", layout_verified: false, setter: "setUsmLightsCustomColorBottom", note: "Handler address verified; exact bit offset/width not expanded in source table" }
+    confidence: "VERIFIED-DISASM (table/handler); INFERRED-NEEDS-CAR-TEST (car effect)"
+
+  "0x4AD":
+    usm_type: "0x06a"
+    domain: "Mood / Cluster / ISLA2"
+    rodata_table_addr: "0x9f3080"
+    signal_range: "s0..s13"
+    default_bytes:
+      b1: "0x02"
+      b2: "0x08"
+      b3: "0x20"
+    known_signal_bindings:
+      s3: "setUsmLightIndoorMoodBrightness"
+      s4: "setUsmLightsCustomColorUpper"
+      s13: "setUsmCluster3DCluster"
+    layout_verified: false
+    caveats: "Table address 0x9f3080, default bytes, and s3/s4/s13 bindings verified in disasm; per-signal Byte@Bit:Width values not itemized in source doc."
+    confidence: "VERIFIED-DISASM (table/bindings); INFERRED-NEEDS-CAR-TEST (car effect)"
+
+  "0x4AE":
+    usm_type: "0x06b"
+    domain: "SoundMoodLamp / Speed Limit"
+    notation: "Byte[0..7]@BitOffset:BitWidth"
+    signals:
+      s0:  { byte: 0, bit_offset: 0, bit_width: 10, layout_verified: true }
+      s1:  { byte: 1, bit_offset: 2, bit_width: 10, layout_verified: true }
+      s2:  { byte: 3, bit_offset: 6, bit_width: 2,  layout_verified: true }
+      s3:  { byte: 2, bit_offset: 4, bit_width: 10, layout_verified: true }
+      s4:  { byte: 4, bit_offset: 4, bit_width: 4,  layout_verified: true }
+      s5:  { byte: 4, bit_offset: 2, bit_width: 2,  layout_verified: true }
+      s6:  { byte: 4, bit_offset: 0, bit_width: 2,  layout_verified: true }
+      s7:  { byte: 5, bit_offset: 3, bit_width: 5,  layout_verified: true }
+      s8:  { byte: 5, bit_offset: 1, bit_width: 2,  layout_verified: true }
+      s9:  { byte: 6, bit_offset: 1, bit_width: 2,  layout_verified: true }
+      s10: { byte: 7, bit_offset: 6, bit_width: 2,  layout_verified: true }
+      s11: { byte: 7, bit_offset: 3, bit_width: 3,  layout_verified: true }
+      s12: { byte: 7, bit_offset: 0, bit_width: 3,  layout_verified: true }
+    appsetup_setters:
+      - "Appsetting_ModelSoundMoodLamp::setMlGlowOnlyColorIdx"
+      - "setMoodLamp*"
+      - "setDisableSoundMood"
+      - "setUsmSpeedLimit*"
+    confidence: "VERIFIED-DISASM (bitfields); INFERRED-NEEDS-CAR-TEST (car effect)"
+
+  "0x4A8":
+    usm_type: "0x065"
+    domain: "ADAS / Doors / HUD / Cluster"
+    signal_count: 27
+    rodata_table_addr: "0x9f3300"
+    appsetup_setters: ["setUsmDAVolumePDW", "setUsmDALaneSafety", "setUsmDoorTrunk*", "setUsmHUD*", "setUsmDispCtrl*", "setUsmCluster*", "setUsmCLWelSound"]
+    layout_verified: false
+    caveats: "Table address and signal count verified across 0x4A8..0x4AB cluster; individual bit offsets not expanded in source doc."
+    confidence: "VERIFIED-DISASM (table/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x4A9":
+    usm_type: "0x066"
+    domain: "ADAS / Doors / HUD / Cluster"
+    signal_count: 29
+    rodata_table_addr: "0x9f3460"
+    appsetup_setters: ["setUsmDAVolumePDW", "setUsmDALaneSafety", "setUsmDoorTrunk*", "setUsmHUD*", "setUsmDispCtrl*", "setUsmCluster*", "setUsmCLWelSound"]
+    layout_verified: false
+    caveats: "Table address and signal count verified; individual bit offsets not expanded in source doc."
+    confidence: "VERIFIED-DISASM (table/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x4AA":
+    usm_type: "0x067"
+    domain: "ADAS / Doors / HUD / Cluster"
+    signal_count: 20
+    rodata_table_addr: "0x9f35e0"
+    appsetup_setters: ["setUsmDAVolumePDW", "setUsmDALaneSafety", "setUsmDoorTrunk*", "setUsmHUD*", "setUsmDispCtrl*", "setUsmCluster*", "setUsmCLWelSound"]
+    layout_verified: false
+    caveats: "Table address and signal count verified; individual bit offsets not expanded in source doc."
+    confidence: "VERIFIED-DISASM (table/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x4AB":
+    usm_type: "0x068"
+    domain: "ADAS / Doors / HUD / Cluster"
+    signal_count: 17
+    rodata_table_addr: "0x9f36e0"
+    appsetup_setters: ["setUsmDAVolumePDW", "setUsmDALaneSafety", "setUsmDoorTrunk*", "setUsmHUD*", "setUsmDispCtrl*", "setUsmCluster*", "setUsmCLWelSound"]
+    layout_verified: false
+    caveats: "Table address and signal count verified; individual bit offsets not expanded in source doc."
+    confidence: "VERIFIED-DISASM (table/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x4AC":
+    usm_type: "0x069"
+    domain: "Seats / Regen / EV / Theme"
+    signal_count: 26
+    known_signal_bindings:
+      s18: "Paired color write sets sig=18=1 when 0x2b0040 returns 1"
+    appsetup_setters: ["setUsmCLHeater*", "setUsmSeatSTRSeatErgoMotion*", "setUsmLightAmbientLightCheckbox", "setUsmEcoSmartRegeneration*", "setUsmEcoChargingVoiceNotice", "setUsmClusterThemeSelection"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (handler/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x43C":
+    usm_type: "0x0dc"
+    domain: "Seats / Regen / EV / Theme"
+    signal_count: 17
+    appsetup_setters: ["setUsmCLHeater*", "setUsmSeatSTRSeatErgoMotion*", "setUsmLightAmbientLightCheckbox", "setUsmEcoSmartRegeneration*", "setUsmEcoChargingVoiceNotice", "setUsmClusterThemeSelection"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (handler/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x4FF":
+    usm_type: "0x221"
+    domain: "Seats / Regen / EV / Theme"
+    signal_count: 18
+    appsetup_setters: ["setUsmCLHeater*", "setUsmSeatSTRSeatErgoMotion*", "setUsmLightAmbientLightCheckbox", "setUsmEcoSmartRegeneration*", "setUsmEcoChargingVoiceNotice", "setUsmClusterThemeSelection"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (handler/setters); INFERRED-NEEDS-CAR-TEST (bit offsets/car effect)"
+
+  "0x0C8":
+    usm_type: "0x096"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmEASD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x4C2":
+    usm_type: "0x0db"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmEASD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x2A3":
+    usm_type: "0x228"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmEASD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x658":
+    usm_type: "0x658"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmEASD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x4C4":
+    usm_type: "0x0e7"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmEASD*", "setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    caveats: "02 maps setUsmEASD* into the 0x0C8/0x4C2/0x2A3/0x658/0x4C4/0x4C7 cluster; 07 notes exact e-ASD CAN bitfields/scaling remain unverified."
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x4C7":
+    usm_type: "0x0e9"
+    domain: "DADS / ArHUD / e-ASD"
+    appsetup_setters: ["setUsmDADS*", "setUsmDriveModeTowMode", "setUsmDoorTrunkOpeningHeight*", "setUsmArHUD*", "setUsmEASD*", "setUsmDrivingModeCustom", "setUsmSpeedDispNumberColor"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/group); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x02E":
+    usm_type: "0x02e"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmPaddleShiftMode"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x0C7":
+    usm_type: "0x0c7"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmDMChangeClimateControl"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x1EB":
+    usm_type: "0x01f"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmLinkToVoiceRecognition"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x41D":
+    usm_type: "0x022"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmCliTouchscreenHaptic"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x4A2":
+    usm_type: "0x03d"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmDriverSeatControl"]
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x630":
+    usm_type: "0x008"
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals)"
+    appsetup_setters: ["setUsmASDActiveNoiseControl"]
+    layout_verified: false
+    caveats: "02 maps setUsmASDActiveNoiseControl to 0x630; 07 notes QML usmASDActiveNoiseControl bit layout is not verified."
+    confidence: "VERIFIED-DISASM (type/ID/setter); INFERRED-NEEDS-CAR-TEST (bit offsets)"
+
+  "0x0C2_0x1EC_0x49F_0x4A0_0x4D9":
+    usm_types: ["0x013", "0x01e", "0x034", "0x036", "0x033"]
+    can_ids: ["0x0C2", "0x1EC", "0x49F", "0x4A0", "0x4D9"]
+    domain: "Climate / Seat / ISLA / ANC (1..5 signals each)"
+    layout_verified: false
+    confidence: "VERIFIED-DISASM (type/ID); INFERRED-NEEDS-CAR-TEST (bit offsets/setters)"
+
+ev_and_tms_can_frames:
+  architecture_notes:
+    daemons:
+      - "/app/bin/TmsFgApp (Smack App::tms)"
+      - "/app/bin/TmsGuiApp (Smack App::tms)"
+      - "/app/bin/TmsVcrmApp (Smack App::tms)"
+      - "/app/bin/TmsRemoteApp (exists in EU image; not running in observed VM snapshot)"
+      - "/app/bin/AppHomeScreen (Smack App::home; owns com.lge.hkmc.avn.appfunc.appphev)"
+    channel_nomenclature_caveat: "Ican / Mcan prefixes reflect firmware channel nomenclature; do NOT assume physical CAN interface or bus segment without live vehicle topology capture."
+    qml_ev_models_observed:
+      - "AppHomeModel (ignStatus, vehicleBodyType)"
+      - "AppPHEVModel (batLevel, display_Batlevel, display_DTE, DTE, rangeUnit, batteryConditionMode, heatBatteryPercent, pwrInstantBattery, pwrInstantHeat, pwrInstantDrivingKw, pwrInstantEclectric, consumptionPower, supportV2L, supportV2G, powerInUseV2L, dischargingLevel, V2LDischargeTime, V2GState, chargingMode, chargingSettingCurrentIndex, evSettingChargingCurrentModel, settingTargetSOCCondition)"
+      - "ElectricityUseWidgetModelAW (batCarePercent, batteryPwrInstant, climatePercent, consumptionPwr, drivingPercent, drivingPwrInstant, electricPercent, electricPwrInstant, heatPwrInstant)"
+      - "QML caveat: referenced names in /app/share/AppHomeScreen/qml_eco3.0/PHEV/ev/ do NOT prove singleton vs context registration, units, CAN source IDs, or C++ Q_PROPERTY/NOTIFY contracts."
+
+  frames_11bit:
+    "0x136":
+      id_width: "11-bit"
+      firmware_label: "Mcan_BAT_01_10MS_1_0x136"
+      signal_names:
+        - "BAT_AuxBattOpt"
+      source_binary: "TmsRemoteApp"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "12-V auxiliary battery option/status field only; NOT proven quantified auxiliary-battery SOH/health."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+    "0x25D":
+      id_width: "11-bit"
+      firmware_label: "BMS_04_100MS_3_0x25D"
+      signal_names:
+        - "xEV_BatHeatPwrSum_Wh"
+      source_binary: "TmsRemoteApp"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "Static dispatcher extracts bit slices from a packed input value, but no verified mapping to Wh quantity/scaling exists. Accumulated Wh label — do NOT reinterpret as instantaneous battery heater kW."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+    "0x2B8":
+      id_width: "11-bit"
+      firmware_label: "VCU_05_100MS_3_0x2B8"
+      signal_names:
+        - "VCU_TgSocDteAcChgVal"
+        - "VCU_TgSocDteDcChgVal"
+      source_binary: "TmsRemoteApp"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "Target SOC for AC/DC charge range concepts; exact payload byte/bit layout and engineering scaling not established."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+    "0x333":
+      id_width: "11-bit"
+      firmware_label: "BMS_05_100MS_3_0x333"
+      signal_names:
+        - "CHRG_ScChgTargetSOCSync"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "Scheduled charge target SOC sync; target value does not prove actual limit behavior or payload layout."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+    "0x334":
+      id_width: "11-bit"
+      firmware_label: "BMS_05_100MS_4_0x334"
+      signal_names:
+        - "CHRG_QcChgTargetSOCSync"
+        - "CHRG_ChgPwrDiffFla"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "Quick-charge target SOC sync and charge power delta flag; payload layout/scaling unresolved."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+    "0x499":
+      id_width: "11-bit"
+      firmware_label: "Ican_BMS19_0x499"
+      signal_names:
+        - "CR_Bms_12V_AuxBattOpt"
+      source_binary: "TmsRemoteApp"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "12-V auxiliary battery option/status field; NOT proof of quantified auxiliary-battery SOH."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (layout/scale)"
+
+  frames_29bit_extended:
+    "0x01405502":
+      id_width: "29-bit"
+      firmware_label: "BMS_26_500MS_2"
+      signal_names:
+        - "xEV_Bms_GDS_SOH"
+      layout_verified: false
+      scaling_verified: false
+      caveats: "Static label ties message to a GDS SOH-named field; availability, representation, scale, and whether ordinary production broadcasts it are unknown."
+      confidence: "VERIFIED-DISASM (name/ID only); INFERRED-NEEDS-CAR-TEST (production availability/layout/scale)"
+
+    "0x0C030A02":
+      id_width: "29-bit"
+      firmware_label: "VCMS_02_100ms_2_0x30C"
+      signal_names:
+        - "VCMS_ChgPwrDerating"
+      layout_verified: false
+      scaling_verified: false
+      partial_disasm_notes: "Static decoder references extraction logic (low two bits for one field and high bits for another in the respective 64-bit packed key); insufficient to assert payload byte positions, endianness, or engineering units."
+      confidence: "VERIFIED-DISASM (name/ID/partial bit ops); INFERRED-NEEDS-CAR-TEST (layout/units)"
+
+    "0x0C030A04":
+      id_width: "29-bit"
+      firmware_label: "VCMS_02_100ms_4 (companion ...0x30E)"
+      signal_names:
+        - "VCMS_EvsePwrDis"
+      layout_verified: false
+      scaling_verified: false
+      partial_disasm_notes: "Static decoder references extraction logic in a 64-bit packed key; payload byte positions, endianness, and engineering units unknown."
+      confidence: "VERIFIED-DISASM (name/ID/partial bit ops); INFERRED-NEEDS-CAR-TEST (layout/units)"
+
+  unresolved_mnemonics_and_gaps:
+    - mnemonic: "Mcan_BMS_04_100MS_3"
+      signal_names: ["EV_BatteryConditioning"]
+      arbitration_id: "unresolved"
+      layout_verified: false
+      caveat: "Do NOT infer CAN arbitration ID from message mnemonic."
+      confidence: "VERIFIED-DISASM (label only); INFERRED-NEEDS-CAR-TEST (ID/layout)"
+    - mnemonic: "TmsVcrmApp fault/request strings"
+      signal_names: ["VCU_VcrmReq", "TPMS_WrngLmpSta", "GEN3_MilCheck_TPMS_TREADWRNGLMPSTA", "LDC_SysFltSta"]
+      arbitration_id: "unresolved"
+      layout_verified: false
+      caveat: "Warning/fault labels present in TmsVcrmApp; no wheel pressure/temperature values or per-wheel IDs/layouts established."
+      confidence: "VERIFIED-DISASM (strings only); INFERRED-NEEDS-CAR-TEST (ID/layout)"
+    - metric: "Pack min/max temperature; cell voltage min/max/delta"
+      arbitration_id: "unresolved"
+      layout_verified: false
+      caveat: "Likely available via vehicle BMS diagnostic/OBD data, not verified as TMS/HU broadcast telemetry."
+      confidence: "INFERRED-NEEDS-CAR-TEST"
+    - metric: "Instantaneous battery heater/preconditioning kW; cold-gate max DC charge power"
+      arbitration_id: "unresolved"
+      layout_verified: false
+      caveat: "Not interchangeable with 0x25D accumulated Wh or 0x0C030A02/0x0C030A04 derating/EVSE labels."
+      confidence: "INFERRED-NEEDS-CAR-TEST"
+    - metric: "Detailed energy consumption categories (driving/climate/electronics/battery care)"
+      arbitration_id: "unresolved"
+      layout_verified: false
+      caveat: "UI/model outputs in AppHomeScreen QML; may be computed/aggregated in application rather than raw CAN broadcasts."
+      confidence: "VERIFIED-LIVE-VM (UI paths); INFERRED-NEEDS-CAR-TEST (raw CAN source)"
+
+hwkey_and_system_signals:
+  micom_key_notifications:
+    dbus_endpoint: "com.lge.car.micom /Can (com.lge.car.micom.can)"
+    signals:
+      - "NotifyKeyFrontPannelEvent(ay)"
+      - "NotifyKeyCCPEvent(ay)"
+      - "NotifyKeyRRCEvent(ay)"
+      - "NotifyKeySWRCEvent(ay)"
+      - "NotifyKeyREAREvent(ay)"
+      - "NotifyKeyFrontSpecialEvent(ay)"
+      - "NotifyEDTStatusEvent(ay)"
+      - "NotifyKEYPressCounterEvent(ay)"
+    test_injection_methods_do_not_use_on_car:
+      - "TestNotifyKeyFrontPannelEvent(ay)"
+      - "TestNotifyKeyCCPEvent(ay)"
+      - "TestNotifyKeyRRCEvent(ay)"
+      - "TestNotifyKeySWRCEvent(ay)"
+      - "TestNotifyKeyREAREvent(ay)"
+      - "TestNotifyKeyFrontSpecialEvent(ay)"
+      - "simulator_binary: /app/bin/AppAutoKey (AppAutoKey.sh uses Wayland IVI surface ID 11000)"
+    confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+
+  application_manager_key_router:
+    binary: "/app/bin/ApplicationManager"
+    session_service: "com.lge.hyundai.avn.appmanager"
+    interface: "com.lge.avn.appmanager.appbase"
+    micom_slots:
+      - "HWKeyInterface::swrcSlot(QByteArray) <- NotifyKeySWRCEvent"
+      - "HWKeyInterface::faceplateSlot(QByteArray) <- NotifyKeyFrontPannelEvent"
+      - "CCP, RRC, rear, special-key, mirror slot handlers"
+    input_handlers:
+      - "UserInputHandler::handleSWRCKey"
+      - "UserInputHandler::handleFacePlateKey"
+      - "UserInputHandler::handleVrCommand"
+    routed_app_methods_and_registrations:
+      methods:
+        - "swrckey(int key, int status)"
+        - "faceplatekey(int value) / faceplatekey(int key, int status)"
+      registrations:
+        - "registerswrckey"
+        - "registerfaceplatekey"
+        - "deregisterswrckey"
+        - "deregisterfaceplatekey"
+        - "registermonitoringswrckey"
+        - "registermonitoringfaceplatekey"
+    routing_and_timing_notes:
+      - "Checks logic power, current app/mode, connectivity/projection state, voice memo state, and Siri/BT-Siri eligibility before dispatch."
+      - "Faceplate routing separates tune-press, tune-long-release, and tune-critical paths."
+      - "Pending-key path explicitly refuses to append retained keys for CarPlay/Android Auto targets."
+      - "Separate mute_2s_press signal / send_mute_2s_press path proves a 2-second mute gesture, NOT a universal long-press ms threshold for all keys."
+    micom_byte_to_internal_enum_maps:
+      caveat: "Internal ApplicationManager input-enum numbers from key-interface object offsets (NOT verified CAN IDs or standalone physical key labels; mode/vehicle branches add further mappings)."
+      offset_0xf0:
+        - { raw_byte: "0x1a", internal_enum: 300 }
+        - { raw_byte: "0x11", internal_enum: 306 }
+        - { raw_byte: "0x12", internal_enum: 308 }
+        - { raw_byte: "0x13", internal_enum: 311 }
+        - { raw_byte: "0x14", internal_enum: 312 }
+        - { raw_byte: "0x15", internal_enum: 309 }
+        - { raw_byte: "0x16", internal_enum: 319 }
+        - { raw_byte: "0x17", internal_enum: 316 }
+        - { raw_byte: "0x18", internal_enum: 318 }
+        - { raw_byte: "0x19", internal_enum: 322 }
+        - { raw_byte: "0x1a", internal_enum: 324 }
+        - { raw_byte: "0x1b", internal_enum: 325 }
+        - { raw_byte: "0x1c", internal_enum: 315 }
+        - { raw_byte: "0xa0", internal_enum: 314 }
+        - { raw_byte: "0xa1", internal_enum: 323 }
+      offset_0xf8:
+        - { raw_byte: "0x61", internal_enum: 412 }
+        - { raw_byte: "0x62", internal_enum: 411 }
+        - { raw_byte: "0x64", internal_enum: 413 }
+        - { raw_byte: "0x12", internal_enum: 403 }
+        - { raw_byte: "0x21", internal_enum: 400 }
+        - { raw_byte: "0x22", internal_enum: 404 }
+        - { raw_byte: "0x31", internal_enum: 402 }
+        - { raw_byte: "0x41", internal_enum: 408 }
+      offset_0x100:
+        - { raw_byte: "0x14", internal_enum: 621 }
+        - { raw_byte: "0x34", internal_enum: 620 }
+        - { raw_byte: "0x64", internal_enum: 612 }
+        - { raw_byte: "0x11", internal_enum: 600 }
+        - { raw_byte: "0x12", internal_enum: 602 }
+        - { raw_byte: "0x13", internal_enum: 604 }
+        - { raw_byte: "0x22", internal_enum: 622 }
+        - { raw_byte: "0x31", internal_enum: 601 }
+        - { raw_byte: "0x32", internal_enum: 603 }
+        - { raw_byte: "0x33", internal_enum: 623 }
+        - { raw_byte: "0x41", internal_enum: 608 }
+        - { raw_byte: "0x42", internal_enum: 609 }
+        - { raw_byte: "0x61", internal_enum: 611 }
+        - { raw_byte: "0x62", internal_enum: 610 }
+      offset_0x108:
+        - { raw_byte: "0x09", internal_enum: 508 }
+        - { raw_byte: "0x10", internal_enum: 509 }
+        - { raw_byte: "0x11", internal_enum: 510 }
+        - { raw_byte: "0x01", internal_enum: 500 }
+        - { raw_byte: "0x02", internal_enum: 511 }
+        - { raw_byte: "0x06", internal_enum: 505 }
+        - { raw_byte: "0x07", internal_enum: 506 }
+        - { raw_byte: "0x04", internal_enum: 503 }
+        - { raw_byte: "0x05", internal_enum: 504 }
+      offset_0x110:
+        - { raw_byte: "0x02", internal_enum: 700 }
+        - { raw_byte: "0x03", internal_enum: 701 }
+      mode_dependent_addition:
+        - { raw_byte: "0x15", internal_enum: 322 }
+    confidence: "VERIFIED-DISASM"
+
+  voice_ptt_and_custom_key_hooks:
+    appvh_ptt:
+      binary: "/app/bin/AppVH"
+      session_service: "com.lge.hkmc.avn.AppVR"
+      symbolic_event: "eUSER_INPUT_KEY_SWRC_PTT"
+      observed_code_in_decision_path: "750 (0x2ee)"
+      observed_statuses: ["RELEASED", "LONG"]
+      notes: "Ignores long PTT when current mode is not VR; also exposes AmebaEnable, set_ameba_vr_enable, set_ameba_vr_running, NotiAmebaRunning."
+      confidence: "VERIFIED-DISASM"
+    appprojection_carplay_keys:
+      binary: "/app/bin/AppProjection"
+      session_service: "com.lge.hkmc.avn.appprojection"
+      custom_key_statuses: ["KEY_PRESS", "KEY_LONG1", "KEY_RELEASE"]
+      siri_request_fn: "CarPlayAppFrameworkRequestSiri"
+      siri_request_constants: ["0x8302", "0x8303"]
+      control_methods: ["CCarPlayCtrl::swrckey(int,int)", "CCarPlayCtrl::faceplatekey(int,int)"]
+      confidence: "VERIFIED-DISASM"
+    appsetup_custom_button_qml:
+      faceplate_custom_qml: "/app/share/AppSetup/qml_eco3.0/button/Q_AppSettingCustomCustomKey.qml (AppSetting_Enum.E_CUSTOM_KEY_*)"
+      swrc_custom_qml: "/app/share/AppSetup/qml_eco3.0/button/Q_AppSettingCustomSWRC.qml (E_CUSTOM_SWRC_KEY_*)"
+      appmanager_reason_strings: ["APP_SETUP_CUSTOM_BUTTON", "APP_SETUP_CUSTOM", "APP_HOME_CUSTOMIZE"]
+      confidence: "VERIFIED-DISASM"
+    voice_orb_target_exe:
+      binary: "/app/bin/kcei/target_exe"
+      session_service: "com.lge.disti.voiceapp"
+      ipc_note: "Matches D-Bus signals on interface com.lge.disti.voiceapp; payload schema unresolved."
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+
+  audio_amp_and_easd_signals:
+    amp_can_handshake:
+      dbus_method: "com.lge.car.micom /Can SetCANAMP_HU_P_01Request()"
+      uart_opcode: "0x018e"
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+    micom_audio_ipc:
+      dbus_endpoint: "com.lge.car.micom /com/lge/car/micom (com.lge.car.micom.audio)"
+      methods:
+        - "SetAudioMainCHChange(ay)"
+        - "SetAudioMixingCHChange(ay)"
+        - "SetAudioVolume(ay)"
+        - "SetAudioSetup(ay)"
+        - "SetBeepPlay(ay)"
+        - "SetAudioMute(ay) -> (ay)"
+        - "SetCurrentModeVolume(ay)"
+        - "SetAudioSpeakerCtrl(ay)"
+        - "SetAudioLastMemory(ay) -> (ay)"
+        - "SetAudioClusterAnimationCtrl(ay) -> (ay)"
+        - "AskVolumeInfo() -> (ay)"
+        - "AskAudioMuteInfo() -> (ay)"
+        - "AskAMPSupportInfo() -> (ay)"
+        - "AskSoundSetupInfo() -> (ay)"
+        - "AskAudioLastMemory() -> (ay)"
+        - "AskAudioSRCScaleInfo() -> (ay)"
+      signals:
+        - "NotifyAudioVolumeStep(ay)"
+        - "NotifyAudioVolumeStepChangeEvent(ay)"
+        - "NotifySoundMICStatus(ay)"
+        - "NotifyAudioSetupControl(ay)"
+        - "NotifyAudioMainCHChange(ay)"
+        - "NotifyAudioMixingCHChange(ay)"
+        - "NotifySetAudioVolume(ay)"
+      payload_note: "Firmware-private ay wire payloads; layouts not verified."
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+    amp_adp_vess_parsers:
+      symbols: ["CParserAMP_HU_P_01", "CParserAMP_HU_PE_07", "CParserADP_HU_PE_02", "CParserVESS_PE_00"]
+      notes: "Present in AMP/ADP/VESS firmware updater programs; updater logs reference maker IDs and CAN-TP transfer, not user tuning/control CAN IDs."
+      confidence: "VERIFIED-DISASM"
+    easd_anc_vess_ui_mapping:
+      verified_3dhigh_can_ids:
+        - "0x4C4 (usm_type 0x0e7): AppSetup setUsmEASD* group"
+        - "0x630 (usm_type 0x008): AppSetup setUsmASDActiveNoiseControl"
+      qml_properties:
+        - "usmEASDAdvanced / usmEASDMasterVolume / usmEASDAccelerationPedal / usmEASDSelectSound (Q_AppSettingUsmEASDAdvancedSettings.qml)"
+        - "usmDMActiveSoundDesign (strong/normal/soft/off) / usmASDActiveNoiseControl (Q_AppSettingUsmActiveSoundDesign.qml)"
+        - "usmEcoVessSound (Q_AppSettingUsmEcoVessSound.qml)"
+      caveats: "Exact bitfields/scaling for e-ASD, VESS, and PDC/warning chimes remain unresolved; no named e-ASD/VESS/chime signals observed in VM CAN inventory."
+      confidence: "VERIFIED-DISASM (UI/ID map); INFERRED-NEEDS-CAR-TEST (bitfields/scaling)"
+
+  camera_gear_and_system_signals:
+    micom_gear_and_camera_requests:
+      endpoints:
+        - "SetLevelGearInitialRequest() (0x0188) on com.lge.car.micom /Can"
+        - "SetAVMInitialRequest(), SetPGSInitialRequest(), SetDVRSInitialRequest() on com.lge.car.micom /Can"
+        - "SetCameraBrightness(ay), AskCameraBrightness(), SetCameraSetting(ay), AskCameraSetting(), AskRearMonitorStatus(), NotifyRearMonitorStatusEvent(ay) on com.lge.car.micom /Ihu"
+        - "SetEngineerModeCameraBrightness(ay) on com.lge.car.micom /Eng"
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
+    appcamera_pipeline_and_preemption:
+      binary: "/app/bin/AppCamera"
+      smack_label: "App::camera"
+      session_service: "com.lge.hkmc.avn.appfunc.AppCamera (/com/lge/hkmc/avn/appfunc/AppCamera)"
+      appinterface_signals:
+        - "signalCamera(i)"
+        - "isCameraSetting(i)"
+        - "NotifyScreenState(iiii)"
+        - "NotifyCameraSettingReset(i)"
+        - "NotifyThemeStatusChanged(i)"
+      ivi_surface_id: 4100
+      gstreamer_pipeline: "icamerasrc name=camerasrc0 device-name=LGE-INCAM io-mode=2 ! video/x-raw,format=UYVY,width=1280,height=720 ! mfxvpp name=filter ! mfxsinkelement name=sink ivi-surface-id=4100 show-preroll-frame=false force-aspect-ratio=false"
+      preemption_behavior: "ApplicationManager raises AppCamera IVI layer directly on reverse-gear/SVM events, binding hardware video surface 4100 beneath AppCamera QML overlay (iwm_set_parent_child_surface)."
+      svm_note: "On SVM-equipped vehicles, external SVM ECU composites/switches 4 LVDS cameras over CAN (exact CAN IDs unresolved)."
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM; INFERRED-NEEDS-CAR-TEST (SVM CAN switching)"
+    standby_and_theme_hooks:
+      standby_binary: "/app/bin/AppStandbyClock (com.lge.hkmc.avn.appfunc.AppStandbyClock, Smack App::standbyclock)"
+      wake_on_touch_hook: "QML_Handler.qmlSendEvtKey(HMIEVENTS.KEY_EVT_STANDBYSCREEN_TOUCHED)"
+      power_off_state_check: "AppStandbyClockModel.getLastState() === 4"
+      theme_sentinels: ["/tmp/GUI_THEME_DAY", "/tmp/GUI_THEME_NIGHT"]
+      theme_dbus_signal: "NotifyThemeStatusChanged(i) on com.lge.hkmc.avn.appfunc.appInterface"
+      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"

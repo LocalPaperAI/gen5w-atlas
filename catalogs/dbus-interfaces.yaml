@@ -1,0 +1,3040 @@
+# Gen5W_L D-Bus Interface Catalog (CE_E.EUR.S5W_L.001.001.260128)
+# Ground truth extracted via live recursive D-Bus introspection [VERIFIED-LIVE-VM]
+# Enriched with static disassembly object paths [VERIFIED-DISASM] from subsystems/01..08.
+
+metadata:
+  firmware: "CE_E.EUR.S5W_L.001.001.260128"
+  system_bus_socket: "unix:path=/run/dbus/system_bus_socket"
+  session_bus_file: "/tmp/session_appmgr"
+  session_bus_env: "/tmp/session_appmgr.env"
+  confidence: "VERIFIED-LIVE-VM"
+
+buses:
+  system:
+    "com.lge.car.automount":
+      owner_binary: "usb-automount"
+      smack_label: "App::usbautomount"
+      introspected_root: false
+      objects: {}
+    "com.lge.car.credman":
+      owner_binary: "credmand"
+      smack_label: "App::crypto"
+      introspected_root: true
+      objects:
+        "/com/lge/car/credman":
+          "com.lge.car.credman.AgentManager1":
+            methods:
+              - "RegisterAgent(o:agent,s:capability)"
+              - "UnregisterAgent(o:agent)"
+              - "RequestDefaultAgent(o:agent)"
+            signals: []
+          "com.lge.car.credman.ServiceManager1":
+            methods:
+              - "PutData(ay:name,ay:data)"
+              - "GetData(ay:name)"
+            signals: []
+    "com.lge.car.micom":
+      owner_binary: "micommanager_us"
+      smack_label: "App::micommanager"
+      introspected_root: true
+      objects:
+        "/Can":
+          "com.lge.car.micom.can":
+            methods:
+              - "SetAutoTestKeyControl(ay)"
+              - "SetAutoTestWIPIDControl(ay)"
+              - "SetSXMRADIOID(ay)"
+              - "SetDATCInitialRequest()"
+              - "SetCARSETInitialRequest()"
+              - "SetPGSInitialRequest()"
+              - "SetAVMInitialRequest()"
+              - "SetClusterInitialRequest()"
+              - "SetUSMInitialRequest()"
+              - "SetExternalClockInitialRequest()"
+              - "SetLowFuelWarnningRequest()"
+              - "SetLevelGearInitialRequest()"
+              - "SetDVRSInitialRequest()"
+              - "SetCANAMP_HU_P_01Request()"
+              - "SetCANTPSENDMsg(ay)"
+              - "SetGreenCarInitialRequest(ay)"
+              - "SetDTCSendMsg(ay)"
+              - "SetEDTAUXMICSTARTMsg(ay)"
+              - "SetCANIDMsgRequest(ay)"
+              - "SetTPIDMsgRequest(ay)"
+              - "SetEtcMmCanEnable(ay)"
+              - "SetDTCRequest(ay) -> (ay)"
+              - "SetBCANMicomRecv(ay)"
+              - "SetCCANMicomRecv(ay)"
+              - "SetCANMicomRecv(ay)"
+              - "SetCANFixedMicomRecv(ay:canid,i:startbit,i:size,i:data)"
+              - "SetCANTPMicomRecv(ay)"
+              - "SetExtMMCanTxReq(ay)"
+              - "SetVehicleInfoMsg(ay)"
+              - "AskExtMMCanReq(ay)"
+              - "SetExtICanTxReq(ay)"
+              - "AskExtICanReq(ay)"
+              - "NavigationTxMessageRequest(ay)"
+              - "AskAutotestWIPID() -> (ay)"
+              - "AskCANMMCANMicomReq(ay)"
+              - "AskCANICANMicomReq(ay)"
+              - "AskCANTPMicomReq(ay)"
+              - "AskDTCReadRequest(ay) -> (ay)"
+              - "AskNaviAppData() -> (ay)"
+              - "AskDTCClearRequest(ay) -> (ay)"
+              - "TestNotifyKeyFrontPannelEvent(ay)"
+              - "TestNotifyKeyCCPEvent(ay)"
+              - "TestNotifyKeyRRCEvent(ay)"
+              - "TestNotifyKeySWRCEvent(ay)"
+              - "TestNotifyKeyREAREvent(ay)"
+              - "TestNotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyCanDTCFinishEvent(ay)"
+            signals:
+              - "NotifyKeyFrontPannelEvent(ay)"
+              - "NotifyKeyCCPEvent(ay)"
+              - "NotifyKeyRRCEvent(ay)"
+              - "NotifyKeySWRCEvent(ay)"
+              - "NotifyKeyREAREvent(ay)"
+              - "NotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyEDTStatusEvent(ay)"
+              - "NotifyKEYPressCounterEvent(ay)"
+              - "NotifyCANTPRECVMsg(ay)"
+              - "NotifyCANTPMicomSend(ay)"
+              - "NotifyMCANEachMsg(ay)"
+              - "NotifyCANTPMicomSendException(ay)"
+              - "NotifyICANEachMsg(ay)"
+              - "NotifyBCANEachMsg(ay)"
+              - "NotifyICANRxExtMsg(ay)"
+              - "NotifyExtMMCanRxEvent(ay)"
+        "/Eng":
+          "com.lge.car.micom.eng":
+            methods:
+              - "SetDiagnosticInfoRequest(ay)"
+              - "SetRadioAntennaSet(ay) -> (ay)"
+              - "SetSubTunerCommand(ay) -> (ay)"
+              - "SetSubTunerFreqSet(ay) -> (ay)"
+              - "SetFMQualityWeightSet(ay) -> (ay)"
+              - "SetHDRadioEngineerModeCommand(ay)"
+              - "SetMPAutoTestModeCtrl(ay)"
+              - "SetMPAutoTestVolumeCtrl(ay) -> (ay)"
+              - "SetMPModeInfoRequest(ay) -> (ay)"
+              - "SetEnginnerModeEntryCheck(ay) -> (ay)"
+              - "AskEcallTirggerCount(ay) -> (ay)"
+              - "SetKeyPWMTest(ay) -> (ay)"
+              - "SetDisPlayRheostatValueCtrl(ay) -> (ay)"
+              - "SetDisPlayUserSettingValueCtrl(ay) -> (ay)"
+              - "SetAMPUpgrade(ay)"
+              - "SetEngineerModeCameraBrightness(ay)"
+              - "AskMPModeInfo() -> (ay)"
+              - "SetMsgSelfGO(ay) -> (ay)"
+              - "SetMsgSelfEPV(ay) -> (ay)"
+              - "SetMsgSelfErase(ay) -> (ay)"
+              - "SetMsgSelfProgram(ay) -> (ay)"
+              - "SetMsgSelfProgEnd(ay) -> (ay)"
+              - "SetMsgSelfReset(ay) -> (ay)"
+              - "SetSoundSrcScaleCtrl(ay)"
+              - "SetSaturnGpioCtrl(ay) -> (ay)"
+              - "TestNotifyMPAutoModeTestEvent(ay)"
+            signals:
+              - "NotifyMsgSelfEmergencyGO(ay)"
+              - "NotifySaturnStatusResponse(ay)"
+              - "NotifyAMResponse(ay)"
+              - "NotifyFMResponse(ay)"
+              - "NotifyTMCResponse(ay)"
+              - "NotifySndAResponse(ay)"
+              - "NotifySndBResponse(ay)"
+              - "NotifyRDSAFLogResponse(ay)"
+              - "NotifyAFTraceLogResponse(ay)"
+              - "NotifyFMNewInfoResponse(ay)"
+              - "NotifyTunerStatusResponse(ay)"
+              - "NotifyHDTunerStatusResponse(ay)"
+              - "NotifyANTConnectivityStatusInfoResponse(ay)"
+              - "NotifyHDRConfigInfoBasic(ay)"
+              - "NotifyHDRConfigInfoAdvance(ay)"
+              - "NotifyHDAFResponse(ay)"
+              - "NotifyEngAirConditionKeyTest(ay)"
+              - "NotifyMPAutoModeTestStartEvent()"
+              - "NotifyMPAutoModeTestMsgEvent(ay)"
+        "/Hdr":
+          "com.lge.car.micom.hdr":
+            methods:
+              - "SetHDRTune(ay)"
+              - "SetHDRiTuneTagging(ay)"
+              - "SetHDROptionSet(ay)"
+              - "SetHDRSignalReAquire(ay)"
+              - "SetHDRAECommand(ay)"
+              - "AskHDRSetValue() -> (ay)"
+              - "AskHDRCurStatus() -> (ay)"
+              - "AskHWRTCInfo() -> (ay)"
+            signals:
+              - "NotifyHDRAECommand(ay)"
+              - "NotifyHDRPSDData(ay)"
+              - "NotifyHDRSISData(ay)"
+              - "NotifyRBDSDataUpdateEvent(ay)"
+              - "NotifyHDRStatusInfo(ay)"
+              - "NotifyHDRiTuneStatus(ay)"
+              - "NotifyTaggingTokenData(ay)"
+              - "NotifyHDRCommonMessage(ay)"
+              - "NotifyHDROnOffStatusEvent(ay)"
+              - "NotifyHDRAEDataUpdate(ay)"
+              - "NotifyHDRCommercialMessage(ay)"
+              - "NotifyFactoryResetCompleteEvent(ay)"
+        "/Ihu":
+          "com.lge.car.micom.ihu":
+            methods:
+              - "SetHWPowerKeyControl(ay)"
+              - "SetHWLCDBackLightControl(ay)"
+              - "SetHWLCDPWMControl(ay)"
+              - "SetHWFanControl(ay)"
+              - "SetHWPeripheralReset(ay)"
+              - "SetHWMicControl(ay)"
+              - "SetHWRTCSet(ay)"
+              - "SetHWCameraPowerControl(ay)"
+              - "SetHwLcd2SensorSupportPwmControl(ay)"
+              - "SetHwLcd2SensorNotSupportPwmControl(ay)"
+              - "SetHWDiscIndicationLEDControl(ay)"
+              - "SetHWBTPowerControl(ay)"
+              - "SetUpdateTouchICControl(ay) -> (ay)"
+              - "SetETCGUIMode(ay)"
+              - "SetETCAppBootComplete(ay)"
+              - "SetETCFactorySetting(ay)"
+              - "SetETCOptionSet(ay) -> (ay)"
+              - "SetETCSleepConfirm(ay)"
+              - "SetValetModeSet(ay)"
+              - "SetETCLanguageInfoSet(ay)"
+              - "SetETCUSMMode(ay)"
+              - "SetMainImageUpgrade(ay)"
+              - "SetETCNaviSCCDataSend(ay)"
+              - "SetETCCPUAliveMsg(ay)"
+              - "SetETCMPAUTOModeTestMsg(ay)"
+              - "SetETCEmergencyConditionMsg(ay)"
+              - "SetSettingValueStatusMsg(ay)"
+              - "SetControlOtaUpgradeMsg(ay)"
+              - "SetControlVehicleOtaUpgrade(ay)"
+              - "SetETCBTMACAddrStore(ay)"
+              - "SetETCCPUBIOSWDTCNTCLR(ay)"
+              - "SetCameraBrightness(ay)"
+              - "SetControlTimeFormat(ay)"
+              - "SetMMCANEnable(ay)"
+              - "SetETCCPUWDTReset(ay) -> (ay)"
+              - "SetVolumeTuneKeySwapCtrl(ay) -> (ay)"
+              - "SetRecoveryMode(ay)"
+              - "SetSecureMode(ay)"
+              - "SetCameraSetting(ay)"
+              - "SetETCMainChannelVolumeKeyLock(ay)"
+              - "SetDIDInfo(ay)"
+              - "SetEtcNaviOutermostRegion(ay)"
+              - "SetTraceDate(ay)"
+              - "SetSerialNumber(ay)"
+              - "SetDMBCASID(ay)"
+              - "SetSYSVariantOptionSet(ay) -> (ay)"
+              - "SetSysUPMSet(ay) -> (ay)"
+              - "SetSysUpmReset(ay) -> (ay)"
+              - "SetHWPeripheralPowerControl(ay)"
+              - "SetSysFactoryModeSetEng(ay)"
+              - "SetSysDspTypeReset(ay)"
+              - "SetSysDebuggingMode(ay)"
+              - "SetSysPartNumberInfo(ay)"
+              - "AskSysVersion() -> (ay)"
+              - "AskSysBootinfo() -> (ay)"
+              - "AskValetMode() -> (ay)"
+              - "AskHDRVersion() -> (ay)"
+              - "AskExternalSPDIFAMPVersion() -> (ay)"
+              - "AskPartNumberInfo() -> (ay)"
+              - "AskLCDSetInfoValue() -> (ay)"
+              - "AskNaviOutermostRegion() -> (ay)"
+              - "AskLanguageInfoValue() -> (ay)"
+              - "AskEEPROMRead(ay) -> (ay)"
+              - "AskUSMSetting(ay) -> (ay)"
+              - "AskEtcLcd2SensorSupportPwmControl(ay) -> (ay)"
+              - "AskEtcLcd2SensorNotSupportPwmControl(ay) -> (ay)"
+              - "AskCameraSetting(ay) -> (ay)"
+              - "AskSettingInfoValue() -> (ay)"
+              - "AskBTMACAddr() -> (ay)"
+              - "AskCPUBIOSCountInfo() -> (ay)"
+              - "AskTuningVersion() -> (ay)"
+              - "AskVolumeTuneKeySwap() -> (ay)"
+              - "AskCPUECALLSTATUS() -> (ay)"
+              - "AskCameraBrightness() -> (ay)"
+              - "AskSocLevel() -> (ay)"
+              - "AskRearMonitorStatus() -> (ay)"
+              - "AskSecureMode() -> (ay)"
+              - "AskTraceDate() -> (ay)"
+              - "AskEtcAdmSettingValue() -> (ay)"
+              - "AskDMBCASID() -> (ay)"
+              - "AskSysUpmID() -> (ay)"
+              - "AskFactoryModeInfo() -> (ay)"
+              - "AskETCEcallStatus() -> (ay)"
+              - "AskVehicleTypeAndEnergySource() -> (ay)"
+              - "AskUSMMessageTimeout() -> (ay)"
+              - "AskVariantCoding() -> (ay)"
+              - "AskHUDAbsentStatus() -> (ay)"
+              - "AskSerialNumber() -> (ay)"
+              - "AskEtcCarInformationRead() -> (ay)"
+              - "AskSerialNumber2(ay) -> (ay)"
+              - "SetETCCPUECALLSTATUS(ay)"
+              - "SetCustomSetting(ay)"
+              - "SetControlKeyLock(ay)"
+              - "SetScheduledUpdateInfo(ay) -> (ay)"
+              - "SetControlMicomSleep(ay) -> (ay)"
+              - "AskSysAutomaticBrightness(ay) -> (ay)"
+              - "AskDebuggingMode() -> (ay)"
+              - "AskMicomCRC() -> (ay)"
+              - "AskRxswinInfo() -> (ay)"
+              - "AskScheduledUpdateInfo(ay) -> (ay)"
+              - "AskCustomSetting(ay) -> (ay)"
+              - "SetHWLcdThemaInfoControl(ay) -> (ay)"
+              - "AskEtcLcdThemaInfo(ay) -> (ay)"
+              - "AskInfoFaultCodeStatus(ay) -> (ay)"
+              - "SetETCAdmSettingValue(ay)"
+              - "SetDiagAdvanceSeedData(ay)"
+            signals:
+              - "NotifyETCCarIFStatusEvent(ay)"
+              - "NotifyETCPopupEvent(ay)"
+              - "NotifyETCPowerKeyEvent(ay)"
+              - "NotifyETCNaviSCCMsgTriggerEvent(ay)"
+              - "NotifyETCSleepRequest(ay)"
+              - "NotifyETCLCDSetInfoEvent(ay)"
+              - "NotifyETCPeriodicAVNStatusEvent(ay)"
+              - "NotifyETCCANSleepEvent(ay)"
+              - "NotifyETCILLPWMStatusEvent(ay)"
+              - "NotifyETCDayNightStatusEvent(ay)"
+              - "NotifySpeedValueEvent(ay)"
+              - "NotifyScheduledUpdateEvent(ay)"
+              - "NotifyMonitorPowerEvent(ay)"
+              - "NotifyEtcDCOffSetStatusEvent(ay)"
+              - "NotifyRecoveryModeEvent(ay)"
+              - "NotifyRearMonitorStatusEvent(ay)"
+              - "NotifyDiagSessionInfoEvent(ay)"
+              - "NotifyDiagBTInspectionStartEvent(ay)"
+              - "NotifyDiagBTInspectionEndEvent(ay)"
+              - "NotifySystemHashDataEvent(ay)"
+              - "NotifyFactoryModeInfoByFScan(ay)"
+              - "NotifyInfoFaultCodeStatusEvent(ay)"
+              - "NotifyEtcLcd2SensorSupportPwmControl(ay)"
+              - "NotifyEtcLcd2SensorNotSupportPwmControl(ay)"
+              - "NotifyHUDAbsentStatusEvent(ay)"
+              - "NotifyDiagAdvancedSecurityKeyEvent(ay)"
+              - "NotifyVehicleOtaSessionInfoEvent(ay)"
+              - "NotifySYSVariantOptionSetEvent(ay)"
+              - "NotifyMPCANTestEvent(ay)"
+              - "NotifyTraceDateSetEvent(ay)"
+              - "NotifySerialNumberSetEvent(ay)"
+              - "NotifyDMBCASIDSetEvent(ay)"
+              - "NotifyCANNodeStatusEvent(ay)"
+              - "NotifyUpdateTouchICControl(ay)"
+        "/Radio":
+          "com.lge.car.micom.radio":
+            methods:
+              - "SetRadioFreqChange(ay)"
+              - "SetRadioPresetRecall(ay)"
+              - "SetRadioPresetStore(ay)"
+              - "SetRadioStationSearch(ay)"
+              - "SetRadioPresetDelete(ay)"
+              - "SetRadioSeekStopLevel(ay)"
+              - "SetRadioBandFreqChange(ay)"
+              - "SetRadioOffMode(ay)"
+              - "SetRadioBandPresetRecall(ay)"
+              - "SetRadioInfoCheckEnable(ay)"
+              - "SetRadioMute(ay)"
+              - "AskBroadcastingInfo(ay) -> (ay)"
+              - "AskPreset(ay) -> (ay)"
+              - "AskRadioEachPresetInfo(ay) -> (ay)"
+              - "AskSeekStopLevel() -> (ay)"
+              - "AskRadioOffMode() -> (ay)"
+            signals:
+              - "NotifyRadioBSMPreset(ay)"
+              - "NotifyRadioSearchFinish(ay)"
+              - "NotifyRadioFreqUpdate(ay)"
+              - "NotifyAMRefreshEvent(ay)"
+              - "NotifyRefreshFinishEvent(ay)"
+              - "NotifyTuneStressTest(ay)"
+              - "NotifyITMNoSignalStatusChange(ay)"
+              - "NotifyStationListUpdate(ay)"
+              - "NotifyTPEGUpdate(ay)"
+              - "NotifyTPEGSearchFinish(ay)"
+              - "NotifyRadioPresetDelete(ay)"
+        "/Tmc":
+          "com.lge.car.micom.tmc":
+            methods:
+              - "SetRDSOptionSets(ay)"
+              - "SetRDSInfoCancel(ay)"
+              - "SetRDSInfocheckEnable(ay)"
+              - "SetRDSAFCounterClear(ay)"
+              - "SetTMCManualFreqChange(ay)"
+              - "SetTMCCountryCodeandDecodeStatus(ay)"
+              - "SetDABFMPICode(ay)"
+              - "SetDABFMFollowingFunction(ay)"
+              - "SetRadioDABFMMultiplePICodeRequest(ay)"
+              - "SetDABTAStatus(ay)"
+              - "AskRDSOptionSetting() -> (ay)"
+            signals:
+              - "NotifyRDSInfoStartEvent(ay)"
+              - "NotifyRDSInfoFinishEvent(ay)"
+              - "NotifyRDSStationListUpdate(ay)"
+              - "NotifyRDSTextUpdateEvent(ay)"
+              - "NotifyRDSTPLossEvent(ay)"
+              - "NotifyDABToFMPICodeEvent(ay)"
+              - "NotifyRDSRTPlusUpdateEvent(ay)"
+              - "NotifyDABToFMQuality(ay)"
+              - "NotifyDABToFMCoChannelDetect(ay)"
+              - "NotifyTMCInfoUpdateEvent(ay)"
+        "/Tmu":
+          "com.lge.car.micom.tmu":
+            methods:
+              - "SetTMUServiceControl(ay)"
+              - "SetTMUProvisionInfo(ay)"
+              - "SetTMUVRMRequest(ay)"
+              - "SetTMUVCRMRequest(ay)"
+              - "SetTMUAppBootComplete(ay)"
+              - "SetTMURemoteCANWakeUp(ay)"
+              - "SetTMUOBCWakeUp(ay)"
+              - "SetTmuShutDownReqeust(ay)"
+              - "SetTmuBattSocShutDownRequest(ay)"
+              - "SetTmuAvoidExtDiagByVcrm(ay)"
+              - "SetTmuPowerConditionRequest(ay)"
+              - "SetTMUDIAGVINInform()"
+              - "AskTMUCANDATA(ay) -> (ay)"
+              - "AskTMUVRMGatherDataRequest(ay) -> (ay)"
+              - "AskTMUVCRMGatherDataRequest(ay) -> (ay)"
+              - "AskTMUMASGatherDataRequest(ay) -> (ay)"
+              - "AskTMUDIAGRMkeyStuck() -> (ay)"
+              - "AskTMUMCANStatus() -> (ay)"
+              - "AskTMUPinStatus() -> (ay)"
+              - "AskTMUVanHistory() -> (ay)"
+              - "TestNotifyTMURMKEYEvent(ay)"
+            signals:
+              - "NotifyTMUPowerConditionEvent(ay)"
+              - "NotifyTMUServiceBootStatusEvent(ay)"
+              - "NotifyTMUDIAGUROBOTConnectEvent(ay)"
+              - "NotifyTMUVRMResponseEvent(ay)"
+              - "NotifyTMUVCRMResponseEvent(ay)"
+              - "NotifyTMURMKEYEvent(ay)"
+              - "NotifyTMUServiceAlarmEvent(ay)"
+              - "NotifyTMURMKeyStuckEvent(ay)"
+              - "NotifyTMUVRMResponseexceptionEvent(ay)"
+              - "NotifyTMUFuelConsumptionEvent(ay)"
+              - "NotifyTMUBCANCARIFEvent(ay)"
+              - "NotifyTMUDIAGVINInformEvent(ay)"
+              - "NotifyTMUPanicEvent(ay)"
+              - "NotifyTMUMCANStatusEvent(ay)"
+              - "NotifyTMUKeyPressEvent(ay)"
+        "/com/lge/car/micom":
+          "com.lge.car.micom.audio":
+            methods:
+              - "SetAudioMainCHChange(ay)"
+              - "SetAudioMixingCHChange(ay)"
+              - "SetAudioVolume(ay)"
+              - "SetAudioSetup(ay)"
+              - "SetBeepPlay(ay)"
+              - "SetAudioMute(ay) -> (ay)"
+              - "SetCurrentModeVolume(ay)"
+              - "SetAudioSpeakerCtrl(ay)"
+              - "SetAudioLastMemory(ay) -> (ay)"
+              - "SetAudioClusterAnimationCtrl(ay) -> (ay)"
+              - "AskVolumeInfo() -> (ay)"
+              - "AskAudioMuteInfo() -> (ay)"
+              - "AskAMPSupportInfo() -> (ay)"
+              - "AskSoundSetupInfo() -> (ay)"
+              - "AskAudioLastMemory() -> (ay)"
+              - "AskAudioSRCScaleInfo(ay) -> (ay)"
+            signals:
+              - "NotifyAudioVolumeStep(ay)"
+              - "NotifyAudioVolumeStepChangeEvent(ay)"
+              - "NotifySoundMICStatus(ay)"
+              - "NotifyAudioSetupControl(ay)"
+              - "NotifyAudioMainCHChange(ay)"
+              - "NotifyAudioMixingCHChange(ay)"
+              - "NotifySetAudioVolume(ay)"
+    "com.lge.hkmc.avn.locationmanager":
+      owner_binary: "LocationManager"
+      smack_label: "App::locationmanager"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.tms.vcrmapp":
+      owner_binary: "TmsVcrmApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/vcrmInterface":
+          "com.lge.hkmc.tms.vcrmapp.vcrmInterface":
+            methods:
+              - "setUsageData(i:keyid,s:data) -> (b:setstatus)"
+            signals:
+              - "RequestSyncVcrmData(i:service)"
+              - "NotifyStdLogStatus(i:status)"
+    "net.connman":
+      owner_binary: "connmand"
+      smack_label: "App::connman"
+      introspected_root: true
+      objects:
+        "/":
+          "net.connman.Clock":
+            methods:
+              - "GetProperties() -> (a{sv}:properties)"
+              - "SetProperty(s:name,v:value)"
+            signals:
+              - "PropertyChanged(s:name,v:value)"
+          "net.connman.Manager":
+            methods:
+              - "GetProperties() -> (a{sv}:properties)"
+              - "SetProperty(s:name,v:value)"
+              - "GetTechnologies() -> (a(oa{sv}):technologies)"
+              - "RemoveProvider(o:provider)"
+              - "GetServices() -> (a(oa{sv}):services)"
+              - "GetPeers() -> (a(oa{sv}):peers)"
+              - "ConnectProvider(a{sv}:provider) -> (o:path)"
+              - "RegisterAgent(o:path)"
+              - "UnregisterAgent(o:path)"
+              - "RegisterCounter(o:path,u:accuracy,u:period)"
+              - "UnregisterCounter(o:path)"
+              - "CreateSession(a{sv}:settings,o:notifier) -> (o:session)"
+              - "DestroySession(o:session)"
+              - "RequestPrivateNetwork() -> (o:path,a{sv}:settings,h:socket)"
+              - "ReleasePrivateNetwork(o:path)"
+              - "RegisterPeerService(a{sv}:specification,b:master)"
+              - "UnregisterPeerService(a{sv}:specification)"
+              - "GetMACAddr() -> (s:name,v:value)"
+              - "GetWiFiTetherIP() -> (s:name,v:value)"
+              - "LookupService(a{sv}:specification) -> (s:name,v:value)"
+              - "GetStations() -> (a(a{sv}):MAC)"
+              - "ForgetNetwork(s:name,v:value)"
+              - "SignalPoll() -> (a{sv}:signalpoll)"
+              - "isWifiDev() -> (b:wifi)"
+              - "SetConfigMethods(s:name,v:value)"
+              - "GetOnlineService() -> (a{sv}:service)"
+            signals:
+              - "PropertyChanged(s:name,v:value)"
+              - "TechnologyAdded(o:path,a{sv}:properties)"
+              - "TechnologyRemoved(o:path)"
+              - "ServicesChanged(a(oa{sv}):changed,ao:removed)"
+              - "PeersChanged(a(oa{sv}):changed,ao:removed)"
+              - "ProvisionDiscoveryPBCRequest(o:path)"
+              - "ProvisionDiscoveryPBCResponse(o:path)"
+              - "ProvisionDiscoveryRequestEnterPin(o:path)"
+              - "ProvisionDiscoveryResponseEnterPin(o:path)"
+              - "ProvisionDiscoveryRequestDisplayPin(os:display)"
+              - "ProvisionDiscoveryResponseDisplayPin(os:display)"
+              - "ProvisionDiscoveryFailure(oi:discoveryfailure)"
+              - "GONegotiationRequest(o:request)"
+              - "GONegotiationFailure(oi:gonegotiationfailure)"
+              - "GONegotiationSuccess(oi:gonegotiationsuccess)"
+              - "PersistentGroupRemoved(o:path)"
+              - "GroupFinished()"
+              - "ConnectionDisconnected(o:path)"
+              - "InterfaceRemoved(s:name,v:value)"
+              - "WpsFailed(s:name,a{sv}:args)"
+              - "OnlineServiceChanged(a{sv}:service)"
+    "org.genivi.audiomanager":
+      owner_binary: "AudioManager"
+      smack_label: "_"
+      introspected_root: true
+      objects:
+        "/org/genivi/audiomanager":
+          "org.AudioManager.freedesktop.DBus.Introspectable":
+            methods:
+              - "Introspect() -> (s:xml_data)"
+            signals: []
+    "org.genivi.persistence.admin":
+      owner_binary: "pers_admin_svc"
+      smack_label: "_"
+      introspected_root: true
+      objects:
+        "/org/genivi/persistence/admin":
+          "org.genivi.persistence.admin":
+            methods:
+              - "RegisterPersAdminNotification(s:BusName,s:ObjName,i:NotificationFlag,u:TimeoutMs,u:AppPid) -> (i:ErrorCode)"
+              - "UnRegisterPersAdminNotification(s:BusName,s:ObjName,i:NotificationFlag,u:TimeoutMs) -> (i:ErrorCode)"
+              - "PersistenceAdminRequestCompleted(u:RequestId,i:Status) -> (i:ErrorCode)"
+            signals: []
+    "org.genivi.persistence.admin_svc":
+      owner_binary: "pers_admin_svc"
+      smack_label: "_"
+      introspected_root: true
+      objects:
+        "/org/genivi/persistence/admin":
+          "org.genivi.persistence.admin":
+            methods:
+              - "RegisterPersAdminNotification(s:BusName,s:ObjName,i:NotificationFlag,u:TimeoutMs,u:AppPid) -> (i:ErrorCode)"
+              - "UnRegisterPersAdminNotification(s:BusName,s:ObjName,i:NotificationFlag,u:TimeoutMs) -> (i:ErrorCode)"
+              - "PersistenceAdminRequestCompleted(u:RequestId,i:Status) -> (i:ErrorCode)"
+            signals: []
+  session:
+    "com.lge.PlayerEngine":
+      owner_binary: "playerengine"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/com/lge/PlayerEngine":
+          "com.lge.PlayerEngine":
+            methods:
+              - "Play() -> (b:result)"
+              - "Pause() -> (b:result)"
+              - "Stop() -> (b:result)"
+              - "FastForward(d:step) -> (b:result)"
+              - "Rewind(d:step) -> (b:result)"
+              - "SetURI(s:uri,s:option) -> (b:result)"
+              - "SetPosition(x:position) -> (b:result)"
+              - "StopRateChange() -> (b:result)"
+              - "SetSubtitleEnable(b:show) -> (b:result)"
+              - "SetSubtitleLanguageIndex(i:language) -> (b:result)"
+              - "SetSubtitleLanguage(s:language) -> (b:result)"
+              - "SetAudioLanguage(i:index) -> (b:result)"
+              - "SetAudioMute(b:mute) -> (b:result)"
+              - "SetAudioVolume(d:volume) -> (b:result)"
+              - "SetVideoWindow(s:info) -> (b:result)"
+              - "ExitProgram()"
+            signals:
+              - "StateChange(s:value)"
+    "com.lge.avn.appeuradio.widget":
+      owner_binary: "AppEURadio"
+      smack_label: "App::euradio"
+      introspected_root: false
+      objects: {}
+    "com.lge.avn.applauncher":
+      owner_binary: "AppLauncher"
+      smack_label: "_"
+      introspected_root: true
+      objects:
+        "/Inform":
+          "com.lge.avn.applauncher.inform":
+            methods:
+              - "launched(i:appid,s:appname)"
+            signals:
+              - "preloadcomplete()"
+              - "appterminate(s:appname,i:signum)"
+        "/Request":
+          "com.lge.avn.applauncher.request":
+            methods:
+              - "launch(i:appid,s:appname,s:applocation)"
+              - "launch(i:appid,s:appname,s:applocation,b:engcapturemode)"
+              - "launch(i:appid,s:appname,s:applocation,b:engcapturemode,b:emmctestmode)"
+              - "terminate(i:appid)"
+              - "appkill(s:appname)"
+            signals: []
+    "com.lge.car.timemanager":
+      owner_binary: "TimeManager"
+      smack_label: "_"
+      introspected_root: false
+      objects: {}
+    "com.lge.disti.voiceapp":
+      owner_binary: "target_exe"
+      smack_label: "App::vh"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.AppEURadio":
+      owner_binary: "AppEURadio"
+      smack_label: "App::euradio"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.AppFMAMWidget":
+      owner_binary: "AppEURadio"
+      smack_label: "App::euradio"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.AppVR":
+      owner_binary: "AppVH"
+      smack_label: "App::vh"
+      introspected_root: true
+      objects:
+        "/broadcast":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "audio_play_request(i:reason,i:avmode,i:command)"
+              - "notify_event(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:key,i:status)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+              - "mirrorkey(i:key,i:status)"
+              - "initok()"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registerswrckey(av:value)"
+              - "registerfaceplatekey(av:value)"
+              - "registertouchkey(av:value)"
+              - "registervrcommandkey(av:value)"
+              - "registeraudiomode(av:value)"
+              - "registercallingmode(av:value)"
+              - "registerplayenable(b:value)"
+          "com.lge.avn.appmanager.info":
+            methods:
+              - "set_sleep_status(i:appid)"
+              - "ask_last_radio_audio() -> (i:audiomode)"
+              - "ask_last_media_audio(i:plane) -> (i:audiomode)"
+              - "ask_last_media_audio_source(i:plane) -> (i:audiomode)"
+              - "ask_last_media_video_source(i:plane) -> (i:videomode)"
+              - "ask_last_audio() -> (i:audiomode)"
+              - "ask_usb1_audio_play_enable_status() -> (i:status)"
+              - "ask_usb1_video_play_enable_status() -> (i:status)"
+              - "ask_usb2_audio_play_enable_status() -> (i:status)"
+              - "ask_usb2_video_play_enable_status() -> (i:status)"
+              - "ask_disc_audio_play_enable_status() -> (i:status)"
+              - "ask_disc_video_play_enable_status() -> (i:status)"
+              - "ask_ipod_total_play_enable_status() -> (i:ipod1,i:ipod2)"
+              - "ask_ipod1_play_enable_status() -> (i:status)"
+              - "ask_ipod2_play_enable_status() -> (i:status)"
+              - "ask_bt_total_play_enable_status() -> (i:bt_music,i:bt_siri)"
+              - "ask_bt_music_play_enable_status() -> (i:status)"
+              - "ask_bt_siri_play_enable_status() -> (i:status)"
+              - "ask_voice_memo_status() -> (i:status)"
+              - "set_ameba_vr_enable(b:status)"
+              - "set_ameba_vr_running(b:status)"
+            signals:
+              - "power_status(i:status)"
+              - "call_status(i:appid,i:status)"
+              - "sleep_status(i:status)"
+              - "ipod1_play_enable_status(b:status)"
+              - "ipod2_play_enable_status(b:status)"
+              - "usb1_audio_play_enable_status(b:status)"
+              - "usb2_audio_play_enable_status(b:status)"
+              - "usb1_video_play_enable_status(b:status)"
+              - "usb2_video_play_enable_status(b:status)"
+              - "vr_status(i:appid,i:status)"
+              - "request_register_all_app()"
+          "com.lge.avn.appvh.AmebaEnable":
+            methods:
+              - "AmebaEnable() -> (b:enable)"
+            signals: []
+          "com.lge.avn.appvh.CallFromVr":
+            methods:
+              - "CallFromVr() -> (b:result)"
+            signals: []
+          "com.lge.avn.appvh.atversionttsreq":
+            methods:
+              - "AtVersionTtsReq() -> (s:tts_version)"
+            signals: []
+          "com.lge.avn.appvh.atversionvrreq":
+            methods:
+              - "AtVersionVrReq() -> (s:vr_version)"
+              - "AtVersionVrReqAll() -> (s:vr_version_all)"
+            signals: []
+          "com.lge.avn.appvh.atvrendreq":
+            methods:
+              - "AtVrEndReq() -> (ay:vr_end_result)"
+            signals: []
+          "com.lge.avn.appvh.atvrstartreq":
+            methods:
+              - "AtVrStartReq(i:keyType) -> (ay:vr_start_result)"
+            signals: []
+          "com.lge.avn.appvh.smsinterface":
+            methods:
+              - "sendSmsInfo(s:smsName,s:smsPhoneNum,s:smsText)"
+            signals: []
+          "com.lge.avn.appvh.ttsinterface":
+            methods:
+              - "RequestTtsPlay(i:ttsCallerID,i:ttsType,s:ttsExpression) -> (i:result)"
+              - "RequestTtsStop(i:ttsCallerID,i:ttsType) -> (i:result)"
+            signals:
+              - "ResponseTtsPlayStatus(i:ttsCallerID,i:ttsStatus)"
+          "com.lge.avn.appvh.updatedcallhistory":
+            methods:
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+            signals: []
+          "com.lge.car.micom.can":
+            methods:
+              - "SetAutoTestKeyControl(ay)"
+              - "SetAutoTestWIPIDControl(ay)"
+              - "SetSXMRADIOID(ay)"
+              - "SetDATCInitialRequest()"
+              - "SetCARSETInitialRequest()"
+              - "SetPGSInitialRequest()"
+              - "SetAVMInitialRequest()"
+              - "SetClusterInitialRequest()"
+              - "SetUSMInitialRequest()"
+              - "SetExternalClockInitialRequest()"
+              - "SetLowFuelWarnningRequest()"
+              - "SetLevelGearInitialRequest()"
+              - "SetDVRSInitialRequest()"
+              - "SetCANAMP_HU_P_01Request()"
+              - "SetCANTPSENDMsg(ay)"
+              - "SetDTCSendMsg(ay)"
+              - "SetEDTAUXMICSTARTMsg(ay)"
+              - "SetCANIDMsgRequest(ay)"
+              - "SetTPIDMsgRequest(ay)"
+              - "SetDTCRequest(ay) -> (ay)"
+              - "SetBCANMicomRecv(ay)"
+              - "SetCCANMicomRecv(ay)"
+              - "SetCANMicomRecv(ay)"
+              - "SetCANTPMicomRecv(ay)"
+              - "SetCANEachMessageRequest(ay)"
+              - "SetGreenCarInitialRequest(ay)"
+              - "AskAutotestWIPID() -> (ay)"
+              - "AskCANMMCANMicomReq(ay)"
+              - "AskExtMMCanReq(ay)"
+              - "AskCANICANMicomReq(ay)"
+              - "AskCANTPMicomReq(ay)"
+              - "AskDTCReadRequest(ay) -> (ay)"
+              - "AskDTCClearRequest(ay) -> (ay)"
+              - "TestNotifyKeyFrontPannelEvent(ay)"
+              - "TestNotifyKeyCCPEvent(ay)"
+              - "TestNotifyKeyRRCEvent(ay)"
+              - "TestNotifyKeySWRCEvent(ay)"
+              - "TestNotifyKeyREAREvent(ay)"
+              - "TestNotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyCanDTCFinishEvent(ay)"
+            signals:
+              - "NotifyKeyFrontPannelEvent(ay)"
+              - "NotifyKeyCCPEvent(ay)"
+              - "NotifyKeyRRCEvent(ay)"
+              - "NotifyKeySWRCEvent(ay)"
+              - "NotifyKeyREAREvent(ay)"
+              - "NotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyEDTStatusEvent(ay)"
+              - "NotifyKEYPressCounterEvent(ay)"
+              - "NotifyCANTPRECVMsg(ay)"
+              - "NotifyCANTPMicomSend(ay)"
+              - "NotifyMCANEachMsg(ay)"
+              - "NotifyICANEachMsg(ay)"
+              - "NotifyBCANEachMsg(ay)"
+          "com.lge.car.micom.ihu":
+            methods:
+              - "SetHWPowerKeyControl(ay)"
+              - "SetHWLCDBackLightControl(ay)"
+              - "SetHWLCDPWMControl(ay) -> (ay)"
+              - "SetHWFanControl(ay)"
+              - "SetHWPeripheralReset(ay)"
+              - "SetHWMicControl(ay)"
+              - "SetHWRTCSet(ay)"
+              - "SetHWCameraPowerControl(ay)"
+              - "SetHWDiscIndicationLEDControl(ay)"
+              - "SetHWBTPowerControl(ay)"
+              - "SetETCGUIMode(ay)"
+              - "SetETCAppBootComplete(ay)"
+              - "SetETCFactorySetting(ay)"
+              - "AskEtcCarInformationRead() -> (ay)"
+              - "SetETCOptionSet(ay) -> (ay)"
+              - "SetETCSleepConfirm(ay)"
+              - "SetETCEEPROMWrite(ay)"
+              - "SetETCTuningModeSet(ay) -> (ay)"
+              - "SetETCLanguageInfoSet(ay)"
+              - "SetMainImageUpgrade(ay)"
+              - "SetETCNaviSCCDataSend(ay)"
+              - "SetETCCPUAliveMsg(ay)"
+              - "SetETCMPAUTOModeTestMsg(ay)"
+              - "SetETCEmergencyConditionMsg(ay)"
+              - "SetSettingValueStatusMsg(ay)"
+              - "SetETCSWVersionMsg(ay)"
+              - "SetETCBTMACAddrStore(ay)"
+              - "SetETCCPUBIOSWDTCNTCLR(ay)"
+              - "SetSYSVariantOptionSet(ay) -> (ay)"
+              - "AskSysVersion() -> (ay)"
+              - "AskSysBootinfo() -> (ay)"
+              - "AskHDRVersion() -> (ay)"
+              - "AskExternalSPDIFAMPVersion() -> (ay)"
+              - "AskLCDSetInfoValue() -> (ay)"
+              - "AskLanguageInfoValue(ay) -> (ay)"
+              - "AskEEPROMRead(ay) -> (ay)"
+              - "AskSettingInfoValue() -> (ay)"
+              - "AskBTMACAddr(ay) -> (ay)"
+              - "AskInfoFaultCodeStatus(ay) -> (ay)"
+              - "SetCustomSetting(ay)"
+              - "SetControlKeyLock(ay)"
+              - "AskCustomSetting(ay) -> (ay)"
+              - "SetControlTimeFormat(ay)"
+              - "SetDIDInfo(ay)"
+            signals:
+              - "NotifyETCCarIFStatusEvent(ay)"
+              - "NotifyETCPeriodicAVNStatusEvent(ay)"
+              - "NotifySpeedValueEvent(ay)"
+              - "NotifyETCPopupEvent(ay)"
+              - "NotifyETCPowerKeyEvent(ay)"
+              - "NotifyETCNaviSCCMsgTriggerEvent(ay)"
+              - "NotifyETCLCDSetInfoEvent(ay)"
+              - "NotifyKeyEvent(ay)"
+              - "NotifyInfoFaultCodeStatusEvent(ay)"
+          "com.lge.hkmc.avn.BluetoothHMI.interface":
+            methods:
+              - "RegisterRequest(a(ii):btrequestinfo)"
+              - "UnregisterRequest(a(ii):btrequestinfo)"
+              - "BTStatusChanged(ay:eventData)"
+              - "BluetoothRequest(a(ii):bluetoothrequest)"
+              - "BluetoothResponse(a(ii):bluetoothresponse)"
+              - "askBTSCOStatus() -> (b:status)"
+              - "BluetoothDownloadPhonebook()"
+              - "disconnectBTtoUpgradeFirmware()"
+              - "sendToneToBTPhone(s:keyTone)"
+              - "isShowingPhoneScreen() -> (b:status)"
+              - "MP_BT_BOOT_CHECK() -> (ay)"
+              - "MP_BT_DUT_REQ(v:data) -> (ay)"
+              - "MP_BT_AUDIO_CH_OPEN_REQ() -> (ay)"
+              - "MP_BT_AUDIO_CH_CLOSE_REQ() -> (ay)"
+              - "MP_BT_CONNECT_REQ(v:data) -> (ay)"
+              - "MP_BT_SEARCH_REQ() -> (ay)"
+              - "MP_BT_CONNECT_MAC_REQ() -> (ay)"
+              - "MP_BT_RESET_REQ() -> (ay)"
+              - "MP_BT_INCOMING_ACCEPT_REQ() -> (ay)"
+              - "MP_BT_CALL_DISCONNECT_REQ() -> (ay)"
+              - "MP_BT_RSSI_REQ() -> (ay)"
+              - "MP_BT2_RESET_REQ() -> (ay)"
+              - "MP_VERSION_BT_REQ() -> (ay)"
+            signals:
+              - "call_status(i:appid,i:status)"
+              - "NotifyBTReady(i:appid)"
+              - "NotifyBTConnectionInfo(b:status)"
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+              - "BTSupportOutboxState(b:status)"
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "askCurrentStatusOfCommandSearch(i:commandID) -> (i:status)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifyOSDRequestHide(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "NotifyShowFullScreen(i:cmd)"
+              - "NotifyShowNormalScreen(i:cmd)"
+              - "ControllPlaybackFromAssistant(i:action) -> (i:response_action)"
+              - "NotifyStatusbarShowRequest(i:display,i:show)"
+              - "NotifySystemOSDRequest(i:appId,i:index,i:plane,i:show,i:priority)"
+              - "NotifyIndexSystemPopupRequest(i:appId,i:index,i:plane,i:show)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyStatusbarRequest()"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifyUserChangedAWState(i:m_fullModeSS)"
+              - "NotifyOsdPopupCaptureStart()"
+              - "FinishOsdPopupCapture(i:result)"
+              - "NotifyEcallStatusFromAppStandbyClock(i:status)"
+              - "NotifyFactoryReset(i:appId)"
+              - "notifyKeypadSearchingState(i:state,as:listDBPath)"
+              - "NotifyCurrentPopUpStatus(int:plane,int:appId,int:popupId,int:priority)"
+          "com.lge.hkmc.avn.appmirrorlink":
+            methods:
+              - "getMLGPSDataLM(ay)"
+              - "setMLNaviFocusFG(b:status)"
+            signals:
+              - "MLConnectState(i:state)"
+              - "AOAPState(i:state)"
+          "org.genivi.audiomanager.commandinterface":
+            methods:
+              - "Connect(q:sourceID,q:sinkID) -> (n:result,q:mainConnectionID)"
+              - "Disconnect(q:mainConnectionID) -> (n:result)"
+              - "SetSinkMuteState(q:sinkID,n:muteState) -> (n:result)"
+              - "GetListMainConnections() -> (n:result,a(qqqnn):listConnections)"
+            signals:
+              - "removedMainConnection(q)"
+              - "SourceNotification(q:sourceID,n:type,n:value)"
+        "/navigation":
+          alias_of_previous_object: true
+        "/navigation_map":
+          alias_of_previous_object: true
+        "/org/genivi/audiomanager/commandinterface":
+          alias_of_previous_object: true
+    "com.lge.hkmc.avn.BluetoothHMI":
+      owner_binary: "BluetoothHMI"
+      smack_label: "App::bluetooth"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/":
+          "com.lge.avn.tms.engineer":
+            methods:
+              - "getVcrmGpsChecked() -> (i:status)"
+              - "setVcrmGpsChecked(i:status)"
+            signals:
+              - "notifyVcrmGpsChecked(i:status)"
+              - "notifyAntennaAlways(i:status)"
+        "/vrm":
+          "local.TmsGuiApp.VrmGui":
+            methods:
+              - "changeNoServiceTimer()"
+              - "receiveClockFormatChanged(i:format)"
+              - "receive_CallCondition(s:_callPower,s:_btCallPower)"
+              - "receive_countryCondition(s:_country)"
+              - "receiveDiagStatus(i:_diagReady)"
+              - "receiveDrvStatus(i:_speedError,i:_drvGatherStatus)"
+              - "receivePowerStatus(i:_acc,i:_ign,i:_stationary,i:_moving,i:_engine)"
+              - "receiveProvStatus(i:_provDRI,i:_provMANUAL,i:_provAUTO,i:_provStatus)"
+              - "receiveFaultStatus(as:faultEcuNameList,as:faultEcuIdList)"
+              - "receiveRequestGuiType()"
+              - "receiveRequestSupportDayNight()"
+              - "receive_Manual_from_FgApp(s:type,as:title,as:ecuId,as:message)"
+              - "receive_Manual_from_FgApp_v2(s:type,as:message,as:ecuId,as:systemName,as:failureStatus,as:systemMessage)"
+              - "receive_TimeInfo_from_FgApp(s:arg_enable,s:arg_year,s:arg_mon,s:arg_day,s:arg_hr,s:arg_min)"
+              - "receive_RobotCondition(s:arg)"
+              - "receive_CcuDiagStatus(s:arg)"
+              - "receive_HuDiagStatus(s:arg)"
+              - "receiveDrvInfoData(a{sv}:data)"
+              - "setDrvInfoInstantData(a{sv}:data)"
+              - "setDrvInfoInstantKphData(a{sv}:data)"
+              - "setDrvInfoInstantMphData(a{sv}:data)"
+              - "setDrvInfoCumulativeData(a{sv}:data)"
+              - "setDrvInfoCumulativeKphData(a{sv}:data)"
+              - "setDrvInfoCumulativeMphData(a{sv}:data)"
+              - "receiveSpeedUnitStatus(i:value)"
+              - "receive_PopUp_from_FgApp(s:value)"
+              - "receive_Osd_from_FgApp()"
+              - "changed_HMI_ManualResult()"
+              - "RequestMas()"
+              - "SystemPopupResponse(i:appid,i:popupid,i:response)"
+              - "CurrentSystemPopupStatus(i:plane,i:appId,i:popupId,i:priority)"
+              - "SystemPopupState(i:plane,i:state)"
+              - "RecvLocalTime(u:year,u:month,u:day,u:hour,u:min,u:sec,u:val,u:dow)"
+              - "slotNotifyPrivacyModeState(b:privacyMode)"
+              - "checkPrivacyModeState()"
+              - "amebaVrRunningChangeHandler()"
+            signals: []
+    "com.lge.hkmc.avn.appfunc.AppCamera":
+      owner_binary: "AppCamera"
+      smack_label: "App::camera"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.AppDMClient":
+      owner_binary: "AppScomoDM"
+      smack_label: "App::upgrade"
+      introspected_root: true
+      objects:
+        "/fotaInterface":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:value)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registertouchkey(av:value)"
+          "com.lge.avn.appmanager.notification":
+            methods: []
+            signals:
+              - "notification(i:type,i:command)"
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane)"
+            signals: []
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command)"
+            signals: []
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "NotifyStatusbarRequest(ay)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "requestTotalDiskSpace() -> (ay:value)"
+              - "requestClearMyMusicInfo() -> (i:value)"
+              - "NotifyStatusbarShowRequest(int,int)"
+              - "NotifyLocalPopupStatusChanged(i:eStatus,i:eScrType)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyConfirmStatus(b:status)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyTimeFormatChanged(i:msg)"
+              - "NotifySoundNaviPriorityChanged(i:msg)"
+              - "NotifyUnitSettingChanged(i:msg)"
+              - "NotifyAWEnableChanged(i:msg)"
+              - "NotifyCustomSettingChanged(ay:ba)"
+              - "NotifyDeviceStatusChanged(ay:eventData)"
+              - "NotifySystemDefaultSet(i:appID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyLocalPopupChanged(i:eStatus,i:eScrType)"
+              - "updateSignal(i:update,i:percent,s:dlContents)"
+              - "updateSignal(i:update,i:percent,i:msgIndex)"
+              - "NotifySystemUpdateChanged(i:update)"
+              - "NotifyRegionChanged(i:region)"
+              - "sleep_status(i:status)"
+              - "NotifyVolumeSettingStateChanged(i:plane,i:state)"
+              - "NofityScheduledUpdateFinish(i:success,s:version,s:date,s:resulturl,i:updatetype,s:mapversion,s:humodelname,s:huserialno,s:mapserialno)"
+          "com.lge.hkmc.avn.upgrade.fota.fotaInterface":
+            methods:
+              - "mfGetUpdateSrcPath() -> (s:value)"
+              - "reqUALaunchingInfo() -> (a{sv})"
+              - "GetOTAEnableStatus() -> (i:value)"
+              - "setOFFlineMode(i:mode) -> (i:result)"
+              - "otaResetRequest(i:mode) -> (i:result)"
+              - "getVersionQString() -> (s:value)"
+              - "onScomoUpdateStatus(s:eventId,i:unitType,i:resultCode,i:updateTime)"
+              - "onScomoUpdateResult(s:eventId,ay:unitList,as:resultList)"
+              - "onScomoFgConditionChanged(i:fgCondition)"
+              - "cancelOTASession(b:resetAll) -> (b:result)"
+              - "saveWhatsNewDetails(i:updateType)"
+              - "responsedFromUA(i:type)"
+              - "getCurrDMUiId() -> (i:currUiId)"
+              - "uaRelaunch()"
+              - "requestFotaUpdateViewState() -> (i:state)"
+            signals:
+              - "onModeChangeCompleted(i:result)"
+              - "sig_OTADonwloadProgress(i:value)"
+              - "sig_OTACarStatus(i:vehiclePwr,i:grearP,i:parkingBrk,i:extLamp,i:hoodClosed)"
+              - "sig_OTAUIReadyRequest(i:value)"
+              - "sigSendEventFromUA(i:nEvent)"
+              - "sigStateInform(i:uaState)"
+          "org.ofono.VendorSpecific":
+            methods: []
+            signals:
+              - "PropertyChanged(s:name,v:value)"
+              - "ModemException(s:file_name)"
+        "/lgeivi_0":
+          alias_of_previous_object: true
+    "com.lge.hkmc.avn.appfunc.AppHomeScreen":
+      owner_binary: "AppHomeScreen"
+      smack_label: "App::home"
+      introspected_root: true
+      objects:
+        "/PhevInterface":
+          "com.lge.hkmc.avn.appfunc.appphev.phevinterface":
+            methods:
+              - "get_distance_to_empty() -> (i:response)"
+              - "get_bat_state() -> (d:response)"
+              - "get_CurrentChargeLocation() -> (s:response)"
+              - "responseDischargeV2G() -> (i)"
+            signals:
+              - "sig_NearbyStation(d:distance,i:unit,i:direction,s:station_name,s:station_addr)"
+              - "sig_ChargeLocationState(i:charge_location_state)"
+              - "sig_SetBeepSound()"
+              - "sig_SendPHEVInfo()"
+              - "ResDteButtonState(i:ResDteButtonState)"
+              - "ReqDteButtonState()"
+    "com.lge.hkmc.avn.appfunc.AppOSDManager":
+      owner_binary: "AppOSDManager"
+      smack_label: "_"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.AppSetup":
+      owner_binary: "AppSetup"
+      smack_label: "App::setup"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.AppStandbyClock":
+      owner_binary: "AppStandbyClock"
+      smack_label: "App::standbyclock"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.AppUpgrade":
+      owner_binary: "AppUpgrade"
+      smack_label: "App::upgrade"
+      introspected_root: true
+      objects:
+        "/uaInterface":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:value)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+            signals: []
+          "com.lge.avn.appmanager.audiotransition":
+            methods:
+              - "audiomode(i:type,i:avmode)"
+            signals: []
+          "com.lge.avn.appmanager.notification":
+            methods: []
+            signals:
+              - "notification(i:type,i:command)"
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane)"
+            signals: []
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command)"
+            signals: []
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "NotifyRequestHomeScreen(ay)"
+              - "NotifyStatusbarRequest(ay)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyDeviceStatusChanged(ay:eventData)"
+              - "NotifyCurrentPopUpStatus(int:plane,int:appId,int:popupId)"
+              - "NotifySystemPopupState(int:plane,int:state)"
+              - "NotifySystemPopupResponse(i:appid,i:popupid,i:result)"
+              - "updateSignal(i:update,i:percent,s:dlContents)"
+              - "updateSignal(i:update,i:percent,i:msgIndex)"
+              - "updateAvailable(i:isEnable)"
+              - "updateStartPopUpNoSelect(i:selected)"
+              - "NotifySystemUpdateChanged(i:update)"
+              - "NotifyOsdPopupCaptureStart(i:id,s:path)"
+              - "FinishOsdPopupCapture(i:result)"
+              - "NofityScheduledUpdateFinish(i:success,s:version,s:date)"
+          "com.lge.hkmc.avn.upgrade.AppUpgrade.uaInterface":
+            methods:
+              - "startOTAUpdate(s:eventId,ay:unitList,b:forceUpdate)"
+              - "cancelOTAUpdate()"
+              - "usbMounted(s:mount_path,i:index,s:lable,s:production)"
+              - "usbUnMounted(s:mount_path,i:index,s:lable,s:production)"
+              - "getCurrentState() -> (i:state)"
+              - "getCurrUAUiId() -> (i:showingPopUp)"
+              - "startEngOTAUpdate()"
+            signals:
+              - "downloadOTAState(i:updateType,i:downloadState)"
+    "com.lge.hkmc.avn.appfunc.AssistantWindow":
+      owner_binary: "AppHomeScreen"
+      smack_label: "App::home"
+      introspected_root: true
+      objects:
+        "/PhevInterface":
+          "com.lge.hkmc.avn.appfunc.appphev.phevinterface":
+            methods:
+              - "get_distance_to_empty() -> (i:response)"
+              - "get_bat_state() -> (d:response)"
+              - "get_CurrentChargeLocation() -> (s:response)"
+              - "responseDischargeV2G() -> (i)"
+            signals:
+              - "sig_NearbyStation(d:distance,i:unit,i:direction,s:station_name,s:station_addr)"
+              - "sig_ChargeLocationState(i:charge_location_state)"
+              - "sig_SetBeepSound()"
+              - "sig_SendPHEVInfo()"
+              - "ResDteButtonState(i:ResDteButtonState)"
+              - "ReqDteButtonState()"
+    "com.lge.hkmc.avn.appfunc.NotificationManager":
+      owner_binary: "NotificationMan"
+      smack_label: "_"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.UserProfileManager":
+      owner_binary: "UserProfileMana"
+      smack_label: "App::userprofilemanager"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.appfunc.appphev":
+      owner_binary: "AppHomeScreen"
+      smack_label: "App::home"
+      introspected_root: true
+      objects:
+        "/PhevInterface":
+          "com.lge.hkmc.avn.appfunc.appphev.phevinterface":
+            methods:
+              - "get_distance_to_empty() -> (i:response)"
+              - "get_bat_state() -> (d:response)"
+              - "get_CurrentChargeLocation() -> (s:response)"
+              - "responseDischargeV2G() -> (i)"
+            signals:
+              - "sig_NearbyStation(d:distance,i:unit,i:direction,s:station_name,s:station_addr)"
+              - "sig_ChargeLocationState(i:charge_location_state)"
+              - "sig_SetBeepSound()"
+              - "sig_SendPHEVInfo()"
+              - "ResDteButtonState(i:ResDteButtonState)"
+              - "ReqDteButtonState()"
+    "com.lge.hkmc.avn.appmirrorlink":
+      owner_binary: "AppVH"
+      smack_label: "App::vh"
+      introspected_root: true
+      objects:
+        "/broadcast":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "audio_play_request(i:reason,i:avmode,i:command)"
+              - "notify_event(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:key,i:status)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+              - "mirrorkey(i:key,i:status)"
+              - "initok()"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registerswrckey(av:value)"
+              - "registerfaceplatekey(av:value)"
+              - "registertouchkey(av:value)"
+              - "registervrcommandkey(av:value)"
+              - "registeraudiomode(av:value)"
+              - "registercallingmode(av:value)"
+              - "registerplayenable(b:value)"
+          "com.lge.avn.appmanager.info":
+            methods:
+              - "set_sleep_status(i:appid)"
+              - "ask_last_radio_audio() -> (i:audiomode)"
+              - "ask_last_media_audio(i:plane) -> (i:audiomode)"
+              - "ask_last_media_audio_source(i:plane) -> (i:audiomode)"
+              - "ask_last_media_video_source(i:plane) -> (i:videomode)"
+              - "ask_last_audio() -> (i:audiomode)"
+              - "ask_usb1_audio_play_enable_status() -> (i:status)"
+              - "ask_usb1_video_play_enable_status() -> (i:status)"
+              - "ask_usb2_audio_play_enable_status() -> (i:status)"
+              - "ask_usb2_video_play_enable_status() -> (i:status)"
+              - "ask_disc_audio_play_enable_status() -> (i:status)"
+              - "ask_disc_video_play_enable_status() -> (i:status)"
+              - "ask_ipod_total_play_enable_status() -> (i:ipod1,i:ipod2)"
+              - "ask_ipod1_play_enable_status() -> (i:status)"
+              - "ask_ipod2_play_enable_status() -> (i:status)"
+              - "ask_bt_total_play_enable_status() -> (i:bt_music,i:bt_siri)"
+              - "ask_bt_music_play_enable_status() -> (i:status)"
+              - "ask_bt_siri_play_enable_status() -> (i:status)"
+              - "ask_voice_memo_status() -> (i:status)"
+              - "set_ameba_vr_enable(b:status)"
+              - "set_ameba_vr_running(b:status)"
+            signals:
+              - "power_status(i:status)"
+              - "call_status(i:appid,i:status)"
+              - "sleep_status(i:status)"
+              - "ipod1_play_enable_status(b:status)"
+              - "ipod2_play_enable_status(b:status)"
+              - "usb1_audio_play_enable_status(b:status)"
+              - "usb2_audio_play_enable_status(b:status)"
+              - "usb1_video_play_enable_status(b:status)"
+              - "usb2_video_play_enable_status(b:status)"
+              - "vr_status(i:appid,i:status)"
+              - "request_register_all_app()"
+          "com.lge.avn.appvh.AmebaEnable":
+            methods:
+              - "AmebaEnable() -> (b:enable)"
+            signals: []
+          "com.lge.avn.appvh.CallFromVr":
+            methods:
+              - "CallFromVr() -> (b:result)"
+            signals: []
+          "com.lge.avn.appvh.atversionttsreq":
+            methods:
+              - "AtVersionTtsReq() -> (s:tts_version)"
+            signals: []
+          "com.lge.avn.appvh.atversionvrreq":
+            methods:
+              - "AtVersionVrReq() -> (s:vr_version)"
+              - "AtVersionVrReqAll() -> (s:vr_version_all)"
+            signals: []
+          "com.lge.avn.appvh.atvrendreq":
+            methods:
+              - "AtVrEndReq() -> (ay:vr_end_result)"
+            signals: []
+          "com.lge.avn.appvh.atvrstartreq":
+            methods:
+              - "AtVrStartReq(i:keyType) -> (ay:vr_start_result)"
+            signals: []
+          "com.lge.avn.appvh.smsinterface":
+            methods:
+              - "sendSmsInfo(s:smsName,s:smsPhoneNum,s:smsText)"
+            signals: []
+          "com.lge.avn.appvh.ttsinterface":
+            methods:
+              - "RequestTtsPlay(i:ttsCallerID,i:ttsType,s:ttsExpression) -> (i:result)"
+              - "RequestTtsStop(i:ttsCallerID,i:ttsType) -> (i:result)"
+            signals:
+              - "ResponseTtsPlayStatus(i:ttsCallerID,i:ttsStatus)"
+          "com.lge.avn.appvh.updatedcallhistory":
+            methods:
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+            signals: []
+          "com.lge.car.micom.can":
+            methods:
+              - "SetAutoTestKeyControl(ay)"
+              - "SetAutoTestWIPIDControl(ay)"
+              - "SetSXMRADIOID(ay)"
+              - "SetDATCInitialRequest()"
+              - "SetCARSETInitialRequest()"
+              - "SetPGSInitialRequest()"
+              - "SetAVMInitialRequest()"
+              - "SetClusterInitialRequest()"
+              - "SetUSMInitialRequest()"
+              - "SetExternalClockInitialRequest()"
+              - "SetLowFuelWarnningRequest()"
+              - "SetLevelGearInitialRequest()"
+              - "SetDVRSInitialRequest()"
+              - "SetCANAMP_HU_P_01Request()"
+              - "SetCANTPSENDMsg(ay)"
+              - "SetDTCSendMsg(ay)"
+              - "SetEDTAUXMICSTARTMsg(ay)"
+              - "SetCANIDMsgRequest(ay)"
+              - "SetTPIDMsgRequest(ay)"
+              - "SetDTCRequest(ay) -> (ay)"
+              - "SetBCANMicomRecv(ay)"
+              - "SetCCANMicomRecv(ay)"
+              - "SetCANMicomRecv(ay)"
+              - "SetCANTPMicomRecv(ay)"
+              - "SetCANEachMessageRequest(ay)"
+              - "SetGreenCarInitialRequest(ay)"
+              - "AskAutotestWIPID() -> (ay)"
+              - "AskCANMMCANMicomReq(ay)"
+              - "AskExtMMCanReq(ay)"
+              - "AskCANICANMicomReq(ay)"
+              - "AskCANTPMicomReq(ay)"
+              - "AskDTCReadRequest(ay) -> (ay)"
+              - "AskDTCClearRequest(ay) -> (ay)"
+              - "TestNotifyKeyFrontPannelEvent(ay)"
+              - "TestNotifyKeyCCPEvent(ay)"
+              - "TestNotifyKeyRRCEvent(ay)"
+              - "TestNotifyKeySWRCEvent(ay)"
+              - "TestNotifyKeyREAREvent(ay)"
+              - "TestNotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyCanDTCFinishEvent(ay)"
+            signals:
+              - "NotifyKeyFrontPannelEvent(ay)"
+              - "NotifyKeyCCPEvent(ay)"
+              - "NotifyKeyRRCEvent(ay)"
+              - "NotifyKeySWRCEvent(ay)"
+              - "NotifyKeyREAREvent(ay)"
+              - "NotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyEDTStatusEvent(ay)"
+              - "NotifyKEYPressCounterEvent(ay)"
+              - "NotifyCANTPRECVMsg(ay)"
+              - "NotifyCANTPMicomSend(ay)"
+              - "NotifyMCANEachMsg(ay)"
+              - "NotifyICANEachMsg(ay)"
+              - "NotifyBCANEachMsg(ay)"
+          "com.lge.car.micom.ihu":
+            methods:
+              - "SetHWPowerKeyControl(ay)"
+              - "SetHWLCDBackLightControl(ay)"
+              - "SetHWLCDPWMControl(ay) -> (ay)"
+              - "SetHWFanControl(ay)"
+              - "SetHWPeripheralReset(ay)"
+              - "SetHWMicControl(ay)"
+              - "SetHWRTCSet(ay)"
+              - "SetHWCameraPowerControl(ay)"
+              - "SetHWDiscIndicationLEDControl(ay)"
+              - "SetHWBTPowerControl(ay)"
+              - "SetETCGUIMode(ay)"
+              - "SetETCAppBootComplete(ay)"
+              - "SetETCFactorySetting(ay)"
+              - "AskEtcCarInformationRead() -> (ay)"
+              - "SetETCOptionSet(ay) -> (ay)"
+              - "SetETCSleepConfirm(ay)"
+              - "SetETCEEPROMWrite(ay)"
+              - "SetETCTuningModeSet(ay) -> (ay)"
+              - "SetETCLanguageInfoSet(ay)"
+              - "SetMainImageUpgrade(ay)"
+              - "SetETCNaviSCCDataSend(ay)"
+              - "SetETCCPUAliveMsg(ay)"
+              - "SetETCMPAUTOModeTestMsg(ay)"
+              - "SetETCEmergencyConditionMsg(ay)"
+              - "SetSettingValueStatusMsg(ay)"
+              - "SetETCSWVersionMsg(ay)"
+              - "SetETCBTMACAddrStore(ay)"
+              - "SetETCCPUBIOSWDTCNTCLR(ay)"
+              - "SetSYSVariantOptionSet(ay) -> (ay)"
+              - "AskSysVersion() -> (ay)"
+              - "AskSysBootinfo() -> (ay)"
+              - "AskHDRVersion() -> (ay)"
+              - "AskExternalSPDIFAMPVersion() -> (ay)"
+              - "AskLCDSetInfoValue() -> (ay)"
+              - "AskLanguageInfoValue(ay) -> (ay)"
+              - "AskEEPROMRead(ay) -> (ay)"
+              - "AskSettingInfoValue() -> (ay)"
+              - "AskBTMACAddr(ay) -> (ay)"
+              - "AskInfoFaultCodeStatus(ay) -> (ay)"
+              - "SetCustomSetting(ay)"
+              - "SetControlKeyLock(ay)"
+              - "AskCustomSetting(ay) -> (ay)"
+              - "SetControlTimeFormat(ay)"
+              - "SetDIDInfo(ay)"
+            signals:
+              - "NotifyETCCarIFStatusEvent(ay)"
+              - "NotifyETCPeriodicAVNStatusEvent(ay)"
+              - "NotifySpeedValueEvent(ay)"
+              - "NotifyETCPopupEvent(ay)"
+              - "NotifyETCPowerKeyEvent(ay)"
+              - "NotifyETCNaviSCCMsgTriggerEvent(ay)"
+              - "NotifyETCLCDSetInfoEvent(ay)"
+              - "NotifyKeyEvent(ay)"
+              - "NotifyInfoFaultCodeStatusEvent(ay)"
+          "com.lge.hkmc.avn.BluetoothHMI.interface":
+            methods:
+              - "RegisterRequest(a(ii):btrequestinfo)"
+              - "UnregisterRequest(a(ii):btrequestinfo)"
+              - "BTStatusChanged(ay:eventData)"
+              - "BluetoothRequest(a(ii):bluetoothrequest)"
+              - "BluetoothResponse(a(ii):bluetoothresponse)"
+              - "askBTSCOStatus() -> (b:status)"
+              - "BluetoothDownloadPhonebook()"
+              - "disconnectBTtoUpgradeFirmware()"
+              - "sendToneToBTPhone(s:keyTone)"
+              - "isShowingPhoneScreen() -> (b:status)"
+              - "MP_BT_BOOT_CHECK() -> (ay)"
+              - "MP_BT_DUT_REQ(v:data) -> (ay)"
+              - "MP_BT_AUDIO_CH_OPEN_REQ() -> (ay)"
+              - "MP_BT_AUDIO_CH_CLOSE_REQ() -> (ay)"
+              - "MP_BT_CONNECT_REQ(v:data) -> (ay)"
+              - "MP_BT_SEARCH_REQ() -> (ay)"
+              - "MP_BT_CONNECT_MAC_REQ() -> (ay)"
+              - "MP_BT_RESET_REQ() -> (ay)"
+              - "MP_BT_INCOMING_ACCEPT_REQ() -> (ay)"
+              - "MP_BT_CALL_DISCONNECT_REQ() -> (ay)"
+              - "MP_BT_RSSI_REQ() -> (ay)"
+              - "MP_BT2_RESET_REQ() -> (ay)"
+              - "MP_VERSION_BT_REQ() -> (ay)"
+            signals:
+              - "call_status(i:appid,i:status)"
+              - "NotifyBTReady(i:appid)"
+              - "NotifyBTConnectionInfo(b:status)"
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+              - "BTSupportOutboxState(b:status)"
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "askCurrentStatusOfCommandSearch(i:commandID) -> (i:status)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifyOSDRequestHide(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "NotifyShowFullScreen(i:cmd)"
+              - "NotifyShowNormalScreen(i:cmd)"
+              - "ControllPlaybackFromAssistant(i:action) -> (i:response_action)"
+              - "NotifyStatusbarShowRequest(i:display,i:show)"
+              - "NotifySystemOSDRequest(i:appId,i:index,i:plane,i:show,i:priority)"
+              - "NotifyIndexSystemPopupRequest(i:appId,i:index,i:plane,i:show)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyStatusbarRequest()"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifyUserChangedAWState(i:m_fullModeSS)"
+              - "NotifyOsdPopupCaptureStart()"
+              - "FinishOsdPopupCapture(i:result)"
+              - "NotifyEcallStatusFromAppStandbyClock(i:status)"
+              - "NotifyFactoryReset(i:appId)"
+              - "notifyKeypadSearchingState(i:state,as:listDBPath)"
+              - "NotifyCurrentPopUpStatus(int:plane,int:appId,int:popupId,int:priority)"
+          "com.lge.hkmc.avn.appmirrorlink":
+            methods:
+              - "getMLGPSDataLM(ay)"
+              - "setMLNaviFocusFG(b:status)"
+            signals:
+              - "MLConnectState(i:state)"
+              - "AOAPState(i:state)"
+          "org.genivi.audiomanager.commandinterface":
+            methods:
+              - "Connect(q:sourceID,q:sinkID) -> (n:result,q:mainConnectionID)"
+              - "Disconnect(q:mainConnectionID) -> (n:result)"
+              - "SetSinkMuteState(q:sinkID,n:muteState) -> (n:result)"
+              - "GetListMainConnections() -> (n:result,a(qqqnn):listConnections)"
+            signals:
+              - "removedMainConnection(q)"
+              - "SourceNotification(q:sourceID,n:type,n:value)"
+        "/navigation":
+          alias_of_previous_object: true
+        "/navigation_map":
+          alias_of_previous_object: true
+        "/org/genivi/audiomanager/commandinterface":
+          alias_of_previous_object: true
+    "com.lge.hkmc.avn.appprojection":
+      owner_binary: "AppProjection"
+      smack_label: "App::projection"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.autotest.dab":
+      owner_binary: "AppEURadio"
+      smack_label: "App::euradio"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.autotest.radio":
+      owner_binary: "AppEURadio"
+      smack_label: "App::euradio"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.lma":
+      owner_binary: "LocationManager"
+      smack_label: "App::locationmanager"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.mediaplayer":
+      owner_binary: "AppMediaPlayer"
+      smack_label: "App::mediaplayer"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.Sports":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.css":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.fgapp":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.gis":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/gissql":
+          "com.lge.hkmc.avn.tms.gis.SqlConnection":
+            methods:
+              - "dbus_deleteCheckedPoiInfo(s:arg) -> (s)"
+              - "dbus_deleteCheckedDB(s:arg) -> (s)"
+              - "dbus_changeReadStatus(s:arg)"
+              - "dbus_sendCallinDetailPOIView(i:db_idx) -> (s)"
+              - "dbus_sendCallonPopup(i:db_idx)"
+              - "dbus_selectObjectinDetailPOIView(i:db_idx)"
+              - "dbus_getEtcInfo(s:key) -> (s)"
+              - "dbus_setEtcInfo(s:key,s:value)"
+            signals: []
+        "/tmsgis":
+          "com.lge.hkmc.avn.tms.gis.NaviConnection":
+            methods:
+              - "gisDataRequestforGRP(v:receiveData)"
+              - "gisDataRequestforLSC(v:receiveData)"
+              - "gisDataRequestforNALS(v:receiveData)"
+              - "gisDetailDataRequestforNALS(v:receiveData)"
+              - "gisDataRequestForAllEVS(v:receiveData)"
+              - "gisDataRequestForEVSStatus(v:receiveData)"
+              - "ttDataRequest(v:receiveData)"
+            signals:
+              - "gisDataResultforRG(v:requestData)"
+              - "POIDataForCounselorRG(v:requestData)"
+              - "POIDataForSelectButton(v:requestData)"
+              - "POIDataForSelectButtonG2(v:requestData)"
+              - "gisDataResultforLS(v:requestData)"
+              - "gisDataResultforKakaoLS(v:requestData)"
+              - "gisDataResultforNALS(v:requestData)"
+              - "gisDetailDataResultforNALS(v:requestData)"
+              - "gisDataResultForAllEVS(v:requestData)"
+              - "gisDataResultForEVSStatus(v:requestData)"
+              - "ShowMap(v:requestData)"
+              - "ttDataResult(v:requestData)"
+    "com.lge.hkmc.avn.tms.gis.fdg":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.gisgui":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/poi":
+          "com.lge.hkmc.avn.tms.gisgui.poiinterface":
+            methods:
+              - "dbus_POI_Run(b:popup,i:count,i:id,s:name,b:isAfterPowerOn) -> (s)"
+              - "dbus_SystemPopupSelect(i:selectButton) -> (s)"
+              - "dbus_show_fdg_popup(b:isSend) -> (s)"
+            signals: []
+    "com.lge.hkmc.avn.tms.gisguiapp":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/poi":
+          "com.lge.hkmc.avn.tms.gisgui.poiinterface":
+            methods:
+              - "dbus_POI_Run(b:popup,i:count,i:id,s:name,b:isAfterPowerOn) -> (s)"
+              - "dbus_SystemPopupSelect(i:selectButton) -> (s)"
+              - "dbus_show_fdg_popup(b:isSend) -> (s)"
+            signals: []
+    "com.lge.hkmc.avn.tms.guiapp":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.mcs":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.noti":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.noticeBT":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.tms.vcrmapp":
+      owner_binary: "TmsVcrmApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/infoBigDataInterface":
+          "com.lge.hkmc.ccs.infobigdata.infoBigDataInterface":
+            methods:
+              - "responseInfoBigData(i:serviceId,i:functionId,s:filePath) -> (b:status)"
+              - "AskInfoBigDataSupport() -> (i:status)"
+              - "GetVcrmInfoBigSetupState() -> (as:setupState)"
+            signals:
+              - "requestSyncInfoBigData(i:serviceId)"
+              - "requestEndInfoBigData(i:serviceId)"
+    "com.lge.hkmc.avn.tms.vlm":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.avn.upgrade.AppUpgrade":
+      owner_binary: "AppUpgrade"
+      smack_label: "App::upgrade"
+      introspected_root: true
+      objects:
+        "/uaInterface":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:value)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+            signals: []
+          "com.lge.avn.appmanager.audiotransition":
+            methods:
+              - "audiomode(i:type,i:avmode)"
+            signals: []
+          "com.lge.avn.appmanager.notification":
+            methods: []
+            signals:
+              - "notification(i:type,i:command)"
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane)"
+            signals: []
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command)"
+            signals: []
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "NotifyRequestHomeScreen(ay)"
+              - "NotifyStatusbarRequest(ay)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyDeviceStatusChanged(ay:eventData)"
+              - "NotifyCurrentPopUpStatus(int:plane,int:appId,int:popupId)"
+              - "NotifySystemPopupState(int:plane,int:state)"
+              - "NotifySystemPopupResponse(i:appid,i:popupid,i:result)"
+              - "updateSignal(i:update,i:percent,s:dlContents)"
+              - "updateSignal(i:update,i:percent,i:msgIndex)"
+              - "updateAvailable(i:isEnable)"
+              - "updateStartPopUpNoSelect(i:selected)"
+              - "NotifySystemUpdateChanged(i:update)"
+              - "NotifyOsdPopupCaptureStart(i:id,s:path)"
+              - "FinishOsdPopupCapture(i:result)"
+              - "NofityScheduledUpdateFinish(i:success,s:version,s:date)"
+          "com.lge.hkmc.avn.upgrade.AppUpgrade.uaInterface":
+            methods:
+              - "startOTAUpdate(s:eventId,ay:unitList,b:forceUpdate)"
+              - "cancelOTAUpdate()"
+              - "usbMounted(s:mount_path,i:index,s:lable,s:production)"
+              - "usbUnMounted(s:mount_path,i:index,s:lable,s:production)"
+              - "getCurrentState() -> (i:state)"
+              - "getCurrUAUiId() -> (i:showingPopUp)"
+              - "startEngOTAUpdate()"
+            signals:
+              - "downloadOTAState(i:updateType,i:downloadState)"
+    "com.lge.hkmc.avn.upgrade.fota":
+      owner_binary: "AppScomoDM"
+      smack_label: "App::upgrade"
+      introspected_root: true
+      objects:
+        "/fotaInterface":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:value)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registertouchkey(av:value)"
+          "com.lge.avn.appmanager.notification":
+            methods: []
+            signals:
+              - "notification(i:type,i:command)"
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane)"
+            signals: []
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command)"
+            signals: []
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "NotifyStatusbarRequest(ay)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "requestTotalDiskSpace() -> (ay:value)"
+              - "requestClearMyMusicInfo() -> (i:value)"
+              - "NotifyStatusbarShowRequest(int,int)"
+              - "NotifyLocalPopupStatusChanged(i:eStatus,i:eScrType)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyConfirmStatus(b:status)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyTimeFormatChanged(i:msg)"
+              - "NotifySoundNaviPriorityChanged(i:msg)"
+              - "NotifyUnitSettingChanged(i:msg)"
+              - "NotifyAWEnableChanged(i:msg)"
+              - "NotifyCustomSettingChanged(ay:ba)"
+              - "NotifyDeviceStatusChanged(ay:eventData)"
+              - "NotifySystemDefaultSet(i:appID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyLocalPopupChanged(i:eStatus,i:eScrType)"
+              - "updateSignal(i:update,i:percent,s:dlContents)"
+              - "updateSignal(i:update,i:percent,i:msgIndex)"
+              - "NotifySystemUpdateChanged(i:update)"
+              - "NotifyRegionChanged(i:region)"
+              - "sleep_status(i:status)"
+              - "NotifyVolumeSettingStateChanged(i:plane,i:state)"
+              - "NofityScheduledUpdateFinish(i:success,s:version,s:date,s:resulturl,i:updatetype,s:mapversion,s:humodelname,s:huserialno,s:mapserialno)"
+          "com.lge.hkmc.avn.upgrade.fota.fotaInterface":
+            methods:
+              - "mfGetUpdateSrcPath() -> (s:value)"
+              - "reqUALaunchingInfo() -> (a{sv})"
+              - "GetOTAEnableStatus() -> (i:value)"
+              - "setOFFlineMode(i:mode) -> (i:result)"
+              - "otaResetRequest(i:mode) -> (i:result)"
+              - "getVersionQString() -> (s:value)"
+              - "onScomoUpdateStatus(s:eventId,i:unitType,i:resultCode,i:updateTime)"
+              - "onScomoUpdateResult(s:eventId,ay:unitList,as:resultList)"
+              - "onScomoFgConditionChanged(i:fgCondition)"
+              - "cancelOTASession(b:resetAll) -> (b:result)"
+              - "saveWhatsNewDetails(i:updateType)"
+              - "responsedFromUA(i:type)"
+              - "getCurrDMUiId() -> (i:currUiId)"
+              - "uaRelaunch()"
+              - "requestFotaUpdateViewState() -> (i:state)"
+            signals:
+              - "onModeChangeCompleted(i:result)"
+              - "sig_OTADonwloadProgress(i:value)"
+              - "sig_OTACarStatus(i:vehiclePwr,i:grearP,i:parkingBrk,i:extLamp,i:hoodClosed)"
+              - "sig_OTAUIReadyRequest(i:value)"
+              - "sigSendEventFromUA(i:nEvent)"
+              - "sigStateInform(i:uaState)"
+          "org.ofono.VendorSpecific":
+            methods: []
+            signals:
+              - "PropertyChanged(s:name,v:value)"
+              - "ModemException(s:file_name)"
+        "/lgeivi_0":
+          alias_of_previous_object: true
+    "com.lge.hkmc.avn.upgrade.fota.mofInterface":
+      owner_binary: "lgdms"
+      smack_label: "App::upgrade"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.ccs.infobigdata":
+      owner_binary: "TmsVcrmApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/infoBigDataInterface":
+          "com.lge.hkmc.ccs.infobigdata.infoBigDataInterface":
+            methods:
+              - "responseInfoBigData(i:serviceId,i:functionId,s:filePath) -> (b:status)"
+              - "AskInfoBigDataSupport() -> (i:status)"
+              - "GetVcrmInfoBigSetupState() -> (as:setupState)"
+            signals:
+              - "requestSyncInfoBigData(i:serviceId)"
+              - "requestEndInfoBigData(i:serviceId)"
+    "com.lge.hkmc.tms.noti":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.tms.provisionapp":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/provInterface":
+          "com.lge.hkmc.tms.provisionapp.provInterface":
+            methods:
+              - "Get911State() -> (b:reply)"
+              - "GetProvInfo() -> (i:reply)"
+              - "GetCurrentProv() -> (b:reply)"
+              - "GetUSERid() -> (s:reply)"
+              - "GetUSERpw() -> (s:reply)"
+              - "GetMCGhost() -> (s:reply)"
+              - "GetMCGport() -> (s:reply)"
+              - "GetMCGssl() -> (s:reply)"
+              - "GetVRSServiceState() -> (i:reply)"
+              - "GetRUTServiceState() -> (i:reply)"
+              - "GetLOSServiceState() -> (i:reply)"
+              - "GetTCSServiceState() -> (i:reply)"
+              - "GetWISServiceState() -> (i:reply)"
+              - "GetCSIServiceState() -> (i:reply)"
+              - "GetUSIServiceState() -> (i:reply)"
+              - "GetAntennaDisplayState() -> (b:reply)"
+              - "GetProvServiceState(s:service) -> (b)"
+              - "getProvCategory(s:category) -> (s:reply)"
+              - "GetServiceAgreementPersistence() -> (i:reply)"
+              - "SetServiceAgreementPersistence(i:reply)"
+              - "SetFlagTnC(b:reply)"
+              - "GetPrivacyMode() -> (b:reply)"
+              - "GetProvFlagState() -> (i:reply)"
+              - "GetFullEnrollment() -> (b:reply)"
+              - "GetActivationHelp() -> (b:reply)"
+              - "GetImei() -> (s:reply)"
+              - "GetServiceExpiry() -> (s:reply)"
+              - "requestPrivacySettingsData() -> (s:reply)"
+            signals: []
+    "com.lge.hkmc.tms.schapp":
+      owner_binary: "TmsFgApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/schInterface":
+          "com.lge.hkmc.tms.schapp.schInterface":
+            methods:
+              - "schEventAddrReq(ay:gps) -> (s:reply)"
+              - "GetProvStatusForSCH() -> (i:reply)"
+              - "GetPrivateModeForSCH() -> (b:reply)"
+              - "GetAccountLinkedForSCH(i:drvId) -> (b:reply)"
+              - "GetDriveridx() -> (i:reply)"
+            signals: []
+    "com.lge.hkmc.tms.schgui":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: false
+      objects: {}
+    "com.lge.hkmc.tms.userprofile":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/pcs":
+          "com.lge.hkmc.tms.userprofile.pcs":
+            methods:
+              - "GetPcsStatus() -> (b:reply)"
+            signals: []
+    "com.lge.hyundai.avn.appmanager":
+      owner_binary: "ApplicationMana"
+      smack_label: "App::manager"
+      introspected_root: true
+      objects:
+        "/FactoryFanControl":
+          "com.lge.hyundai.avn.appmanager.Factory":
+            methods:
+              - "setFanControlFactory(i:fac_en)"
+            signals: []
+        "/Information":
+          "com.lge.avn.appmanager.info":
+            methods:
+              - "ask_application_status(i:plane,i:appid) -> (i:status)"
+              - "ask_power_status() -> (i:status)"
+              - "ask_drawing_application(i:plane) -> (i:appid)"
+              - "ask_current_application_reason_event(i:plane) -> (i:reason)"
+              - "ask_appmanager_application(i:plane) -> (i:appid)"
+              - "ask_appmanager_audio() -> (i:audio)"
+              - "ask_camera_status() -> (i:status)"
+              - "ask_front_camera_status() -> (i:status)"
+              - "ask_standby_status() -> (i:status)"
+              - "ask_vr_status() -> (i:return_ok,i:native_vr,i:cp_vr,i:aap_vr,i:bt_vr)"
+              - "ask_vr_status() -> (i:return_ok,i:native_vr,i:cp_vr,i:aap_vr,i:bt_vr,i:cl_vr,i:ml_vr)"
+              - "ask_application_call_status(i:appid) -> (i:status)"
+              - "ask_call_status() -> (i:return_ok,i:bt_status,i:cp_status,i:tms_status)"
+              - "ask_call_status() -> (i:return_ok,i:bt_status,i:cp_status,i:tms_status,i:ecall_status)"
+              - "ask_display_status() -> (i:return_ok,i:front,i:leftrear,i:rightrear)"
+              - "ask_navi_route_guide_application() -> (i:appid)"
+              - "ask_acc_status() -> (i:status)"
+              - "ask_alt_status() -> (i:status)"
+              - "ask_ign_status() -> (i:status)"
+              - "ask_carplay_play_enable_status() -> (i:status)"
+              - "ask_android_auto_play_enable_status() -> (i:status)"
+              - "ask_avp_total_play_enable_status() -> (i:mymusic,i:usb1_audio,i:usb1_video,i:usb2_audio,i:usb2_video,i:disc_audio,i:disc_video,i:aux_audio)"
+              - "ask_mymusic_play_enable_status() -> (i:status)"
+              - "ask_usb1_audio_play_enable_status() -> (i:status)"
+              - "ask_usb1_video_play_enable_status() -> (i:status)"
+              - "ask_usb2_audio_play_enable_status() -> (i:status)"
+              - "ask_usb2_videoc_play_enable_status() -> (i:status)"
+              - "ask_usb2_video_play_enable_status() -> (i:status)"
+              - "ask_disc_audio_play_enable_status() -> (i:status)"
+              - "ask_disc_video_play_enable_status() -> (i:status)"
+              - "ask_aux_audio_play_enable_status() -> (i:status)"
+              - "ask_sound_nature_play_enable_status() -> (i:status)"
+              - "ask_ipod_total_play_enable_status() -> (i:ipod1,i:ipod2)"
+              - "ask_ipod1_play_enable_status() -> (i:status)"
+              - "ask_ipod2_play_enable_status() -> (i:status)"
+              - "ask_bt_total_play_enable_status() -> (i:bt_music,i:bt_siri)"
+              - "ask_bt_music_play_enable_status() -> (i:status)"
+              - "ask_bt_siri_play_enable_status() -> (i:status)"
+              - "ask_bt_pandora_play_enable_status() -> (i:status)"
+              - "ask_application_play_enable_status(i:appid) -> (i:status)"
+              - "ask_preload_complete_status() -> (i:status)"
+              - "ask_previous_applicationid(int:plane) -> (int:appid)"
+              - "ask_previous_av_applicationid(i:plane) -> (b:status)"
+              - "ask_ecall_status() -> (i:status)"
+              - "ask_sdcard_enable_status() -> (i:status)"
+              - "ask_drawing_av_application(i:plane) -> (b:status)"
+              - "ask_bt_connection_enable_status() -> (b:status)"
+              - "ask_volume_setting_status(i:plane) -> (i:status)"
+              - "ask_voice_memo_status() -> (i:status)"
+              - "ask_last_radio_audio() -> (i:audiomode)"
+              - "ask_last_media_audio(i:plane) -> (i:audiomode)"
+              - "ask_last_media_audio_source(i:plane) -> (i:audiomode)"
+              - "ask_last_media_video_source(i:plane) -> (i:videomode)"
+              - "ask_last_audio() -> (i:audiomode)"
+              - "ask_current_micom_avmode() -> (i:avmode)"
+              - "ask_disc_status() -> (i:status)"
+              - "ask_connectivity_setting_status() -> (i:status)"
+              - "ask_rspa_status() -> (i:status)"
+              - "ask_popup_enable_status() -> (i:status)"
+              - "ask_customer_key_value() -> (i:value)"
+              - "ask_customer_modekey_value() -> (i:value)"
+              - "ask_customer_moderearkey_value() -> (i:value)"
+              - "ask_customer_swrckey_value() -> (i:value)"
+              - "ask_mix_channel_open_list() -> (i:at0,i:at1,i:at2,i:at3,i:at4)"
+              - "ask_touch_Keyboard_vehicle() -> (b:status)"
+              - "set_power_on_status(i:on,i:position)"
+              - "set_usb1_enable_status(b:music,b:video)"
+              - "set_usb2_enable_status(b:music,b:video)"
+              - "set_usb1_enable_status(b:music,b:video,b:samedevice,int:requestplayAppId)"
+              - "set_usb1_enable_status(b:music,b:video,b:samedevice,int:requestplayAppId,b:bootingInsert)"
+              - "set_usb1_enable_status(b:music,b:video,b:usbinsert,b:samedevice,int:requestplayAppId,b:bootingInsert)"
+              - "set_usb2_enable_status(b:music,b:video,b:samedevice,int:requestplayAppId)"
+              - "set_usb2_enable_status(b:music,b:video,b:samedevice,int:requestplayAppId,b:bootingInsert)"
+              - "set_device_name(i:appid,s:name)"
+              - "set_disc_status(i:status)"
+              - "set_modekey_audio_list(av:value)"
+              - "set_navi_route_guide_application(i:appid,b:status)"
+              - "set_androidauto_vr_status(b:value)"
+              - "set_dtc_status(i:appid)"
+              - "set_sleep_status(i:appid)"
+              - "set_setting_value(i:display,i:connectivity)"
+              - "set_setting_display_value(i:display)"
+              - "set_setting_connectivity_value(i:connectivity)"
+              - "set_Bt_Sco_Status(b:status)"
+              - "set_initialize_settings_keylock(i:appid,i:status)"
+              - "set_volume_setting_keylock(i:appid,i:status)"
+              - "set_mode_change_test(i:mode) -> (i:currmode)"
+              - "set_fan_speed(i:level) -> (i:speed)"
+              - "set_navi_vol_ctrl(b:status)"
+              - "set_radio_tune_time(i:status)"
+              - "set_ameba_vr_enable(b:status)"
+              - "set_ameba_vr_running(b:status)"
+              - "set_rear_display_setting_lcd_value(b:leftstatus,b:right_status)"
+              - "set_rear_vr_exists(b:status)"
+              - "ask_rear_vr_exists() -> (b:status)"
+              - "ask_provistion_flag() -> (b:status)"
+              - "show_engineermode()"
+              - "hide_engineermode()"
+              - "show_engineermode_dtc()"
+              - "set_camera_boot_complate(b:status)"
+              - "set_camera_type(i:type)"
+              - "set_accoff_upgrade_status(b:status)"
+              - "set_gps_error_status(i:appid,i:status)"
+              - "set_adm_off_setting(b:status)"
+              - "request_last_audio_play_for_AA()"
+              - "request_audio_play(i:appid,i:source)"
+              - "ask_valet_mode_status() -> (b:status)"
+              - "ask_ameba_vr_enable() -> (b:status)"
+              - "ask_ameba_vr_running() -> (b:status)"
+              - "set_bt_un_receive_seek(b:status)"
+              - "ask_bt_un_receive_seek() -> (b:status)"
+              - "ask_lastmedia_autoplay() -> (b:status)"
+              - "ask_setup_surfaceid() -> (i:status)"
+              - "request_current_play_device_disable(i:appid)"
+              - "ask_isPlayAudio(i:appid) -> (b:value)"
+              - "set_adm_off_delay_for_ota(b:status)"
+              - "set_camera_setting_visible(b:status)"
+              - "set_bt_connection_popup_status(b:status)"
+              - "set_upgrade_transit_lock(b:status)"
+              - "ask_binary_name(i:appid) -> (s:binname)"
+              - "set_request_av_on()"
+              - "set_request_standby_screen()"
+            signals:
+              - "application_status(i:appid,i:status)"
+              - "power_status(i:status)"
+              - "front_drawing_application(i:appid)"
+              - "rear_drawing_application(i:appid)"
+              - "camera_status(i:status)"
+              - "front_camera_status(i:status)"
+              - "standby_status(i:status)"
+              - "vr_status(i:appid,i:status)"
+              - "vr_status_command(i:appid,i:status)"
+              - "call_status(i:appid,i:status)"
+              - "front_display_status(i:status)"
+              - "rear_right_display_status(i:status)"
+              - "rear_left_display_status(i:status)"
+              - "navi_route_guide_application(i:appid)"
+              - "navi_route_guide_application_for_cp(i:appid,b:status)"
+              - "acc_status(i:status)"
+              - "alt_status(i:status)"
+              - "ign_status(i:status)"
+              - "request_reregister()"
+              - "carplay_play_enable_status(b:status)"
+              - "android_auto_play_enable_status(b:status)"
+              - "carlife_play_enable_status(b:status)"
+              - "mirrorlink_play_enable_status(b:status)"
+              - "ipod1_play_enable_status(b:status)"
+              - "ipod2_play_enable_status(b:status)"
+              - "aux_audio_play_enable_status(b:status)"
+              - "disc_video_play_enable_status(b:status)"
+              - "disc_audio_play_enable_status(b:status)"
+              - "usb2_video_play_enable_status(b:status)"
+              - "usb2_audio_play_enable_status(b:status)"
+              - "usb1_video_play_enable_status(b:status)"
+              - "usb1_audio_play_enable_status(b:status)"
+              - "mymusic_audio_play_enable_status(b:status)"
+              - "sound_nature_play_enable_status(b:status)"
+              - "bt_music_play_enable_status(b:status)"
+              - "bt_siri_play_enable_status(b:status)"
+              - "bt_padora_play_enable_status(b:status)"
+              - "preload_complete_status(b:status)"
+              - "preload_navi_complete_status(b:status)"
+              - "custom_key_value(i:value)"
+              - "swrc_custom_key_value(i:value)"
+              - "customer_modekey_value(i:value)"
+              - "customer_moderearkey_value(i:value)"
+              - "sdcard_enable_status(b:status)"
+              - "volume_setting_status(i:plane,i:status)"
+              - "voice_memo_status(i:status)"
+              - "appmanager_front_application(i:appid)"
+              - "appmanager_rear_application(i:appid)"
+              - "appmanager_audio_source(i:audio)"
+              - "appmanager_mix_audio_source(i:audio)"
+              - "disc_status()"
+              - "connectivity_setting_status(i:status)"
+              - "rspa_status(i:status)"
+              - "cam_view_status(b:status)"
+              - "last_media_is_not_available(i:audio)"
+              - "popup_enable_status(i:status)"
+              - "request_register_all_app()"
+              - "hardkey_flag_value(b:status)"
+              - "screen_transaction_status(i:plane,b:status)"
+              - "display_previouse_back(b:status)"
+              - "vr_change_avmode_for_cp(b:status)"
+              - "vr_change_avmode_for_projection(b:status)"
+              - "valet_mode_status(b:status)"
+              - "bt_un_receive_seek(b:status)"
+              - "lastmedia_autoplay(b:status)"
+              - "setup_surfaceid(i:status)"
+              - "quite_mode_stop()"
+              - "ameba_vr_enable(b:status)"
+              - "ameba_vr_running(b:status)"
+              - "adm_off_setting(b:status)"
+              - "request_disconnect_mix_ch()"
+              - "dtc_status(i:status)"
+              - "dtc_status(i:status,i:target)"
+              - "rear_vr_exists(b:status)"
+              - "dtc_complete(b:status)"
+              - "sleep_status(i:appid)"
+              - "mute_2s_press()"
+        "/audiotransition":
+          "com.lge.avn.appmanager.audiotransition":
+            methods:
+              - "audiomode(i:type,i:avmode)"
+              - "Connect(q:sourceID,q:sinkID) -> (n:result,q:mainConnectionID)"
+              - "Disconnect(q:mainConnectionID) -> (n:result)"
+            signals: []
+        "/broadcast":
+          "com.lge.avn.appmanager.broadcast":
+            methods: []
+            signals:
+              - "broadcast_event(i:type,i:command)"
+        "/registration":
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane) -> (i:result)"
+              - "deregistration(i:appid,s:appname) -> (i:result)"
+            signals: []
+        "/transition":
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command) -> (i:result)"
+              - "request(i:id,i:appid,i:reason,i:plane,i:command,b:hierarchy) -> (i:result)"
+              - "response(i:appid,i:plane)"
+            signals: []
+    "com.lge.security.crypto.CryptoInterface":
+      owner_binary: "CryptoService"
+      smack_label: "App::crypto"
+      introspected_root: true
+      objects:
+        "/CryptoService":
+          "com.lge.security.crypto.CryptoInterface":
+            methods:
+              - "isKeyExist(i:appID,i:keyType) -> (i:result)"
+              - "generateKey(i:appID) -> (i:result)"
+              - "injectKey(i:appID,ay:appKey,i:appKeySize) -> (i:result)"
+              - "dataEncryption(i:appID,i:keyType,ay:raw_data) -> (ay:enc_data,i:result)"
+              - "dataDecryption(i:appID,i:keyType,ay:enc_data) -> (ay:raw_data,i:result)"
+              - "datalistEncryption(i:appID,i:keyType,av:raw_data) -> (i:result,av:enc_data)"
+              - "datalistDecryption(i:appID,i:keyType,av:enc_data) -> (i:result,av:raw_data)"
+              - "putKeyData(i:appID,i:slot,i:key_size,ay:key_data) -> (i:result)"
+              - "getKeyData(i:appID,i:slot) -> (ay:key_data,i:result)"
+              - "fileEncryption(i:appID,s:raw_file,s:enc_file,i:header_length) -> (i:result)"
+              - "fileDecryption(i:appID,s:enc_file,s:dec_file,i:header_length) -> (i:result)"
+              - "HSM_encryption(i:keySpec,i:algoSpec,ay:unwrappedKey,ay:IV,ay:raw_data) -> (ay:end_data,i:result)"
+              - "HSM_decyrption(i:keySpec,i:algoSpec,ay:unwrappedKey,ay:IV,ay:enc_data) -> (ay:dec_data,i:result)"
+            signals: []
+    "com.lge.thumbnailextractor":
+      owner_binary: "thumbnail_extra"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/com/lge/thumbnailextractor/service":
+          "com.lge.thumbnailextractor.service":
+            methods:
+              - "Start(as:PathList)"
+              - "Stop()"
+              - "SetPlaytime(s:Path,i:Playtime)"
+              - "SetPlayNG(s:Path)"
+              - "StartCoverart(a{ss}:AlbumAritstList)"
+              - "StopCoverart()"
+              - "FactoryReset()"
+              - "GetSingleAudioInfo(s:InputPath)"
+            signals:
+              - "ExtractorEvent(s:Status,s:Path,s:Thumbnail,i:Duration,i:Playtime)"
+              - "CoverartEvent(s:Status,s:Album,s:Artist,s:Coverart)"
+              - "SingleAudioInfoEvent(s:Status,s:InputPath,s:Coverart,s:Title,s:Album,s:Artist,s:Genre,i:Duration)"
+    "com.lge.tms.provisionApp":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/app_hmi":
+          "local.TmsGuiApp.TmsProvision_DBusInterface":
+            methods:
+              - "notiProvMsg_NA_CAN(s)"
+              - "notiMOActivationCode_NA_CAN(s)"
+              - "notiMTActivationCode_NA_CAN(s)"
+              - "notiBroadcastActivationCode(s)"
+              - "notiPrivateModeResponse_NA_CAN(b)"
+              - "ResultActivateGuide(b)"
+              - "requestToActivate(b)"
+              - "requestToActivateSOS(b)"
+              - "requestServiceActivation(s:serviceParmeter)"
+              - "RxNotifyPropertyChanged(s,v)"
+              - "RxNotifyTMUPowerConditionEvent(ay)"
+              - "RxNotifyVinInfo(s)"
+              - "InitVcrmFunctionUseCount()"
+              - "notifyTmsState(i,i)"
+              - "debugHandler(i,i)"
+              - "notifyBtState(i,i)"
+              - "slotNotifyFrontDrawingApplication(i:nAppID)"
+              - "OnRspaStatus(i:nRspaStatus)"
+              - "notifyLanguageChanged(i:language)"
+              - "getAgreementState(i:state)"
+              - "receivedScreenTransactionStatus(i:plane,b:status)"
+              - "ErrorPage(i:resCode)"
+              - "ErrorPageGIP23()"
+              - "ErrorModem()"
+              - "ErrorOTA()"
+              - "setPrivateMode()"
+              - "GetProvProgress() -> (b)"
+              - "GetQRCodeURL() -> (s)"
+              - "IsScreenTransitable() -> (b)"
+              - "ConfirmServiceOffReason(s:serviceParameter) -> (i)"
+            signals: []
+          "org.qtproject.Qt.QThread":
+            methods:
+              - "start()"
+              - "terminate()"
+              - "quit()"
+            signals: []
+        "/provGuiInterface":
+          "com.lge.tms.provisionApp.provGuiInterface":
+            methods:
+              - "GetProvProgress() -> (b:reply)"
+              - "GetQRCodeURL() -> (s:reply)"
+              - "IsScreenTransitable() -> (b:reply)"
+              - "ConfirmServiceOffReason(s:serviceParameter) -> (i:reply)"
+            signals:
+              - "BroadcastProvProgress(b:reply)"
+    "org.bluez.Agent.Agent.v2_0_agent1":
+      owner_binary: "BluetoothHMI"
+      smack_label: "App::bluetooth"
+      introspected_root: true
+      objects:
+        "/agent1":
+          "org.bluez.Agent.Agent.v2_0":
+            methods:
+              - "Release()"
+              - "Cancel()"
+              - "RequestPinCode(s:device) -> (i:error,s:pincode)"
+              - "DisplayPinCode(s:device,s:pincode) -> (i:error)"
+              - "RequestPasskey(s:device) -> (i:error,u:passkey)"
+              - "RequestConfirmation(s:device,u:passkey) -> (i:error)"
+              - "AuthorizeService(s:device,s:uuid) -> (i:error)"
+              - "RequestAuthorization(s:device) -> (i:error)"
+              - "AuthorizePush(s:device,s:filename) -> (i:error)"
+              - "ObexAuthenticatePbap(b:request_user_id,s:realm) -> (i:error,s:userid,s:password)"
+            signals: []
+    "org.example.hmi.test":
+      owner_binary: "TmsGuiApp"
+      smack_label: "App::tms"
+      introspected_root: true
+      objects:
+        "/":
+          "com.lge.avn.tms.engineer":
+            methods:
+              - "getVcrmGpsChecked() -> (i:status)"
+              - "setVcrmGpsChecked(i:status)"
+            signals:
+              - "notifyVcrmGpsChecked(i:status)"
+              - "notifyAntennaAlways(i:status)"
+        "/vrm":
+          "local.TmsGuiApp.VrmGui":
+            methods:
+              - "changeNoServiceTimer()"
+              - "receiveClockFormatChanged(i:format)"
+              - "receive_CallCondition(s:_callPower,s:_btCallPower)"
+              - "receive_countryCondition(s:_country)"
+              - "receiveDiagStatus(i:_diagReady)"
+              - "receiveDrvStatus(i:_speedError,i:_drvGatherStatus)"
+              - "receivePowerStatus(i:_acc,i:_ign,i:_stationary,i:_moving,i:_engine)"
+              - "receiveProvStatus(i:_provDRI,i:_provMANUAL,i:_provAUTO,i:_provStatus)"
+              - "receiveFaultStatus(as:faultEcuNameList,as:faultEcuIdList)"
+              - "receiveRequestGuiType()"
+              - "receiveRequestSupportDayNight()"
+              - "receive_Manual_from_FgApp(s:type,as:title,as:ecuId,as:message)"
+              - "receive_Manual_from_FgApp_v2(s:type,as:message,as:ecuId,as:systemName,as:failureStatus,as:systemMessage)"
+              - "receive_TimeInfo_from_FgApp(s:arg_enable,s:arg_year,s:arg_mon,s:arg_day,s:arg_hr,s:arg_min)"
+              - "receive_RobotCondition(s:arg)"
+              - "receive_CcuDiagStatus(s:arg)"
+              - "receive_HuDiagStatus(s:arg)"
+              - "receiveDrvInfoData(a{sv}:data)"
+              - "setDrvInfoInstantData(a{sv}:data)"
+              - "setDrvInfoInstantKphData(a{sv}:data)"
+              - "setDrvInfoInstantMphData(a{sv}:data)"
+              - "setDrvInfoCumulativeData(a{sv}:data)"
+              - "setDrvInfoCumulativeKphData(a{sv}:data)"
+              - "setDrvInfoCumulativeMphData(a{sv}:data)"
+              - "receiveSpeedUnitStatus(i:value)"
+              - "receive_PopUp_from_FgApp(s:value)"
+              - "receive_Osd_from_FgApp()"
+              - "changed_HMI_ManualResult()"
+              - "RequestMas()"
+              - "SystemPopupResponse(i:appid,i:popupid,i:response)"
+              - "CurrentSystemPopupStatus(i:plane,i:appId,i:popupId,i:priority)"
+              - "SystemPopupState(i:plane,i:state)"
+              - "RecvLocalTime(u:year,u:month,u:day,u:hour,u:min,u:sec,u:val,u:dow)"
+              - "slotNotifyPrivacyModeState(b:privacyMode)"
+              - "checkPrivacyModeState()"
+              - "amebaVrRunningChangeHandler()"
+            signals: []
+    "org.genivi.audiomanager":
+      owner_binary: "AppVH"
+      smack_label: "App::vh"
+      introspected_root: true
+      objects:
+        "/broadcast":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "audio_play_request(i:reason,i:avmode,i:command)"
+              - "notify_event(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:key,i:status)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+              - "mirrorkey(i:key,i:status)"
+              - "initok()"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registerswrckey(av:value)"
+              - "registerfaceplatekey(av:value)"
+              - "registertouchkey(av:value)"
+              - "registervrcommandkey(av:value)"
+              - "registeraudiomode(av:value)"
+              - "registercallingmode(av:value)"
+              - "registerplayenable(b:value)"
+          "com.lge.avn.appmanager.info":
+            methods:
+              - "set_sleep_status(i:appid)"
+              - "ask_last_radio_audio() -> (i:audiomode)"
+              - "ask_last_media_audio(i:plane) -> (i:audiomode)"
+              - "ask_last_media_audio_source(i:plane) -> (i:audiomode)"
+              - "ask_last_media_video_source(i:plane) -> (i:videomode)"
+              - "ask_last_audio() -> (i:audiomode)"
+              - "ask_usb1_audio_play_enable_status() -> (i:status)"
+              - "ask_usb1_video_play_enable_status() -> (i:status)"
+              - "ask_usb2_audio_play_enable_status() -> (i:status)"
+              - "ask_usb2_video_play_enable_status() -> (i:status)"
+              - "ask_disc_audio_play_enable_status() -> (i:status)"
+              - "ask_disc_video_play_enable_status() -> (i:status)"
+              - "ask_ipod_total_play_enable_status() -> (i:ipod1,i:ipod2)"
+              - "ask_ipod1_play_enable_status() -> (i:status)"
+              - "ask_ipod2_play_enable_status() -> (i:status)"
+              - "ask_bt_total_play_enable_status() -> (i:bt_music,i:bt_siri)"
+              - "ask_bt_music_play_enable_status() -> (i:status)"
+              - "ask_bt_siri_play_enable_status() -> (i:status)"
+              - "ask_voice_memo_status() -> (i:status)"
+              - "set_ameba_vr_enable(b:status)"
+              - "set_ameba_vr_running(b:status)"
+            signals:
+              - "power_status(i:status)"
+              - "call_status(i:appid,i:status)"
+              - "sleep_status(i:status)"
+              - "ipod1_play_enable_status(b:status)"
+              - "ipod2_play_enable_status(b:status)"
+              - "usb1_audio_play_enable_status(b:status)"
+              - "usb2_audio_play_enable_status(b:status)"
+              - "usb1_video_play_enable_status(b:status)"
+              - "usb2_video_play_enable_status(b:status)"
+              - "vr_status(i:appid,i:status)"
+              - "request_register_all_app()"
+          "com.lge.avn.appvh.AmebaEnable":
+            methods:
+              - "AmebaEnable() -> (b:enable)"
+            signals: []
+          "com.lge.avn.appvh.CallFromVr":
+            methods:
+              - "CallFromVr() -> (b:result)"
+            signals: []
+          "com.lge.avn.appvh.atversionttsreq":
+            methods:
+              - "AtVersionTtsReq() -> (s:tts_version)"
+            signals: []
+          "com.lge.avn.appvh.atversionvrreq":
+            methods:
+              - "AtVersionVrReq() -> (s:vr_version)"
+              - "AtVersionVrReqAll() -> (s:vr_version_all)"
+            signals: []
+          "com.lge.avn.appvh.atvrendreq":
+            methods:
+              - "AtVrEndReq() -> (ay:vr_end_result)"
+            signals: []
+          "com.lge.avn.appvh.atvrstartreq":
+            methods:
+              - "AtVrStartReq(i:keyType) -> (ay:vr_start_result)"
+            signals: []
+          "com.lge.avn.appvh.smsinterface":
+            methods:
+              - "sendSmsInfo(s:smsName,s:smsPhoneNum,s:smsText)"
+            signals: []
+          "com.lge.avn.appvh.ttsinterface":
+            methods:
+              - "RequestTtsPlay(i:ttsCallerID,i:ttsType,s:ttsExpression) -> (i:result)"
+              - "RequestTtsStop(i:ttsCallerID,i:ttsType) -> (i:result)"
+            signals:
+              - "ResponseTtsPlayStatus(i:ttsCallerID,i:ttsStatus)"
+          "com.lge.avn.appvh.updatedcallhistory":
+            methods:
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+            signals: []
+          "com.lge.car.micom.can":
+            methods:
+              - "SetAutoTestKeyControl(ay)"
+              - "SetAutoTestWIPIDControl(ay)"
+              - "SetSXMRADIOID(ay)"
+              - "SetDATCInitialRequest()"
+              - "SetCARSETInitialRequest()"
+              - "SetPGSInitialRequest()"
+              - "SetAVMInitialRequest()"
+              - "SetClusterInitialRequest()"
+              - "SetUSMInitialRequest()"
+              - "SetExternalClockInitialRequest()"
+              - "SetLowFuelWarnningRequest()"
+              - "SetLevelGearInitialRequest()"
+              - "SetDVRSInitialRequest()"
+              - "SetCANAMP_HU_P_01Request()"
+              - "SetCANTPSENDMsg(ay)"
+              - "SetDTCSendMsg(ay)"
+              - "SetEDTAUXMICSTARTMsg(ay)"
+              - "SetCANIDMsgRequest(ay)"
+              - "SetTPIDMsgRequest(ay)"
+              - "SetDTCRequest(ay) -> (ay)"
+              - "SetBCANMicomRecv(ay)"
+              - "SetCCANMicomRecv(ay)"
+              - "SetCANMicomRecv(ay)"
+              - "SetCANTPMicomRecv(ay)"
+              - "SetCANEachMessageRequest(ay)"
+              - "SetGreenCarInitialRequest(ay)"
+              - "AskAutotestWIPID() -> (ay)"
+              - "AskCANMMCANMicomReq(ay)"
+              - "AskExtMMCanReq(ay)"
+              - "AskCANICANMicomReq(ay)"
+              - "AskCANTPMicomReq(ay)"
+              - "AskDTCReadRequest(ay) -> (ay)"
+              - "AskDTCClearRequest(ay) -> (ay)"
+              - "TestNotifyKeyFrontPannelEvent(ay)"
+              - "TestNotifyKeyCCPEvent(ay)"
+              - "TestNotifyKeyRRCEvent(ay)"
+              - "TestNotifyKeySWRCEvent(ay)"
+              - "TestNotifyKeyREAREvent(ay)"
+              - "TestNotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyCanDTCFinishEvent(ay)"
+            signals:
+              - "NotifyKeyFrontPannelEvent(ay)"
+              - "NotifyKeyCCPEvent(ay)"
+              - "NotifyKeyRRCEvent(ay)"
+              - "NotifyKeySWRCEvent(ay)"
+              - "NotifyKeyREAREvent(ay)"
+              - "NotifyKeyFrontSpecialEvent(ay)"
+              - "NotifyEDTStatusEvent(ay)"
+              - "NotifyKEYPressCounterEvent(ay)"
+              - "NotifyCANTPRECVMsg(ay)"
+              - "NotifyCANTPMicomSend(ay)"
+              - "NotifyMCANEachMsg(ay)"
+              - "NotifyICANEachMsg(ay)"
+              - "NotifyBCANEachMsg(ay)"
+          "com.lge.car.micom.ihu":
+            methods:
+              - "SetHWPowerKeyControl(ay)"
+              - "SetHWLCDBackLightControl(ay)"
+              - "SetHWLCDPWMControl(ay) -> (ay)"
+              - "SetHWFanControl(ay)"
+              - "SetHWPeripheralReset(ay)"
+              - "SetHWMicControl(ay)"
+              - "SetHWRTCSet(ay)"
+              - "SetHWCameraPowerControl(ay)"
+              - "SetHWDiscIndicationLEDControl(ay)"
+              - "SetHWBTPowerControl(ay)"
+              - "SetETCGUIMode(ay)"
+              - "SetETCAppBootComplete(ay)"
+              - "SetETCFactorySetting(ay)"
+              - "AskEtcCarInformationRead() -> (ay)"
+              - "SetETCOptionSet(ay) -> (ay)"
+              - "SetETCSleepConfirm(ay)"
+              - "SetETCEEPROMWrite(ay)"
+              - "SetETCTuningModeSet(ay) -> (ay)"
+              - "SetETCLanguageInfoSet(ay)"
+              - "SetMainImageUpgrade(ay)"
+              - "SetETCNaviSCCDataSend(ay)"
+              - "SetETCCPUAliveMsg(ay)"
+              - "SetETCMPAUTOModeTestMsg(ay)"
+              - "SetETCEmergencyConditionMsg(ay)"
+              - "SetSettingValueStatusMsg(ay)"
+              - "SetETCSWVersionMsg(ay)"
+              - "SetETCBTMACAddrStore(ay)"
+              - "SetETCCPUBIOSWDTCNTCLR(ay)"
+              - "SetSYSVariantOptionSet(ay) -> (ay)"
+              - "AskSysVersion() -> (ay)"
+              - "AskSysBootinfo() -> (ay)"
+              - "AskHDRVersion() -> (ay)"
+              - "AskExternalSPDIFAMPVersion() -> (ay)"
+              - "AskLCDSetInfoValue() -> (ay)"
+              - "AskLanguageInfoValue(ay) -> (ay)"
+              - "AskEEPROMRead(ay) -> (ay)"
+              - "AskSettingInfoValue() -> (ay)"
+              - "AskBTMACAddr(ay) -> (ay)"
+              - "AskInfoFaultCodeStatus(ay) -> (ay)"
+              - "SetCustomSetting(ay)"
+              - "SetControlKeyLock(ay)"
+              - "AskCustomSetting(ay) -> (ay)"
+              - "SetControlTimeFormat(ay)"
+              - "SetDIDInfo(ay)"
+            signals:
+              - "NotifyETCCarIFStatusEvent(ay)"
+              - "NotifyETCPeriodicAVNStatusEvent(ay)"
+              - "NotifySpeedValueEvent(ay)"
+              - "NotifyETCPopupEvent(ay)"
+              - "NotifyETCPowerKeyEvent(ay)"
+              - "NotifyETCNaviSCCMsgTriggerEvent(ay)"
+              - "NotifyETCLCDSetInfoEvent(ay)"
+              - "NotifyKeyEvent(ay)"
+              - "NotifyInfoFaultCodeStatusEvent(ay)"
+          "com.lge.hkmc.avn.BluetoothHMI.interface":
+            methods:
+              - "RegisterRequest(a(ii):btrequestinfo)"
+              - "UnregisterRequest(a(ii):btrequestinfo)"
+              - "BTStatusChanged(ay:eventData)"
+              - "BluetoothRequest(a(ii):bluetoothrequest)"
+              - "BluetoothResponse(a(ii):bluetoothresponse)"
+              - "askBTSCOStatus() -> (b:status)"
+              - "BluetoothDownloadPhonebook()"
+              - "disconnectBTtoUpgradeFirmware()"
+              - "sendToneToBTPhone(s:keyTone)"
+              - "isShowingPhoneScreen() -> (b:status)"
+              - "MP_BT_BOOT_CHECK() -> (ay)"
+              - "MP_BT_DUT_REQ(v:data) -> (ay)"
+              - "MP_BT_AUDIO_CH_OPEN_REQ() -> (ay)"
+              - "MP_BT_AUDIO_CH_CLOSE_REQ() -> (ay)"
+              - "MP_BT_CONNECT_REQ(v:data) -> (ay)"
+              - "MP_BT_SEARCH_REQ() -> (ay)"
+              - "MP_BT_CONNECT_MAC_REQ() -> (ay)"
+              - "MP_BT_RESET_REQ() -> (ay)"
+              - "MP_BT_INCOMING_ACCEPT_REQ() -> (ay)"
+              - "MP_BT_CALL_DISCONNECT_REQ() -> (ay)"
+              - "MP_BT_RSSI_REQ() -> (ay)"
+              - "MP_BT2_RESET_REQ() -> (ay)"
+              - "MP_VERSION_BT_REQ() -> (ay)"
+            signals:
+              - "call_status(i:appid,i:status)"
+              - "NotifyBTReady(i:appid)"
+              - "NotifyBTConnectionInfo(b:status)"
+              - "BTUpdatedDBCallHistory(s:tableUpdated)"
+              - "BTSupportOutboxState(b:status)"
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "askCurrentStatusOfCommandSearch(i:commandID) -> (i:status)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifyOSDRequestHide(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "NotifyShowFullScreen(i:cmd)"
+              - "NotifyShowNormalScreen(i:cmd)"
+              - "ControllPlaybackFromAssistant(i:action) -> (i:response_action)"
+              - "NotifyStatusbarShowRequest(i:display,i:show)"
+              - "NotifySystemOSDRequest(i:appId,i:index,i:plane,i:show,i:priority)"
+              - "NotifyIndexSystemPopupRequest(i:appId,i:index,i:plane,i:show)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyStatusbarRequest()"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifyUserChangedAWState(i:m_fullModeSS)"
+              - "NotifyOsdPopupCaptureStart()"
+              - "FinishOsdPopupCapture(i:result)"
+              - "NotifyEcallStatusFromAppStandbyClock(i:status)"
+              - "NotifyFactoryReset(i:appId)"
+              - "notifyKeypadSearchingState(i:state,as:listDBPath)"
+              - "NotifyCurrentPopUpStatus(int:plane,int:appId,int:popupId,int:priority)"
+          "com.lge.hkmc.avn.appmirrorlink":
+            methods:
+              - "getMLGPSDataLM(ay)"
+              - "setMLNaviFocusFG(b:status)"
+            signals:
+              - "MLConnectState(i:state)"
+              - "AOAPState(i:state)"
+          "org.genivi.audiomanager.commandinterface":
+            methods:
+              - "Connect(q:sourceID,q:sinkID) -> (n:result,q:mainConnectionID)"
+              - "Disconnect(q:mainConnectionID) -> (n:result)"
+              - "SetSinkMuteState(q:sinkID,n:muteState) -> (n:result)"
+              - "GetListMainConnections() -> (n:result,a(qqqnn):listConnections)"
+            signals:
+              - "removedMainConnection(q)"
+              - "SourceNotification(q:sourceID,n:type,n:value)"
+        "/navigation":
+          alias_of_previous_object: true
+        "/navigation_map":
+          alias_of_previous_object: true
+        "/org/genivi/audiomanager/commandinterface":
+          alias_of_previous_object: true
+    "org.genivi.mediamanager.Browser.v1_0_org.genivi.mediamanager.Browser":
+      owner_binary: "MediaBrowser"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/org/genivi/mediamanager/Browser":
+          "org.genivi.mediamanager.Browser.v1_0":
+            methods:
+              - "getInterfaceVersion() -> (uu:value)"
+              - "discoverMediaManagers() -> (as:_identifiers,i:_e)"
+              - "listContainers(s:_path,t:_offset,t:_count,as:_filter) -> (aa{s(yv)}:_m,i:_e)"
+              - "listContainersEx(s:_path,t:_offset,t:_count,as:_filter,(is):_sortKey) -> (aa{s(yv)}:_m,i:_e)"
+              - "listContainersEx2(s:_path,t:_offset,t:_count,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath)"
+              - "listContainersNear(s:_path,s:_targetFilter,s:_targetValue,t:_pageSize,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath,t:_pageOffset,t:_targetIndex,t:_totalCount)"
+              - "getIndexOfContainers(s:_path,s:_targetFilter,s:_targetValue,a(is):_sortKeys) -> (i:_e,t:_targetIndex,t:_totalCount)"
+              - "listContainersWithId(s:_inSessionId,s:_path,t:_offset,t:_count,as:_filter) -> (s:_outSessionId,aa{s(yv)}:_m,i:_e)"
+              - "listItems(s:_path,t:_offset,t:_count,as:_filter) -> (aa{s(yv)}:_m,i:_e)"
+              - "listItemsEx(s:_path,t:_offset,t:_count,as:_filter,(is):_sortKey) -> (aa{s(yv)}:_m,i:_e)"
+              - "listItemsEx2(s:_path,t:_offset,t:_count,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath)"
+              - "listItemsNear(s:_path,s:_targetFilter,s:_targetValue,t:_pageSize,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath,t:_pageOffset,t:_targetIndex,t:_totalCount)"
+              - "getIndexOfItems(s:_path,s:_targetFilter,s:_targetValue,a(is):_sortKeys) -> (i:_e,t:_targetIndex,t:_totalCount)"
+              - "listItemsWithId(s:_inSessionId,s:_path,t:_offset,t:_count,as:_filter) -> (s:_outSessionId,aa{s(yv)}:_m,i:_e)"
+              - "listChildren(s:_path,t:_offset,t:_count,as:_filter) -> (aa{s(yv)}:_m,i:_e)"
+              - "listChildrenWithId(s:_inSessionId,s:_path,t:_offset,t:_count,as:_filter) -> (s:_outSessionId,aa{s(yv)}:_m,i:_e)"
+              - "listChildrenEx(s:_path,t:_offset,t:_count,as:_filter,(is):_sortKey) -> (aa{s(yv)}:_m,i:_e)"
+              - "listChildrenEx2(s:_path,t:_offset,t:_count,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath)"
+              - "listChildrenNear(s:_path,s:_targetFilter,s:_targetValue,t:_pageSize,as:_filter,a(is):_sortKeys) -> (aa{s(yv)}:_m,i:_e,s:_rpath,t:_pageOffset,t:_targetIndex,t:_totalCount)"
+              - "getIndexOfChildren(s:_path,s:_targetFilter,s:_targetValue,a(is):_sortKeys) -> (i:_e,t:_targetIndex,t:_totalCount)"
+              - "searchObjects(s:_path,s:_query,t:_offset,t:_count,as:_filter) -> (aa{s(yv)}:_m,i:_e)"
+              - "searchObjectsByKeyword(s:_keyword,t:_maxCount) -> (aa{s(yv)}:_m,s:_returnKeyword,i:_e)"
+              - "searchObjectsWithId(s:_inSessionId,s:_path,s:_query,t:_offset,t:_count,as:_filter) -> (s:_outSessionId,aa{s(yv)}:_m,i:_e)"
+              - "searchObjectsEx(s:_path,s:_query,t:_offset,t:_count,as:_filter,(is):_sortKey) -> (aa{s(yv)}:_m,i:_e)"
+              - "listIndexes(s:_container,t:_count,as:_filter,(is):_sortKey) -> (s:_indexes,i:_e)"
+              - "createContainer(s:_path,s:_displayName,as:_childTypes) -> (s:_pathIdentifier,i:_e)"
+              - "createReference(s:_path,s:_objectPath) -> (s:_pathIdentifier,i:_e)"
+              - "getUsbDeviceList() -> (a(ssissb):_usbInfoList,i:_e)"
+              - "getUsbMediaFileInfo() -> (a(ssuuu):_usbFileInfoList,i:_e)"
+              - "updateExtDeviceInfo() -> (i:_e)"
+              - "scan(s:_path)"
+              - "scanEx(s:_path,b:_rescan) -> (i:_e)"
+              - "requestThumbnails(as:_paths)"
+              - "setPlayTime(s:_path,u:_playTime) -> (i:_e)"
+              - "requestCoverArts(a(ss):_keys)"
+              - "stopCoverArts() -> (i:_e)"
+              - "stopThumbnails() -> (i:_e)"
+              - "setLocale(s:_locale)"
+              - "getPlayNG(as:_urls) -> (b:_result,a(sb):_playNGList)"
+              - "listAllSongUrlsByVolumePath(s:_volumePath) -> (b:_result,as:_urls)"
+              - "createPlaylistWithChildren(s:_path,a(is):_sortKeys,s:_listFilePath) -> (b:_result,t:_totalCount)"
+              - "createPlaylistWithChildrenEx(s:_path,a(is):_sortKeys,s:_listFilePath,t:_offset,t:_count) -> (b:_result,t:_totalCount)"
+              - "createPlaylistWithItems(s:_path,a(is):_sortKeys,s:_listFilePath) -> (b:_result,t:_totalCount)"
+              - "createPlaylistWithItemsEx(s:_path,a(is):_sortKeys,s:_listFilePath,t:_offset,t:_count) -> (b:_result,t:_uriCount)"
+              - "createPlaylistFirstFolder(s:_path,s:_listFilePath) -> (i:_e,t:_uriCount)"
+              - "getFileListFirstFolder(s:_path,t:_offset,t:_count) -> (i:_e,s:_firstFolder,t:_totalCount,aa{s(yv)}:_m)"
+              - "getFirstFolder(s:_path) -> (i:_e,s:_firstFolder)"
+              - "getSongCountByDevice() -> (aa{s(yv)}:_m,i:_e)"
+              - "reopenDatabase() -> (b:_result)"
+              - "requestAudioInfo(s:_path)"
+            signals:
+              - "usbMounted((ssissb):usbInfo)"
+              - "usbUnmounted(s:mountPath)"
+              - "scanCompleted(s:path,b:pathValid)"
+              - "mediaFileFound(s:path,u:audio,u:video,u:photo)"
+              - "thumbnailExtracted(s:status,s:path,s:thumbnail,i:duration,i:playTime)"
+              - "mtpNotification(s:id,s:target,s:event,s:path)"
+              - "coverArtExtracted(s:status,s:artist,s:album,s:coverArtPath)"
+              - "playlistCreated(s:reqPath,s:playlistPath,b:result,t:count)"
+              - "audioInfoExtracted(s:status,s:path,s:coverArt,s:title,s:album,s:artist,s:genre,x:duration)"
+              - "deviceInfoUpdated((ssissb):usbInfo)"
+    "org.genivi.mediamanager.Indexer.v1_0_org.genivi.mediamanager.Indexer":
+      owner_binary: "mediamanager"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/org/genivi/mediamanager/Indexer":
+          "org.genivi.mediamanager.Indexer.v1_0":
+            methods:
+              - "getInterfaceVersion() -> (uu:value)"
+              - "getIndexerStatusAttribute() -> (i:value)"
+              - "getDatabasePath() -> (s:_output,i:_e)"
+              - "stopIndexing() -> (i:_e)"
+              - "startIndexing() -> (i:_e)"
+              - "startIndexingEx(as:_paths) -> (i:_e)"
+              - "urgentIndexing(as:_paths) -> (i:_e)"
+              - "refreshLocaleIndex(s:_locale) -> (i:_e)"
+              - "setPlayNG(s:_path) -> (i:_e)"
+            signals:
+              - "onIndexerStatusAttributeChanged(i:changedValue)"
+              - "scanProgress(s:category,s:path,i:found,i:commit)"
+              - "scanDevice(s:category,s:path,i:status)"
+        "/org/genivi/mediamanager/Player":
+          "org.genivi.mediamanager.Player.v1_0":
+            methods:
+              - "getInterfaceVersion() -> (uu:value)"
+              - "getMuteAttribute() -> (i:value)"
+              - "setMuteAttribute(i:requestedValue) -> (i:setValue)"
+              - "getShuffleAttribute() -> (i:value)"
+              - "setShuffleAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRepeatAttribute() -> (i:value)"
+              - "setRepeatAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRandomAttribute() -> (i:value)"
+              - "setRandomAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRateAttribute() -> (d:value)"
+              - "setRateAttribute(d:requestedValue) -> (d:setValue)"
+              - "getVolumeAttribute() -> (d:value)"
+              - "setVolumeAttribute(d:requestedValue) -> (d:setValue)"
+              - "getCanGoNextAttribute() -> (b:value)"
+              - "getCanGoPreviousAttribute() -> (b:value)"
+              - "getCanPauseAttribute() -> (b:value)"
+              - "getCanPlayAttribute() -> (b:value)"
+              - "getCanSeekAttribute() -> (b:value)"
+              - "getCurrentTrackAttribute() -> ((xs):value)"
+              - "getCurrentListTrackAttribute() -> (a(xs):value)"
+              - "getPlaybackStatusAttribute() -> (i:value)"
+              - "getPositionAttribute() -> (t:value)"
+              - "getDurationAttribute() -> (t:value)"
+              - "getPlaybackOptionAttribute() -> (a{s(yv)}:value)"
+              - "setPlaybackOptionAttribute(a{s(yv)}:requestedValue) -> (a{s(yv)}:setValue)"
+              - "getMediaTypeAttribute() -> (i:value)"
+              - "setMediaTypeAttribute(i:requestedValue) -> (i:setValue)"
+              - "getSortModeAttribute() -> (i:value)"
+              - "setSortModeAttribute(i:requestedValue) -> (i:setValue)"
+              - "getShuffleOptionAttribute() -> ((iu):value)"
+              - "setShuffleOptionAttribute((iu):requestedValue) -> ((iu):setValue)"
+              - "getPlaylistTypeAttribute() -> (i:value)"
+              - "setPlaylistTypeAttribute(i:requestedValue) -> (i:setValue)"
+              - "next() -> (i:_e)"
+              - "openUri(s:_uri,s:_dir,i:_audioindex) -> (i:_e)"
+              - "openStreamingUri(s:_uri) -> (i:_e)"
+              - "openTrack((yv):_param,s:_dir,i:_audioindex) -> (i:_e)"
+              - "enqueueUri(s:_uri) -> (i:_e)"
+              - "enqueueUriEx(s:_uri,s:_title) -> (i:_e)"
+              - "dequeueIndex(t:_pos) -> (i:_e)"
+              - "getCurrentPlayQueue() -> (aa{s(yv)}:_playQueue,i:_e)"
+              - "dequeueAll() -> (i:_e)"
+              - "dequeuePlaylist(s:_uri) -> (i:_e)"
+              - "dequeueDirectory(s:_directory) -> (i:_e)"
+              - "openPlaylist(s:_uri) -> (i:_e)"
+              - "pause() -> (i:_e)"
+              - "play() -> (i:_e)"
+              - "playPause() -> (i:_e)"
+              - "previous() -> (i:_e)"
+              - "previousForce() -> (i:_e)"
+              - "seek(x:_pos) -> (i:_e)"
+              - "setPosition(t:_pos) -> (i:_e)"
+              - "stop() -> (i:_e)"
+              - "playEx((yv):_param,s:_dir,t:_pos,d:_rate,i:_audioindex) -> (i:_e)"
+              - "getAudioLanguageList() -> (as:_list,i:_e)"
+              - "setAudioLanguage(i:_index) -> (i:_e)"
+              - "getSubtitleList() -> (as:_list,i:_e)"
+              - "setSubtitle(i:_index) -> (i:_e)"
+              - "setSubtitleActivate(b:_active) -> (i:_e)"
+              - "setSubtitleLanguage(s:_language) -> (i:_e)"
+              - "setVideoWindow(i:_window_id,i:_x,i:_y,i:_w,i:_h) -> (i:_e)"
+              - "setVideoWindowEx(s:_window_info) -> (i:_e)"
+            signals:
+              - "onMuteAttributeChanged(i:changedValue)"
+              - "onShuffleAttributeChanged(i:changedValue)"
+              - "onRepeatAttributeChanged(i:changedValue)"
+              - "onRandomAttributeChanged(i:changedValue)"
+              - "onRateAttributeChanged(d:changedValue)"
+              - "onVolumeAttributeChanged(d:changedValue)"
+              - "onCanGoNextAttributeChanged(b:changedValue)"
+              - "onCanGoPreviousAttributeChanged(b:changedValue)"
+              - "onCanPauseAttributeChanged(b:changedValue)"
+              - "onCanPlayAttributeChanged(b:changedValue)"
+              - "onCanSeekAttributeChanged(b:changedValue)"
+              - "onCurrentTrackAttributeChanged((xs):changedValue)"
+              - "onCurrentListTrackAttributeChanged(a(xs):changedValue)"
+              - "onPlaybackStatusAttributeChanged(i:changedValue)"
+              - "onPositionAttributeChanged(t:changedValue)"
+              - "onDurationAttributeChanged(t:changedValue)"
+              - "onPlaybackOptionAttributeChanged(a{s(yv)}:changedValue)"
+              - "onMediaTypeAttributeChanged(i:changedValue)"
+              - "onSortModeAttributeChanged(i:changedValue)"
+              - "onShuffleOptionAttributeChanged((iu):changedValue)"
+              - "onPlaylistTypeAttributeChanged(i:changedValue)"
+              - "StateChanged(s:jobj)"
+              - "ErrorOccured(i:e,(xs):track)"
+    "org.genivi.mediamanager.Player.v1_0_org.genivi.mediamanager.Player":
+      owner_binary: "mediamanager"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/org/genivi/mediamanager/Indexer":
+          "org.genivi.mediamanager.Indexer.v1_0":
+            methods:
+              - "getInterfaceVersion() -> (uu:value)"
+              - "getIndexerStatusAttribute() -> (i:value)"
+              - "getDatabasePath() -> (s:_output,i:_e)"
+              - "stopIndexing() -> (i:_e)"
+              - "startIndexing() -> (i:_e)"
+              - "startIndexingEx(as:_paths) -> (i:_e)"
+              - "urgentIndexing(as:_paths) -> (i:_e)"
+              - "refreshLocaleIndex(s:_locale) -> (i:_e)"
+              - "setPlayNG(s:_path) -> (i:_e)"
+            signals:
+              - "onIndexerStatusAttributeChanged(i:changedValue)"
+              - "scanProgress(s:category,s:path,i:found,i:commit)"
+              - "scanDevice(s:category,s:path,i:status)"
+        "/org/genivi/mediamanager/Player":
+          "org.genivi.mediamanager.Player.v1_0":
+            methods:
+              - "getInterfaceVersion() -> (uu:value)"
+              - "getMuteAttribute() -> (i:value)"
+              - "setMuteAttribute(i:requestedValue) -> (i:setValue)"
+              - "getShuffleAttribute() -> (i:value)"
+              - "setShuffleAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRepeatAttribute() -> (i:value)"
+              - "setRepeatAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRandomAttribute() -> (i:value)"
+              - "setRandomAttribute(i:requestedValue) -> (i:setValue)"
+              - "getRateAttribute() -> (d:value)"
+              - "setRateAttribute(d:requestedValue) -> (d:setValue)"
+              - "getVolumeAttribute() -> (d:value)"
+              - "setVolumeAttribute(d:requestedValue) -> (d:setValue)"
+              - "getCanGoNextAttribute() -> (b:value)"
+              - "getCanGoPreviousAttribute() -> (b:value)"
+              - "getCanPauseAttribute() -> (b:value)"
+              - "getCanPlayAttribute() -> (b:value)"
+              - "getCanSeekAttribute() -> (b:value)"
+              - "getCurrentTrackAttribute() -> ((xs):value)"
+              - "getCurrentListTrackAttribute() -> (a(xs):value)"
+              - "getPlaybackStatusAttribute() -> (i:value)"
+              - "getPositionAttribute() -> (t:value)"
+              - "getDurationAttribute() -> (t:value)"
+              - "getPlaybackOptionAttribute() -> (a{s(yv)}:value)"
+              - "setPlaybackOptionAttribute(a{s(yv)}:requestedValue) -> (a{s(yv)}:setValue)"
+              - "getMediaTypeAttribute() -> (i:value)"
+              - "setMediaTypeAttribute(i:requestedValue) -> (i:setValue)"
+              - "getSortModeAttribute() -> (i:value)"
+              - "setSortModeAttribute(i:requestedValue) -> (i:setValue)"
+              - "getShuffleOptionAttribute() -> ((iu):value)"
+              - "setShuffleOptionAttribute((iu):requestedValue) -> ((iu):setValue)"
+              - "getPlaylistTypeAttribute() -> (i:value)"
+              - "setPlaylistTypeAttribute(i:requestedValue) -> (i:setValue)"
+              - "next() -> (i:_e)"
+              - "openUri(s:_uri,s:_dir,i:_audioindex) -> (i:_e)"
+              - "openStreamingUri(s:_uri) -> (i:_e)"
+              - "openTrack((yv):_param,s:_dir,i:_audioindex) -> (i:_e)"
+              - "enqueueUri(s:_uri) -> (i:_e)"
+              - "enqueueUriEx(s:_uri,s:_title) -> (i:_e)"
+              - "dequeueIndex(t:_pos) -> (i:_e)"
+              - "getCurrentPlayQueue() -> (aa{s(yv)}:_playQueue,i:_e)"
+              - "dequeueAll() -> (i:_e)"
+              - "dequeuePlaylist(s:_uri) -> (i:_e)"
+              - "dequeueDirectory(s:_directory) -> (i:_e)"
+              - "openPlaylist(s:_uri) -> (i:_e)"
+              - "pause() -> (i:_e)"
+              - "play() -> (i:_e)"
+              - "playPause() -> (i:_e)"
+              - "previous() -> (i:_e)"
+              - "previousForce() -> (i:_e)"
+              - "seek(x:_pos) -> (i:_e)"
+              - "setPosition(t:_pos) -> (i:_e)"
+              - "stop() -> (i:_e)"
+              - "playEx((yv):_param,s:_dir,t:_pos,d:_rate,i:_audioindex) -> (i:_e)"
+              - "getAudioLanguageList() -> (as:_list,i:_e)"
+              - "setAudioLanguage(i:_index) -> (i:_e)"
+              - "getSubtitleList() -> (as:_list,i:_e)"
+              - "setSubtitle(i:_index) -> (i:_e)"
+              - "setSubtitleActivate(b:_active) -> (i:_e)"
+              - "setSubtitleLanguage(s:_language) -> (i:_e)"
+              - "setVideoWindow(i:_window_id,i:_x,i:_y,i:_w,i:_h) -> (i:_e)"
+              - "setVideoWindowEx(s:_window_info) -> (i:_e)"
+            signals:
+              - "onMuteAttributeChanged(i:changedValue)"
+              - "onShuffleAttributeChanged(i:changedValue)"
+              - "onRepeatAttributeChanged(i:changedValue)"
+              - "onRandomAttributeChanged(i:changedValue)"
+              - "onRateAttributeChanged(d:changedValue)"
+              - "onVolumeAttributeChanged(d:changedValue)"
+              - "onCanGoNextAttributeChanged(b:changedValue)"
+              - "onCanGoPreviousAttributeChanged(b:changedValue)"
+              - "onCanPauseAttributeChanged(b:changedValue)"
+              - "onCanPlayAttributeChanged(b:changedValue)"
+              - "onCanSeekAttributeChanged(b:changedValue)"
+              - "onCurrentTrackAttributeChanged((xs):changedValue)"
+              - "onCurrentListTrackAttributeChanged(a(xs):changedValue)"
+              - "onPlaybackStatusAttributeChanged(i:changedValue)"
+              - "onPositionAttributeChanged(t:changedValue)"
+              - "onDurationAttributeChanged(t:changedValue)"
+              - "onPlaybackOptionAttributeChanged(a{s(yv)}:changedValue)"
+              - "onMediaTypeAttributeChanged(i:changedValue)"
+              - "onSortModeAttributeChanged(i:changedValue)"
+              - "onShuffleOptionAttributeChanged((iu):changedValue)"
+              - "onPlaylistTypeAttributeChanged(i:changedValue)"
+              - "StateChanged(s:jobj)"
+              - "ErrorOccured(i:e,(xs):track)"
+    "org.lightmediascanner":
+      owner_binary: "lightmediascann"
+      smack_label: "App::mediaplayer"
+      introspected_root: true
+      objects:
+        "/org/lightmediascanner/Scanner1":
+          "org.lightmediascanner.Scanner1":
+            methods:
+              - "Scan(a{sv}:specification)"
+              - "UrgentScan(a{sv}:specification)"
+              - "Stop()"
+              - "RequestWriteLock()"
+              - "ReleaseWriteLock()"
+              - "SetPlayNG(s:specification)"
+              - "FactoryReset()"
+            signals:
+              - "ScanProgress(s:Category,s:Path,b:Last,t:Commit,t:UpToDate,t:Processed,t:Deleted,t:Skipped,t:Errors)"
+              - "ScanDevice(s:Category,s:Path,i:Status)"
+    "org.ofono.VendorSpecific":
+      owner_binary: "AppScomoDM"
+      smack_label: "App::upgrade"
+      introspected_root: true
+      objects:
+        "/fotaInterface":
+          "com.lge.avn.appmanager.appbase":
+            methods:
+              - "show_window_fg(i:reason,i:plane,i:avmode,i:command) -> (i:response_plan)"
+              - "hide_window_bg(i:reason,i:plane,i:avmode,i:command)"
+              - "swrckey(i:key,i:status)"
+              - "faceplatekey(i:value)"
+              - "faceplatedial(i:key,i:status)"
+              - "ccpkey(i:key,i:status)"
+              - "ccpdial(i:value)"
+              - "rrckey(i:key,i:status)"
+              - "rrcdial(i:value)"
+            signals:
+              - "registerccpkey(av:value)"
+              - "registerrrckey(av:value)"
+              - "registertouchkey(av:value)"
+          "com.lge.avn.appmanager.notification":
+            methods: []
+            signals:
+              - "notification(i:type,i:command)"
+          "com.lge.avn.appmanager.registration":
+            methods:
+              - "registration(i:appid,s:appname,s:servicename,s:objectpath,i:plane)"
+            signals: []
+          "com.lge.avn.appmanager.screentransition":
+            methods:
+              - "request(i:eventid,i:appid,i:reason,i:plane,i:command)"
+            signals: []
+          "com.lge.hkmc.avn.appfunc.appInterface":
+            methods:
+              - "NotifyStatusbarRequest(ay)"
+              - "NotifyOSDRequest(ay)"
+              - "NotifySystemPopupRequest(i:id,ay:text)"
+              - "NotifySystemPopupResponse(i:id,i:result)"
+              - "requestTotalDiskSpace() -> (ay:value)"
+              - "requestClearMyMusicInfo() -> (i:value)"
+              - "NotifyStatusbarShowRequest(int,int)"
+              - "NotifyLocalPopupStatusChanged(i:eStatus,i:eScrType)"
+            signals:
+              - "signalCallbackFromApp(i:e,ay:ba,i:src,i:dest,i:cmd)"
+              - "NotifyConfirmStatus(b:status)"
+              - "NotifyLanguageChanged(i:langID)"
+              - "NotifyTimeFormatChanged(i:msg)"
+              - "NotifySoundNaviPriorityChanged(i:msg)"
+              - "NotifyUnitSettingChanged(i:msg)"
+              - "NotifyAWEnableChanged(i:msg)"
+              - "NotifyCustomSettingChanged(ay:ba)"
+              - "NotifyDeviceStatusChanged(ay:eventData)"
+              - "NotifySystemDefaultSet(i:appID)"
+              - "NotifyKeypadChanged(i:type)"
+              - "NotifyScreenState(i:appid,i:plane,i:aw,i:statusbar)"
+              - "NotifySystemPopupState(i:plane,i:state)"
+              - "NotifyLocalPopupChanged(i:eStatus,i:eScrType)"
+              - "updateSignal(i:update,i:percent,s:dlContents)"
+              - "updateSignal(i:update,i:percent,i:msgIndex)"
+              - "NotifySystemUpdateChanged(i:update)"
+              - "NotifyRegionChanged(i:region)"
+              - "sleep_status(i:status)"
+              - "NotifyVolumeSettingStateChanged(i:plane,i:state)"
+              - "NofityScheduledUpdateFinish(i:success,s:version,s:date,s:resulturl,i:updatetype,s:mapversion,s:humodelname,s:huserialno,s:mapserialno)"
+          "com.lge.hkmc.avn.upgrade.fota.fotaInterface":
+            methods:
+              - "mfGetUpdateSrcPath() -> (s:value)"
+              - "reqUALaunchingInfo() -> (a{sv})"
+              - "GetOTAEnableStatus() -> (i:value)"
+              - "setOFFlineMode(i:mode) -> (i:result)"
+              - "otaResetRequest(i:mode) -> (i:result)"
+              - "getVersionQString() -> (s:value)"
+              - "onScomoUpdateStatus(s:eventId,i:unitType,i:resultCode,i:updateTime)"
+              - "onScomoUpdateResult(s:eventId,ay:unitList,as:resultList)"
+              - "onScomoFgConditionChanged(i:fgCondition)"
+              - "cancelOTASession(b:resetAll) -> (b:result)"
+              - "saveWhatsNewDetails(i:updateType)"
+              - "responsedFromUA(i:type)"
+              - "getCurrDMUiId() -> (i:currUiId)"
+              - "uaRelaunch()"
+              - "requestFotaUpdateViewState() -> (i:state)"
+            signals:
+              - "onModeChangeCompleted(i:result)"
+              - "sig_OTADonwloadProgress(i:value)"
+              - "sig_OTACarStatus(i:vehiclePwr,i:grearP,i:parkingBrk,i:extLamp,i:hoodClosed)"
+              - "sig_OTAUIReadyRequest(i:value)"
+              - "sigSendEventFromUA(i:nEvent)"
+              - "sigStateInform(i:uaState)"
+          "org.ofono.VendorSpecific":
+            methods: []
+            signals:
+              - "PropertyChanged(s:name,v:value)"
+              - "ModemException(s:file_name)"
+        "/lgeivi_0":
+          alias_of_previous_object: true
