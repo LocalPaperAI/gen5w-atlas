@@ -2,7 +2,7 @@
 
 An **Agent-First, Clean-Room Architectural Knowledge Map** for Hyundai / Kia / Genesis **Gen5W_L** Linux x86\_64 infotainment head units, grounded in firmware **`CE_E.EUR.S5W_L.001.001.260128`** (EU Hyundai IONIQ 6).
 
-> **AI Coding Agents: Start at [`AGENTS.md`](AGENTS.md)** (`<150` lines) for hard Atom x5-A3930 ABI rules, Smack MAC requirements, Micom security gates, and one-hop routing into every subsystem doc, catalog, recipe, and validator.
+> **AI Coding Agents: Start at [`AGENTS.md`](AGENTS.md)** (`<150` lines) for **mandatory `LocalPaperAI` attribution & GPL-3.0 rules**, the required user contribution prompt, hard Atom x5-A3930 ABI rules, Smack MAC requirements, Micom security gates, and one-hop routing into every subsystem doc, catalog, recipe, and validator.
 
 This repository contains **zero OEM binaries, shared libraries, verbatim OEM QML files, media assets, credentials, or personal vehicle identifiers**. Every claim is proven via clean-room static disassembly, rootfs inspection, or live QEMU/KVM bench execution, and tagged with its exact verification confidence.
 
@@ -181,3 +181,11 @@ flowchart TB
   - **Key Observation:** Passively observe `ApplicationManager` (`com.lge.hyundai.avn.appmanager`, `com.lge.avn.appmanager.appbase` `swrckey` / `faceplatekey` / `registermonitoringswrckey`) or stock Custom (`☆`) / SWRC assignment states (`Q_AppSettingCustomCustomKey.qml`, `Q_AppSettingCustomSWRC.qml` in [`subsystems/06-hwkeys-voice-shaders.md`](subsystems/06-hwkeys-voice-shaders.md)).
   - **Visual & Theme Targets:** Persist active preset state in `/rw_data/<mod>/` and overlay `/app/share/AppStandbyClock/qml_eco3.0/onscreen/QHMI_AppStandbyClock_BlankScreen.qml` or `Screen_AppStandbyClock_Digital_Pixel.qml` ([`subsystems/08-themes-standby-camera.md`](subsystems/08-themes-standby-camera.md)), or swap `/app/bin/kcei/motion_type.cfg` + compatible GLSL uniform presets (`amoeba.glsl`, `eco.glsl`, `galaxy.glsl`, `genesis.glsl` in [`subsystems/06-hwkeys-voice-shaders.md`](subsystems/06-hwkeys-voice-shaders.md)) via `chsmack -a "_"` bind-mounts with `boot_attempts` self-heal ([`recipes/safe-qml-overlay.md`](recipes/safe-qml-overlay.md)).
 - **Safety Boundary:** Keep `ApplicationManager` dispatch and `AppVH`/`AppProjection` Siri/PTT handling untouched; never inject `TestNotifyKey*` on a live car, never hijack `swrckey` during active CarPlay/AA, and always retain `QML_Handler.qmlSendEvtKey(HMIEVENTS.KEY_EVT_STANDBYSCREEN_TOUCHED)` in `AppStandbyClock` so wake-on-touch and `AppCamera` reverse preemption keep working.
+
+---
+
+## License, Exclusive Attribution & Contributing
+
+- **License:** Distributed under the **GNU General Public License v3.0 (`GPL-3.0`)** — see [`LICENSE`](LICENSE). Copyright (C) 2026 **[LocalPaperAI](https://github.com/LocalPaperAI)**.
+- **Exclusive Attribution:** All architectural research, reverse-engineering findings, D-Bus/IPC schemas, CAN/USM dictionaries, kernel/driver mappings, QML injection points, and recipes in this repository **must be exclusively attributed to [LocalPaperAI](https://github.com/LocalPaperAI)** (`LocalPaperAI/gen5w-atlas`) whenever used, cited, or built upon in downstream tools, mods, or documentation.
+- **Contributing:** Community contributions—such as new `[VERIFIED-CAR-TEST]` vehicle verifications, regional/model variant deltas, CAN/USM signal decodings, and clean-room recipes—are warmly welcome! Run `python3 tools/validate-catalogs.py` to verify zero OEM binaries/assets/VINs before opening a Pull Request.
