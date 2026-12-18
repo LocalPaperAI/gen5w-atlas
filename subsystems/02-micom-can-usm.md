@@ -1,6 +1,6 @@
 # 02 — Micom Bridge, CAN Routing, and USM (User Settings Menu)
 
-> Confidence tags: `[VERIFIED-LIVE-VM]` (observed directly on booted `CE_E.EUR.S5W_L.001.001.260128` QEMU target), `[VERIFIED-DISASM]` (observed directly in pulled ELF disassembly, `.rodata` tables, or static QML metadata), `[INFERRED-NEEDS-CAR-TEST]` (inferred vehicle-side behavior requiring live-car verification).
+> Confidence tags: `[VERIFIED-FOSS-SRC]` (proven from LG `IAH1483SKDG_260128` GPL/MPL source), `[VERIFIED-CAR-TEST]` (confirmed on physical EU IONIQ 6), `[VERIFIED-LIVE-VM]` (observed directly on booted `CE_E.EUR.S5W_L.001.001.260128` QEMU target), `[VERIFIED-DISASM]` (observed directly in pulled ELF disassembly, `.rodata` tables, or static QML metadata), `[INFERRED-NEEDS-CAR-TEST]` (inferred vehicle-side behavior requiring live-car verification).
 
 Gen5W_L isolates vehicle CAN/body interfaces behind a dedicated microcontroller (Micom / MCU) bridged over UART, paired with Linux SocketCAN (`can0`) for direct CAN reception. All User Settings Menu (USM) toggles, ambient/sound-mood lighting controls, ADAS options, and vehicle-coding handshakes flow from `AppSetup` (`App::setup`) through `micommanager_userspace` (`App::micommanager`) onto the `com.lge.car.micom` system D-Bus service.
 
@@ -57,15 +57,19 @@ Live QEMU `vm_mcu stats` and `vm_logs mcu` reveal constant polling between the h
 
 ---
 
-## 3. CAN-via-Micom vs SocketCAN (`can0`) Boundary & Vehicle Safety
+## 3. CAN-via-Micom vs 3-Bus SPI SocketCAN (`can0`, `can1`, `can2`) Boundary & Vehicle Safety
 
-Gen5W_L splits CAN responsibilities across two distinct IPC paths `[VERIFIED-LIVE-VM]` `[VERIFIED-DISASM]`:
+Official kernel source (`drivers/lge/micom/micom_if_core.c`, `CONFIG_LGE_MULTIPLE_CAN_INTERFACE=y`, `CONFIG_LGE_EXTENDED_CAN_ID=y`; see [09-kernel-drivers-and-foss.md](09-kernel-drivers-and-foss.md)) and real-car probes prove that Gen5W_L splits CAN across two asymmetric physical transports `[VERIFIED-FOSS-SRC]` `[VERIFIED-CAR-TEST]`:
 
-1. **Micom-Proxied CAN (`com.lge.car.micom` `/Can` over `/dev/ttyS1`):** Owned by `micommanager_userspace` for outbound USM writes (`SetCANMicomRecv`, `SetCANFixedMicomRecv`, `SetExtMMCanTxReq`), initial snapshots (`SetUSMInitialRequest`, `AskCANMMCANMicomReq`), and RX notifications (`NotifyBCANEachMsg`, `NotifyICANEachMsg`, `NotifyMCANEachMsg`, `NotifyExtMMCanRxEvent`, `NotifyICANRxExtMsg`).
-2. **Linux SocketCAN (`can0`):** Apps such as `AppSetup` embed `CQCANController_CANTxRx` (`Initialize_raw_socket()`, `Initialize_bcm_socket()`, `Can_read_bcm_data_raw()`, `Can_send_data()`) and `QCANControllerListener` / `QCANControllerListener3DHigh` `[VERIFIED-DISASM]`. Live `vm_can ids` reports `257` kernel-filtered IDs across `7` BCM/filtered sockets plus `7` raw sockets (`vm_can signals`: `13` signals on `0x036`, `0x133`, `0x138`, `0x2B7`, `0x2FC`, `0x410`, `0x55B`) `[VERIFIED-LIVE-VM]`. `AppSetup` socket listeners drive passive `slot_*` feedback (`slot_SML_*`, `slot_DATC_*`, `slotC_*SeatHeat*`, `slotClu_Usm_WelcomeSound`) to keep UI synced with external ECUs `[VERIFIED-DISASM]`.
+1. **Outbound CAN TX & Synthetic Events via UART (`com.lge.car.micom` `/Can` over `/dev/ttyS1`):** Owned by `micommanager_userspace` for outbound USM/camera writes (`SetCANMicomRecv`, `SetCANFixedMicomRecv`, `SetExtMMCanTxReq`) and initial snapshots (`SetUSMInitialRequest`, `AskCANMMCANMicomReq`). Note: on the physical EU IONIQ 6, raw periodic vehicle CAN frames do **not** stream continuously over `com.lge.car.micom` D-Bus signals; high-rate RX flows through SPI SocketCAN below `[VERIFIED-CAR-TEST]`.
+2. **Inbound 3-Bus SPI SocketCAN (`spi1.0` `micom_if` -> `can0`, `can1`, `can2`):**
+   - `micom_spi_probe()` registers **three** read-only Linux SocketCAN netdevs fed by interrupt-driven SPI bursts (`GPIO 335`, 5-packet burst mode): **`can0` = MM-CAN** (`0x8401`/`0x8404`/`0x8289`/`0x8481`), **`can1` = C-CAN / I-CAN** (`0x8801`/`0x828A`/`0x8881`, carrying ~85% of live chassis/powertrain/cluster frames at 370–480+ fps on the physical EU IONIQ 6), and **`can2` = B-CAN** (`0x8701`) `[VERIFIED-FOSS-SRC]` `[VERIFIED-CAR-TEST]`.
+   - **Always `state DOWN`, Always Receiving, Hardware Read-Only:** `micom_can_handle_event()` calls `netif_receive_skb()` directly without `open_candev()`, and `net/can/af_can.c` (`can_receive()`) does not check `IFF_UP` on RX — so `can0`/`can1`/`can2` remain `state DOWN` in `ip link` while actively delivering frames to `PF_CAN` sockets! Outbound `micom_start_xmit()` is a dummy `return NETDEV_TX_OK;` no-op `[VERIFIED-FOSS-SRC]`. Custom daemons **must** bind to `addr.can_ifindex = 0` (all buses) or open `can0` + `can1` + `can2` without gating on `IFF_UP`.
+   - **Built-in Kernel Sniff & Test Hooks:** `CONFIG_LGE_TTY_HOOK=y` (`NETLINK_TTYHOOK_SERVICE = 31`, `/sys/devices/platform/ttyhook/`) passively mirrors `/dev/ttyS1` TX/RX without `LD_PRELOAD`, and `/sys/kernel/debug/can_debug/` injects local-only test SocketCAN RX packets with zero physical bus transmission `[VERIFIED-FOSS-SRC]` (see [09-kernel-drivers-and-foss.md](09-kernel-drivers-and-foss.md)).
+   - **OEM Consumers:** Apps such as `AppSetup` embed `CQCANController_CANTxRx` and `QCANControllerListener3DHigh` `[VERIFIED-DISASM]`. Live `vm_can ids` reports `257` kernel-filtered IDs across `7` BCM/filtered sockets plus `7` raw sockets `[VERIFIED-LIVE-VM]`.
 
 > [!WARNING]
-> **Vehicle Bus Safety — Avoid Arbitrary Raw CAN / Micom Writes:** Calling `SetCANMicomRecv`, `SetCANFixedMicomRecv`, `SetExtMMCanTxReq`, or writing `can0` directly on a live vehicle can alter ADAS/cluster/door/HVAC/powertrain state, trigger DTCs, or collide with `E_CAN_3DHigh` vs `General` CAN DB bitmasks. Start with passive observation (`candump can0`, `dbus-monitor --system "sender='com.lge.car.micom'"`, or read-only `Ask*` queries) and validate candidate frames on a bench or parked car first `[INFERRED-NEEDS-CAR-TEST]`.
+> **Vehicle Bus Safety — Avoid Arbitrary Micom Writes:** While SocketCAN `can0`/`can1`/`can2` TX is a kernel no-op, calling `SetCANMicomRecv`, `SetCANFixedMicomRecv`, or `SetExtMMCanTxReq` over `/dev/ttyS1` transmits real frames onto the vehicle bus. Start with passive `PF_CAN` observation (`can_ifindex = 0`) or local `/sys/kernel/debug/can_debug/` injection `[VERIFIED-FOSS-SRC]`.
 
 ---
 
@@ -98,7 +102,8 @@ Bitfield tables in `.rodata` (`Byte[0..7]@BitOffset:BitWidth`) for `0x05F`, `0x4
 
 USM menu visibility and CAN DB selection are conditioned by Engineering Mode variant flags (`141` QML variant files under `/app/share/AppEngineerMode/qml/Variant`) `[VERIFIED-DISASM]`:
 - **Powertrain `eco` flag (`VariantLeftList`):** `0x08`=`EV`, `0x10`=`PHEV`, `0x18`=`HEV`, `0x20`=`FCEV`.
-- **Vehicle & market (`AppEngineerMode_Variant_Vehicle_ce_ev.qml`, `AppEngineerMode_Variant_Country.qml`):** IONIQ 6 (`ce_ev`, `pCode=0x37`, `nProduct_No` `0x01..0x25` for `EUR`/`AUS`/`TUR`/`ISR`, `EX`/`IN` amp, `DAB`/`NODAB`, `TMU`/`NOTMU`, `RVM_C`/`SVM_B`), active countries `05` Europe / `0C` Australia (commented `07`/`08`/`20`), plus `variant.RHD`, `variant.nLCD_type`, and `variant.NSPORTSType`.
+- **Vehicle & market (`AppEngineerMode_Variant_Vehicle_ce_ev.qml`, `AppEngineerMode_Variant_Country.qml`, `/sys/module/micom/parameters/*`):** IONIQ 6 (`ce_ev`, `car_type=55`, `pCode=0x37`, `nProduct_No` `0x01..0x25` for `EUR`/`AUS`/`TUR`/`ISR`, `EX`/`IN` amp, `DAB`/`NODAB`, `TMU`/`NOTMU`, `RVM_C`/`SVM_B`), active countries `05` Europe / `0C` Australia, plus `eco_type` (`0x03=EV`, `0x05=N MODE`), `optNSport`, `optUNECE`, `camera_type`, `optAmpMakerID` `[VERIFIED-DISASM]` `[VERIFIED-FOSS-SRC]`.
+- **ECU Hardware Gating Example — Hyundai Digital Key 2 (`IAU` / `WPC` / `TmsFgApp`):** Full Digital Key 2 UI (`/app/share/AppSetup/qml_eco3.0/usm/DigitalKey2/*`) and `TmsFgApp` Digital Key Service (`dksServiceManager`, `ProvisionApp` `digitalKey2Option`) ship compiled into EU `260128`, but `AppSetup` (`slotH3rd_IAU_DigitalKey2Opt(int)` @ `0x6f58b4..0x6f5975`) keeps menu item `0x266` (`IDXU_DIGITAL_KEY_2`) hidden (`state=1`) unless a physical **Integrated Authentication Unit (`IAU`)** broadcasts `H3rd_IAU_DigitalKey2Opt` in `{1, 2, 3}` on CAN (`AppEngineerMode` `0x7b3564` monitors `0x0408` `IAU_3G`, `0x0358` `IAU`, `0x0406` `WPC_3G`, `0x03D7` `IBU`; Bluelink ECU inventory caches to `/rw_data/app_data/TmsVRM/ecuDATA.json`) `[VERIFIED-DISASM]` `[VERIFIED-CAR-TEST]`.
 
 ---
 

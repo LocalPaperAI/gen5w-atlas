@@ -182,16 +182,22 @@ Pipeline component breakdown:
 Verified GStreamer 1.8.3 plugins in `/usr/lib/gstreamer-1.0/` `[VERIFIED-LIVE-VM]`:
 - **Hardware acceleration (`libgstmfx.so` v1.3.3)**: `mfxdecode` (H.264/HEVC/MPEG2/VC1), `mfxjpegdec`, `mfxvpp`, `mfxsink` / `mfxsinkelement`, `mfxh264enc`, `mfxhevcenc`, `mfxjpegenc`.
 - **V4L2 & UVC**: `libgstvideo4linux2.so` (`v4l2src`), `libgstuvch264.so`, `libgstwaylandsink.so`, `libgstopengl.so`, `libgstlibav.so`.
-- **Kernel driver check**: On the QEMU VM kernel (`4.1.27-abl`), `/sys/bus/usb/drivers` lists `hub`, `usb`, `usb-storage`, `usbfs`, `usbhid`, `usblp` — **`uvcvideo` is not built-in or loaded in the VM** `[VERIFIED-LIVE-VM]`.
+- **Kernel CSI-2 & USB Driver Ground Truth (`IAH1483SKDG_260128` `kernel-apl`, see [`09-kernel-drivers-and-foss.md`](09-kernel-drivers-and-foss.md))** `[VERIFIED-FOSS-SRC]` `[VERIFIED-CAR-TEST]`:
+  - **Dual Onboard GMSL1 LVDS Deserializers (`intel-ipu4-bxt-gp-pdata.c`):** Both chips are physically populated on the EU IONIQ 6 head-unit PCB:
+    1. **`5-a048` (`MAX9288` -> IPU4 CSI-2 Port 4, `391.5 MHz`):** Primary `1280x720` / `1920x720` `UYVY` 16-bit digital rear (`LGE-RVM-LVDS`, `camera_type=0x28`) or 360° Surround View (`LGE-AVM`, `camera_type=0x18`/`0x20`) video input.
+    2. **`6-a048` (`MAX9288_INCAM` -> IPU4 CSI-2 Port 5, `1280x720` `UYVY`):** Secondary `LGE-INCAM` GMSL input (used in Korea for AR/PVM cabin/front camera; unpopulated on the external harness of EU vehicles, while `6-0045` `tw9912` and `0-a042` `ADV7282` handle legacy CVBS).
+  - **Loadable `uvcvideo.ko` Capability:** `CONFIG_USB_VIDEO_CLASS` is unset in stock `.config`, but `CONFIG_MODULES=y` is enabled with **zero module signature enforcement** (`CONFIG_MODULE_SIG` unset) — so `uvcvideo.ko` + `videobuf2-vmalloc.ko` can be compiled directly from `kernel-apl` (`4.1.27-abl`) and loaded from `/rw_data/` via `insmod` to enable native 1080p/2K USB UVC front dashcams `[VERIFIED-FOSS-SRC]`.
 
-**Feasibility & Recommended Architecture (Atom x5-A3930 Constraints)**:
-- **USB Dashcam Viewer (UVC)**: If the production car kernel lacks `uvcvideo.ko`, a raw UVC webcam will not create `/dev/video*` without a matching `4.1.27-abl` kernel module `[INFERRED-NEEDS-CAR-TEST]`. However, a **Wi-Fi/RTSP or USB-tethered IP dashcam** (or HTTP MJPEG/H.264 stream) requires **no kernel driver** and can be decoded at `<10%` CPU on the Atom x5-A3930 using the already-installed Intel Media SDK hardware pipeline `[VERIFIED-LIVE-VM]`:
+**Feasibility & SVM Driving-Mode (>15 km/h) Protocol (`AppCamera` Disassembly)**:
+- **USB UVC vs Wi-Fi/RTSP Dashcam**: Either load `uvcvideo.ko` compiled from `kernel-apl` (`v4l2src` / `uvch264src`) `[VERIFIED-FOSS-SRC]` or stream from a Wi-Fi/RTSP IP dashcam at `<10%` CPU using Intel QuickSync `[VERIFIED-LIVE-VM]`:
   ```text
   rtspsrc location=rtsp://... ! rtph264depay ! h264parse ! mfxdecode ! mfxvpp ! mfxsinkelement ivi-surface-id=<custom_id>
   ```
-- **Turn-Signal Blind-Spot PiP**:
-  - **Software/UI overlay**: Feasible at low CPU using `mfxvpp` + `mfxsinkelement` positioned as a PiP IVI surface via `iwm_set_surface_layout` (triggered by CAN turn-signal frames), provided a video source is available.
-  - **Hardware caveat**: Because `icamerasrc` (`LGE-INCAM`) is a single IPU4 CSI feed controlled by `AppCamera` (and on SVM-equipped cars the external SVM ECU composites/switches the 4 LVDS cameras over CAN), tapping individual side-mirror cameras requires commanding the SVM ECU or using an auxiliary IP/USB camera feed `[INFERRED-NEEDS-CAR-TEST]`.
+- **SVM 360° View Switching & Driving-Mode (`AVM_State === 7`) Front-View Gating** `[VERIFIED-DISASM]`:
+  - Disassembly of `/app/bin/AppCamera` (`CCANProvider::changeAVMMenu` @ `0xa04d0` for `GEN3_HIGH`) and inspection of `/app/share/AppCamera/qml/SVMMainA_New.qml` (`lines 395-578`) + `js/CONSTANT.js` reveal the exact SVM CAN command protocol over `SetCANMicomRecv`:
+    - **View Switch (`CAN ID 0x04D9` on `GEN3_HIGH` / `0x0033` on `GEN2`):** `11B` Micom payload `[0x04, 0xD9, 0x08, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, (view_id << 3) | 0x07, 0xFF, 0xFF]`, where `view_id` = `2` (`AVM+Rear`), **`3` (`AVM+Front`)**, `4/6` (`RearLeft/Right`), **`5/7` (`FrontLeft/Right`)**, `8` (`Rear Wide`), **`9` (`Front Wide`)**, `16/17` (`AVM+Rear/Front Top`), `20` (`AVM+RearLeft+RearRight`), **`21` (`AVM+FrontLeft+FrontRight`)**, `22` (`AVM+DrivingRear`), `23` (`Driving_Rear`).
+    - **Remote Capture Wakeup (`CCANProvider::sendSVMCaptureModeOn` @ `0x979c4`):** Sends **`CAN ID 0x041F`** (`HU_AVM_PE_00`, `byte[1] = 0xFB` / `0xF7`) to wake the SVM ECU for Bluelink 360° capture.
+    - **Why Front Buttons Disappear Above ~15 km/h:** In Driving Mode (`canDB.AVM_State === 7`, when the SVM ECU is already powered and streaming `1920x720` LVDS for Driving Rear View), `SVMMainA_New.qml` **already wires** `avmAroundBtn` (`changeAVMMenu(9)`), `avmWideBtn` (`changeAVMMenu(3)`), `avmleftSideBtn` (`changeAVMMenu(5)`), and `avmrightSideBtn` (`changeAVMMenu(7)`) for `canDB.AVM_State === 7`, hiding them solely via `visible: ((canDB.AVM_State === 7 && !canDB.AVM_Btn_Show) ? false : true)`. Unhiding those buttons via a RAM QML bind-mount will send `0x04D9` (`view_id = 3/5/7/9`) in Driving Mode; whether the external SVM ECU honors front-mux switching at highway speed or enforces its own internal speed gate remains `[INFERRED-NEEDS-CAR-TEST]`.
 
 ---
 

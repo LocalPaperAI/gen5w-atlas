@@ -13,11 +13,11 @@ This repository contains **zero OEM binaries, shared libraries, verbatim OEM QML
 ```mermaid
 flowchart TB
   subgraph HW["Hardware & Vehicle Interfaces"]
-    ttyS1["Micom UART (/dev/ttyS1 115200 8N1)"]
-    can0["SocketCAN (can0, 257 filtered IDs)"]
-    alsaHW["ALSA SSP / DSP (48 kHz 2ch & 16 kHz mic)"]
-    csiCam["IPU4 CSI Camera (LGE-INCAM 1280x720 UYVY)"]
-    usbGadget["USB Gadget (usb_f_iap2 / usb_f_ncm / AOA)"]
+    ttyS1["Micom UART (/dev/ttyS1 115200 8N1 TX/RX + ttyhook NL 31)"]
+    can0["3-Bus SPI SocketCAN (spi1.0 -> can0 MM / can1 C-I / can2 B, RO RX)"]
+    alsaHW["Broxton SST DSP (SSP0..5 48 kHz + FM8802 Voice DSP 4-0060)"]
+    csiCam["IPU4 CSI-2 (MAX9288 5-a048 Port 4 + MAX9288_INCAM 6-a048 Port 5)"]
+    usbGadget["USB Dual-Role (/dev/mfd-iap2 + usb_f_iap2 / NCM / loadable .ko)"]
   end
 
   subgraph SYS["System Services & System D-Bus (/run/dbus/system_bus_socket)"]
@@ -88,7 +88,8 @@ flowchart TB
 | Layer | Verified Specification (`CE_E.EUR.S5W_L.001.001.260128`) | Critical Constraint |
 |---|---|---|
 | **CPU / ISA** | Intel Atom x5-A3930 @ 1.30 GHz (2C/2T, Silvermont) | `SSE4.2` + `AES-NI` only — **no AVX, AVX2, FMA, BMI1, or BMI2** (`SIGILL` on real car!) |
-| **OS & ABI** | Yocto Linux x86\_64, `glibc 2.25` (`/lib/libc-2.25.so`), Qt 5.4, GStreamer 1.8.3 (`libgstmfx.so`) | Compile with `-march=silvermont -mno-avx -mno-avx2 -mno-fma -mno-bmi -mno-bmi2` (`GLIBC <= 2.25` or static `musl`) |
+| **OS, Kernel & ABI** | Yocto Linux x86\_64, Kernel `4.1.27-abl` (`CONFIG_MODULES=y`, no `MODULE_SIG` / `DM_VERITY`), `glibc 2.25`, Qt 5.4.1, GStreamer 1.8.3 | Compile userspace with `-march=silvermont -mno-avx...` (`GLIBC <= 2.25` or static `musl`); loadable `.ko` modules (`uvcvideo.ko`, `uinput.ko`) buildable from `IAH1483SKDG_260128` `kernel-apl` |
+| **3-Bus CAN & Micom** | `spi1.0` (`micom_if`) -> `can0` (MM-CAN), `can1` (C/I-CAN, ~370–480 fps), `can2` (B-CAN); `/dev/ttyS1` UART TX | `can0..2` stay `state DOWN` while delivering RX (`micom_start_xmit` is a kernel no-op); bind `can_ifindex = 0` or `can0+can1+can2`. Passive UART tap via `ttyhook` (`AF_NETLINK` `31`); local test RX via `/sys/kernel/debug/can_debug/` |
 | **RAM** | ~1.8 GB usable system memory | Keep resident background helpers minimal; prefer C/C++/static ELFs |
 | **Storage** | `/` read-only `ext4` (`/dev/mmcblk0p3`); `/rw_data` RW (~278 MB free); `/media/usb` `noexec` | Keep `/` stock; store persistent mods in `/rw_data/<mod>/` and stage volatile mounts in `/tmp/` or `/run/` |
 | **Security** | Smack MAC enforcing (`/etc/smack/accesses.d/`); Micom caller gate | Apply `/sbin/chsmack -a "_"` to every bind-mounted overlay; `com.lge.car.micom` gates `/Can` & `/Ihu` by `root` + ~33-binary `/proc/<pid>/exe` allowlist |
@@ -117,7 +118,8 @@ flowchart TB
 5. [`subsystems/05-projection-carplay-aa.md`](subsystems/05-projection-carplay-aa.md) — `AppProjection`, `iAP2Service-2.0` (`/tmp/iAp2Socket`), `mdnsd`, `mfxdecode` pipelines (`1920x720` & `1280x720`), Now Playing, and Android Auto GAL/protobuf endpoints.
 6. [`subsystems/06-hwkeys-voice-shaders.md`](subsystems/06-hwkeys-voice-shaders.md) — Steering-wheel/faceplate key routing (`ApplicationManager`), `AppVH` / `AppSDS` (`SmartVui`, `TseECNR`), Custom (`☆`) button hooks, and `kcei/target_exe` GLSL voice orb.
 7. [`subsystems/07-audio-dsp-easd.md`](subsystems/07-audio-dsp-easd.md) — ALSA `dmix` topology, GENIVI `AudioManager`, `pers_admin_svc` distinction, mixing/ducking boundaries, DSP/AMP updaters, chimes, and e-ASD/VESS.
-8. [`subsystems/08-themes-standby-camera.md`](subsystems/08-themes-standby-camera.md) — Dormant `qml_new2.0` (`NMode/`) & `qml_genesis` trees, Day/Night sentinels, boot MP4s, `AppStandbyClock` OLED hook, and `AppCamera` (`icamerasrc` -> `mfxvpp` -> `mfxsinkelement` surface `4100`).
+8. [`subsystems/08-themes-standby-camera.md`](subsystems/08-themes-standby-camera.md) — Dormant `qml_new2.0` (`NMode/`) & `qml_genesis` trees, Day/Night sentinels, boot MP4s, `AppStandbyClock` OLED hook, and `AppCamera` (`icamerasrc` -> `mfxvpp` -> `mfxsinkelement` surface `4100` + `0x04D9` SVM view switching).
+9. [`subsystems/09-kernel-drivers-and-foss.md`](subsystems/09-kernel-drivers-and-foss.md) — Official `IAH1483SKDG_260128` (`4.1.27-abl`) kernel `.config`, I2C/SPI/GMSL board map, `spi1.0` 3-bus SocketCAN (`can0`/`can1`/`can2`), `ttyhook` Netlink `31` UART sniffer, `can_debug` local RX injector, `bxt_lgeavn` / `fm8802` / `ConnMan` patches, and `.ko` module building (`uvcvideo.ko`).
 
 ### Implementation Recipes (`recipes/`) & Tooling (`tools/`)
 - [`recipes/native-osd-toast.md`](recipes/native-osd-toast.md) — Rate-limited `send-osd-toast.sh` helper targeting `AppOSDManager` over session D-Bus.
@@ -131,6 +133,8 @@ flowchart TB
 
 ## Confidence Tagging & Clean-Room Hygiene Guarantees
 
+- **`[VERIFIED-FOSS-SRC]`** — Proven directly from LG Electronics' official `IAH1483SKDG_260128` (`4.1.27-abl`) GPL/LGPL/MPL source release (`kernel-apl`, `audiomanager-6.1-92`, `connman-1.29`, `alsa-lib_1.2.1.2`).
+- **`[VERIFIED-CAR-TEST]`** — Confirmed directly via non-destructive probe/deployment logs on a physical EU IONIQ 6 (`CE_E.EUR.S5W_L.001.001.260128`).
 - **`[VERIFIED-LIVE-VM]`** — Observed directly on the booted `CE_E.EUR.S5W_L.001.001.260128` QEMU/KVM bench (live D-Bus introspection, `/proc` inspection, MCU/CAN telemetry, UI screenshots).
 - **`[VERIFIED-DISASM]`** — Proven via static disassembly (`objdump`, symbol tables, `.rodata` extraction) or direct inspection of rootfs unit/config/QML metadata.
 - **`[INFERRED-NEEDS-CAR-TEST]`** — Derived from static code paths or QEMU emulation; requires real-vehicle validation before production reliance.

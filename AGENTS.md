@@ -16,7 +16,9 @@
 | **Storage** | `/` read-only `ext4` (`/dev/mmcblk0p3`); `/rw_data` RW (~278 MB free); `/media/usb` `noexec` | Never remount `/` RW; store mods in `/rw_data/<mod>/`, stage overlays in `/tmp/` or `/run/`, large RO assets on USB |
 | **Smack MAC** | Enforcing (`App::*` labels in `/etc/smack/accesses.d/`) | Run `/sbin/chsmack -a "_"` on every overlay file, helper binary, and JSON feed before bind-mounting; never relax Smack rules |
 | **D-Bus Topology** | System bus (`/run/dbus/system_bus_socket`); session bus via `/tmp/session_appmgr` | Source `/tmp/session_appmgr.env` for HMI/OSD/TMS session calls; do not confuse system and session namespaces |
-| **Micom Security Gate** | `micommanager_userspace` (`com.lge.car.micom`) | Enforces BOTH `user="root"` system D-Bus policy AND a ~33-binary `/proc/<pid>/exe` caller allowlist on `/Can` & `/Ihu` writes |
+| **Kernel & Modules** | Linux `4.1.27-abl` (`CONFIG_MODULES=y`, no `MODULE_SIG` / `DM_VERITY`) | Loadable `.ko` modules (`uvcvideo.ko`, `uinput.ko`, `tun.ko`) compilable from `IAH1483SKDG_260128` `kernel-apl` and loadable from `/rw_data/` |
+| **3-Bus SocketCAN** | `spi1.0` (`micom_if`) -> `can0` (MM), `can1` (C/I), `can2` (B) | Always `state DOWN` in `ip link` yet delivers 370–480+ fps (`can1` primary); SocketCAN TX is a kernel no-op (`NETDEV_TX_OK`). Bind `can_ifindex = 0` or open `can0+can1+can2`; never gate on `IFF_UP` |
+| **Micom Security Gate** | `micommanager_userspace` (`com.lge.car.micom`) | Enforces BOTH `user="root"` system D-Bus policy AND a ~33-binary `/proc/<pid>/exe` caller allowlist on `/Can` & `/Ihu` writes; passive UART sniff available via kernel `ttyhook` (`AF_NETLINK` `31`) |
 | **Display & IVI** | Weston `1920x720` (`ivi-window-manager.so`) | `AssistantWindow` (`width=640`) owns the right-1/3 split pane; `AppOSDManager` owns non-blocking top-banner OSDs |
 | **Audio & Persistence** | Hardware PCMs locked at `48 kHz, 2ch` (~`0.004` RMS idle dither) | Playback via `plug:main_mixer`, `plug:tts_mixer`, `plug:noti_mixer` (`dmix`); capture via `mic_16k_mono_l` (`dsnoop`, ~`-60.9 dBFS`). `AudioManager` owns `org.genivi.audiomanager`; `pers_admin_svc` (`pas-daemon`) is GENIVI Persistence Admin, **not** audio |
 | **Vehicle Safety** | Read-only bench / passive car posture | Never transmit arbitrary CAN frames (`can0` or `SetCANMicomRecv`); start with passive observation only |
@@ -25,6 +27,8 @@
 
 ## 2. Confidence Tags
 
+- `[VERIFIED-FOSS-SRC]` — Proven directly from LG's official `IAH1483SKDG_260128` (`4.1.27-abl`) GPL/LGPL/MPL source release (`kernel-apl`, `audiomanager-6.1-92`, `connman-1.29`).
+- `[VERIFIED-CAR-TEST]` — Confirmed directly via non-destructive probe/deployment logs on a physical EU IONIQ 6 (`CE_E.EUR.S5W_L.001.001.260128`).
 - `[VERIFIED-LIVE-VM]` — Observed at runtime on the booted Gen5W_L QEMU bench (D-Bus introspection, `/proc`, MCU/CAN logs, UI captures).
 - `[VERIFIED-DISASM]` — Proven via static disassembly (`objdump`/symbols/strings) or direct inspection of rootfs unit/config/QML metadata.
 - `[INFERRED-NEEDS-CAR-TEST]` — Derived from static code paths or QEMU emulation; requires real-vehicle validation.
@@ -47,7 +51,8 @@
 | CarPlay & Android Auto (`AppProjection`, `iAP2Service-2.0`, `mfxdecode`, NowPlaying/TBT) | [`subsystems/05-projection-carplay-aa.md`](subsystems/05-projection-carplay-aa.md) |
 | Steering-wheel/faceplate keys, `ApplicationManager` routing, `AppVH`/`AppSDS` & `kcei` orb | [`subsystems/06-hwkeys-voice-shaders.md`](subsystems/06-hwkeys-voice-shaders.md) |
 | `AudioManager`, `libPluginControlInterface`, ducking caveats, DSP EQ, chimes & e-ASD/VESS | [`subsystems/07-audio-dsp-easd.md`](subsystems/07-audio-dsp-easd.md) |
-| Brand skins (`-gui:1/2/3`), `AppStandbyClock` OLED hook, boot MP4s & `AppCamera` pipeline | [`subsystems/08-themes-standby-camera.md`](subsystems/08-themes-standby-camera.md) |
+| Brand skins (`-gui:1/2/3`), `AppStandbyClock` OLED hook, boot MP4s & `AppCamera` (`0x04D9` SVM) | [`subsystems/08-themes-standby-camera.md`](subsystems/08-themes-standby-camera.md) |
+| Kernel `4.1.27-abl` `.config`, `spi1.0` 3-bus CAN, `ttyhook` Netlink 31, `can_debug`, I2C/GMSL & `.ko` build | [`subsystems/09-kernel-drivers-and-foss.md`](subsystems/09-kernel-drivers-and-foss.md) |
 
 ---
 

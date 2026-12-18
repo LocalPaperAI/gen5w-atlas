@@ -7,6 +7,8 @@ metadata:
   vehicle_baseline: "EU Hyundai IONIQ 6 (Gen5W_L Linux x86_64)"
   safety_policy: "Read-only architecture & passive observation dictionary. Do NOT transmit unverified raw CAN or Micom write payloads on a live vehicle."
   confidence_tags:
+    - "VERIFIED-FOSS-SRC"
+    - "VERIFIED-CAR-TEST"
     - "VERIFIED-LIVE-VM"
     - "VERIFIED-DISASM"
     - "INFERRED-NEEDS-CAR-TEST"
@@ -16,6 +18,7 @@ metadata:
     - "subsystems/06-hwkeys-voice-shaders.md"
     - "subsystems/07-audio-dsp-easd.md"
     - "subsystems/08-themes-standby-camera.md"
+    - "subsystems/09-kernel-drivers-and-foss.md"
     - "catalogs/dbus-interfaces.yaml"
 
 transports:
@@ -92,7 +95,16 @@ transports:
     confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM"
 
   socketcan_can0:
-    interface: "can0"
+    interface: "can0 (plus can1 and can2 on physical Gen5W_L via spi1.0 micom_if)"
+    kernel_driver: "drivers/lge/micom/micom_if_core.c (CONFIG_LGE_MULTIPLE_CAN_INTERFACE=y, CONFIG_LGE_EXTENDED_CAN_ID=y)"
+    physical_bus_mapping:
+      can0: "MM-CAN (opcodes 0x8401, 0x8404, 0x8289, 0x8481/0x8482)"
+      can1: "C-CAN / I-CAN (opcodes 0x8801, 0x828A, 0x8881/0x8882; primary high-rate chassis/powertrain bus at ~373-477 fps on physical EU IONIQ 6)"
+      can2: "B-CAN (opcode 0x8701; Body CAN)"
+    real_car_link_behavior: "can0/can1/can2 stay state DOWN (IFF_UP == 0) in ip link while delivering frames via netif_receive_skb() -> can_receive(); micom_start_xmit() is a dummy return NETDEV_TX_OK no-op (hardware-enforced read-only RX). Bind with addr.can_ifindex = 0 or open can0+can1+can2 without checking IFF_UP."
+    kernel_debug_and_sniff_hooks:
+      ttyhook_netlink: "CONFIG_LGE_TTY_HOOK=y (/sys/devices/platform/ttyhook/, AF_NETLINK protocol 31 group 1, 16B 'HOOK' 0x484F4F4B header) passively mirrors ttyS1/ttyS0/ttyACM1 TX+RX"
+      can_debug_injector: "/sys/kernel/debug/can_debug/{can_interface,can_id,can_dlc,can_data,put} injects local-only SocketCAN RX test packets with zero physical bus TX"
     connman_status: "Excluded from ConnMan management in VM daemon arguments"
     kernel_filtered_id_count: 257
     vm_socket_counts:
@@ -1142,8 +1154,41 @@ hwkey_and_system_signals:
       ivi_surface_id: 4100
       gstreamer_pipeline: "icamerasrc name=camerasrc0 device-name=LGE-INCAM io-mode=2 ! video/x-raw,format=UYVY,width=1280,height=720 ! mfxvpp name=filter ! mfxsinkelement name=sink ivi-surface-id=4100 show-preroll-frame=false force-aspect-ratio=false"
       preemption_behavior: "ApplicationManager raises AppCamera IVI layer directly on reverse-gear/SVM events, binding hardware video surface 4100 beneath AppCamera QML overlay (iwm_set_parent_child_surface)."
-      svm_note: "On SVM-equipped vehicles, external SVM ECU composites/switches 4 LVDS cameras over CAN (exact CAN IDs unresolved)."
-      confidence: "VERIFIED-LIVE-VM / VERIFIED-DISASM; INFERRED-NEEDS-CAR-TEST (SVM CAN switching)"
+      svm_can_switching_protocol:
+        view_switch_gen3_high:
+          can_id: "0x04D9"
+          gen2_fallback_can_id: "0x0033"
+          appcamera_method: "CCANProvider::changeAVMMenu(int) @ 0xa04d0"
+          micom_payload_11b: "[0x04, 0xD9, 0x08, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, (view_id << 3) | 0x07, 0xFF, 0xFF]"
+          key_view_ids:
+            2: "AVM_Rear_View"
+            3: "AVM_Front_View"
+            4: "RearLeft_Rear_View"
+            5: "FrontLeft_Front_View"
+            6: "RearRight_Rear_View"
+            7: "FrontRight_Front_View"
+            8: "Rear_Wide_View"
+            9: "Front_Wide_View"
+            16: "AVM_Rear_Top_View"
+            17: "AVM_Front_Top_View"
+            20: "AVM_RearLeft_RearRight"
+            21: "AVM_FrontLeft_FrontRight"
+            22: "AVM_DrivingRear"
+            23: "Driving_Rear"
+          driving_mode_gating: "In Driving Mode (canDB.AVM_State === 7, >15 km/h), SVMMainA_New.qml wires Front buttons (view_id 3, 5, 7, 9) for AVM_State === 7 but hides them when canDB.AVM_Btn_Show == 0."
+        remote_capture_wakeup_gen3_high:
+          can_id: "0x041F"
+          signal_group: "HU_AVM_PE_00"
+          appcamera_method: "CCANProvider::sendSVMCaptureModeOn(bool, bool) @ 0x979c4"
+      digital_key_and_auth_ecu_version_ids:
+        notes: "Decoded by AppEngineerMode (0x7b3564) and AppSetup (slotH3rd_IAU_DigitalKey2Opt @ 0x6f58b4, menu item 0x266 IDXU_DIGITAL_KEY_2); Bluelink ECU inventory cached at /rw_data/app_data/TmsVRM/ecuDATA.json."
+        arbitration_ids:
+          "0x0408": "IAU_SwMajor_Ver_3G / IAU_SwMinor_Ver_3G (Digital Key 2 Integrated Authentication Unit)"
+          "0x0358": "IAU_SwMajor_Ver (Legacy IAU)"
+          "0x0406": "WPC_SwMajor_Ver_3G (Wireless Phone Charger)"
+          "0x0407": "RWPC (Rear Wireless Phone Charger)"
+          "0x03D7": "IBU (Smart Key / Immobilizer ECU)"
+      confidence: "VERIFIED-FOSS-SRC / VERIFIED-DISASM / VERIFIED-LIVE-VM; INFERRED-NEEDS-CAR-TEST (SVM ECU >15 km/h front mux acceptance)"
     standby_and_theme_hooks:
       standby_binary: "/app/bin/AppStandbyClock (com.lge.hkmc.avn.appfunc.AppStandbyClock, Smack App::standbyclock)"
       wake_on_touch_hook: "QML_Handler.qmlSendEvtKey(HMIEVENTS.KEY_EVT_STANDBYSCREEN_TOUCHED)"
